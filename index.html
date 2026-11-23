@@ -522,6 +522,58 @@ body::before, .topbar { background: #08101F; }
 .datebox { text-align: right; color: var(--muted); font-size: 13px; }
 .qtitle, .sec { letter-spacing: 0; }
 html { scroll-padding-bottom: 96px; }
+/* ==========================================================
+   bolder: ตัวเลขสำคัญใหญ่ขึ้น ใช้กรอบมุมตัดแบบหน้าต่างระบบให้สม่ำเสมอ
+   ไม่เพิ่มแสงเรือง
+   ========================================================== */
+.title { font: 600 30px/1.2 var(--font-display); letter-spacing: -.2px; }
+/* การ์ดผู้เล่น: แรงก์ใหญ่ขึ้น แถบ XP มีขีดแบ่งทุก 10% */
+.hex { width: 64px; height: 56px; font-size: 28px; transition: background .3s; }
+.hero-lv { font-size: 12px; }
+.hero-lv span { font-size: 18px; color: #fff; letter-spacing: 0; }
+.hero .xpbar { height: 12px; border-radius: 3px; position: relative; }
+.hero .xpfill { border-radius: 3px; }
+.hero .xpbar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), #0D1628 calc(10% - 2px) 10%); pointer-events: none; }
+.hero-main h1 { font-size: 28px; }
+/* การ์ดภารกิจถัดไป: กรอบมุมตัดแบบเดียวกับการ์ดภารกิจ หัวข้อใหญ่ ปุ่มเต็มความกว้างบนมือถือ */
+.nextcard { border: 0; border-radius: 0; padding: 18px; isolation: isolate;
+  background: linear-gradient(45deg, var(--qline, #3D9BFF) 0, #2F5088 16%, #2F5088 84%, var(--qline, #3D9BFF) 100%);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+.nextcard::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: linear-gradient(160deg, #0F1D38, #0A1124);
+  clip-path: polygon(0 0, calc(100% - 21px) 0, 100% 21px, 100% 100%, 21px 100%, 0 calc(100% - 21px)); }
+.nextcard.all-done { background: linear-gradient(45deg, #35D46A 0, #2A6B45 16%, #2A6B45 84%, #35D46A 100%); }
+.nx-label { font-size: 12px; letter-spacing: .5px; text-transform: uppercase; }
+.nx-title { font-size: 23px; line-height: 1.3; }
+.nx-bar { height: 10px; border-radius: 3px; }
+.nx-bar i { border-radius: 3px; }
+@media (max-width: 599px) { .nx-foot .btn { width: 100%; padding: 13px; font-size: 16px; } }
+/* หน้าสถานะ: ตัวเลขค่าสถานะใหญ่ กรอบมุมตัด */
+.stat-cell { border-radius: 0; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+.stat-cell strong { font-size: 36px; line-height: 1; }
+.stat-cell b { font-size: 14px; }
+/* กล้อง: จำนวนครั้งใหญ่ อ่านได้จากระยะ 2–3 เมตร */
+.hud-num { font-size: 52px; }
+.hud-num.sm { font-size: 22px; }
+/* หน้าต่างเลเวลอัป */
+.lvup-back { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(2,6,14,.82); }
+.lvup { position: relative; isolation: isolate; width: 100%; max-width: 340px; padding: 26px 22px 22px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  background: linear-gradient(45deg, var(--field) 0, #1B2C4F 18%, #1B2C4F 82%, var(--field) 100%);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+.lvup::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: linear-gradient(170deg, #10203F, #070C1A);
+  clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px)); }
+.lvup-tag { font-size: 12px; color: var(--muted); }
+.lvup-title { margin: 0; font: 700 44px/1 var(--font-display); letter-spacing: 3px; color: #fff; }
+.lvup-levels { display: flex; align-items: baseline; gap: 12px; font-family: var(--font-data); }
+.lvup-levels span { font-size: 20px; color: var(--muted); }
+.lvup-levels i { font-style: normal; color: var(--field); font-size: 20px; }
+.lvup-levels b { font-size: 34px; color: var(--field); }
+.lvup-rank { margin: 0; font-size: 14px; color: #C7D2E8; }
+.lvup .btn { margin-top: 8px; min-width: 160px; }
+.lvup-back:not([hidden]) .lvup { animation: lvin .45s cubic-bezier(.2,1.3,.4,1); }
+.lvup-back:not([hidden]) .lvup-title { animation: lvtitle .6s .1s cubic-bezier(.2,1,.3,1) both; }
+@keyframes lvin { from { transform: scale(.85); opacity: 0; } }
+@keyframes lvtitle { from { letter-spacing: 14px; opacity: 0; } }
+
 /* ===== ปรับจากการรีวิว ===== */
 /* 1) กล้องก่อนเปิด: กรอบเล็กลง ปุ่มอยู่กลาง ซ่อนตัวเลขที่ยังไม่มีความหมาย */
 .cam-idle { display: none; }
@@ -1266,6 +1318,16 @@ input::placeholder { color: var(--muted); opacity: .5; }
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+<div class="lvup-back" id="lvup" hidden>
+  <div class="lvup" role="alertdialog" aria-modal="true" aria-labelledby="lvup-title">
+    <span class="lvup-tag">การแจ้งเตือนจากระบบ</span>
+    <h2 class="lvup-title" id="lvup-title">LEVEL UP</h2>
+    <div class="lvup-levels"><span id="lvup-from">1</span><i aria-hidden="true">→</i><b id="lvup-to">2</b></div>
+    <p class="lvup-rank" id="lvup-rank"></p>
+    <button type="button" class="btn primary" id="lvup-ok">ตกลง</button>
+  </div>
+</div>
+
 <script>
 /* ============================================================
    Daily Pick — ส่วนที่ 1
@@ -1484,9 +1546,25 @@ function addXp(amount, reason) {
   const g = Math.ceil(amount / 2);
   state.gold = (state.gold || 0) + g;
   const after = levelInfo(state.xp).level;
-  if (after > before) toast(`เลเวลอัป! ตอนนี้ Lv.${after} (แรงก์ ${rankOf(after)})`);
+  if (after > before) showLevelUp(before, after);
   else toast(`+${amount} XP  +${g} G ${reason}`);
 }
+
+// สีของแรงก์แต่ละระดับ
+const RANK_COLORS = { E: '#7A8494', D: '#3FB27D', C: '#4CC9FF', B: '#B388FF', A: '#FF8A3D', S: '#FFC83D' };
+function paintRank(el, rank) { el.textContent = rank; el.style.background = RANK_COLORS[rank]; el.style.color = rank === 'E' ? '#fff' : '#06101C'; }
+
+// หน้าต่างแจ้งเลเวลอัปเต็มจอ (ช่วงเวลาสำคัญของเกม)
+function showLevelUp(from, to) {
+  const r0 = rankOf(from), r1 = rankOf(to);
+  $('lvup-from').textContent = 'Lv.' + from;
+  $('lvup-to').textContent = 'Lv.' + to;
+  $('lvup-rank').innerHTML = r1 !== r0 ? `เลื่อนแรงก์ใหม่ <b style="color:${RANK_COLORS[r1]}">${r1}</b>` : `แรงก์ปัจจุบัน ${r1} · อีก ${xpNeeded(to)} XP ถึงเลเวลถัดไป`;
+  $('lvup').hidden = false;
+  setTimeout(() => $('lvup-ok').focus(), 50);
+}
+document.addEventListener('click', ev => { if (ev.target.id === 'lvup-ok' || ev.target.id === 'lvup') $('lvup').hidden = true; });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('lvup').hidden) $('lvup').hidden = true; });
 
 /* ---------- 5) สรุปข้อมูลตามช่วงเวลา (ใช้กับภารกิจและสถิติ) ---------- */
 
@@ -1577,7 +1655,7 @@ function render() {
   // แถบบน
   document.documentElement.dataset.accent = state.accent || 'blue';
   $('top-gold').textContent = fmt(state.gold || 0);
-  $('top-rank').textContent = rank;
+  paintRank($('top-rank'), rank);
   $('top-level').textContent = 'Lv.' + li.level;
 
   // หน้าหลัก
@@ -1588,7 +1666,7 @@ function render() {
   drawReset();
   $('home-name').textContent = p.name;
   $('home-level').textContent = li.level;
-  $('home-rank').textContent = rank;
+  paintRank($('home-rank'), rank);
   $('home-xpfill').style.width = pct;
   $('home-xptext').textContent = `${fmt(li.current)} / ${fmt(li.need)} XP`;
   $('home-streak').textContent = `ต่อเนื่อง ${streak()} วัน`;
@@ -1829,6 +1907,7 @@ function renderProfile(li, rank, pct) {
   $('pf-name').textContent = p.name;
   $('pf-level').textContent = li.level;
   $('pf-rank').textContent = rank;
+  if (rank !== 'E') { $('pf-rank').style.color = RANK_COLORS[rank]; $('pf-rank').style.borderColor = RANK_COLORS[rank]; } else { $('pf-rank').style.color = ''; $('pf-rank').style.borderColor = ''; }
   $('pf-xpfill').style.width = pct;
   $('pf-xptext').textContent = `${fmt(li.current)} / ${fmt(li.need)} XP`;
   $('pf-total').textContent = `รวม ${fmt(state.xp)} XP`;
