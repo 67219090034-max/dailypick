@@ -1,0 +1,3123 @@
+<!doctype html><html lang="th"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Daily Pick</title></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: แอปมือถือคอลัมน์เดียว แถบเมนูล่าง การ์ดเลเวลเป็นจุดเด่นของหน้า */
+:root {
+  --bg: #05070F;        /* พื้นหลังดำน้ำเงิน ธีมหน้าต่างระบบ */
+  --surface: #0B1424;
+  --ink: #E6F1FF;
+  --muted: #7C8FB5;
+  --line: #1F3B6B;
+  --field: #4CC9FF;     /* สีหลัก ฟ้าเรืองแสง */
+  --field-ink: #03101F;
+  --gold: #B388FF;      /* สี XP ม่วงเรืองแสง */
+  --danger: #FF4D6D;
+  --soon: #0F1B31;
+  --font-display: "Mitr", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+  --font-body: "IBM Plex Sans Thai", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #05070F; --surface: #0B1424; --ink: #E6F1FF; --muted: #7C8FB5; --line: #1F3B6B;
+    --field: #4CC9FF; --field-ink: #03101F; --gold: #B388FF; --danger: #FF4D6D; --soon: #0F1B31;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #05070F; --surface: #0B1424; --ink: #E6F1FF; --muted: #7C8FB5; --line: #1F3B6B;
+  --field: #4CC9FF; --field-ink: #03101F; --gold: #B388FF; --danger: #FF4D6D; --soon: #0F1B31;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  display: flex; justify-content: space-between; align-items: center;
+  padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.brand { font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: .2px; }
+.brand span { color: var(--field); }
+.brand.big { font-size: 34px; }
+.who {
+  display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); border-radius: 999px; padding: 4px 12px 4px 4px; font: 500 14px var(--font-body); cursor: pointer;
+}
+.rank-chip {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--field); color: var(--field-ink); font: 600 14px var(--font-display);
+}
+
+main {
+  max-width: 560px; margin: 0 auto;
+  padding-top: 16px; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.view { display: flex; flex-direction: column; gap: 14px; }
+
+h1, h2 { font-family: var(--font-display); font-weight: 500; margin: 0; text-wrap: balance; }
+.title { font-size: 28px; }
+.hello h1 { font-size: 26px; }
+.sec { font-size: 17px; margin-top: 8px; }
+.eyebrow { margin: 0; color: var(--muted); font-size: 13px; letter-spacing: .4px; }
+.lead { margin: 0; color: var(--muted); }
+.note { margin: 0; color: var(--muted); font-size: 13px; }
+.err { margin: 0; color: var(--danger); font-size: 14px; }
+
+/* การ์ดเลเวล: จุดเด่นของแอป */
+.levelcard {
+  background: linear-gradient(160deg, #0B1A33, #070D1C); color: var(--ink); border: 1px solid var(--field); border-radius: 14px; padding: 18px; box-shadow: 0 0 18px color-mix(in srgb, var(--field) 35%, transparent), inset 0 0 24px color-mix(in srgb, var(--field) 10%, transparent);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.lc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.lc-label { font-size: 14px; opacity: .85; }
+.lc-level { font: 600 44px/1.05 var(--font-display); }
+.rank-big {
+  width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center;
+  border: 2px solid currentColor; font: 600 34px var(--font-display);
+}
+.xpbar { height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--field-ink) 25%, transparent); overflow: hidden; }
+.xpfill { height: 100%; width: 0; background: var(--gold); border-radius: 99px; transition: width .5s ease; }
+.lc-sub { display: flex; justify-content: space-between; gap: 8px; font: 500 13px var(--font-data); font-variant-numeric: tabular-nums; opacity: .92; }
+
+.today { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.num { font: 500 22px var(--font-data); font-variant-numeric: tabular-nums; }
+.unit { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.tile {
+  display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+}
+.tile b { font-family: var(--font-display); font-weight: 500; font-size: 17px; }
+.tile span { font-size: 13px; color: var(--muted); }
+.tile:not(.soon):hover, .tile:not(.soon):focus-visible { border-color: var(--field); }
+.tile.soon { background: var(--soon); opacity: .75; }
+
+/* ปุ่มและฟอร์ม */
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row .btn { flex: 1 1 140px; }
+.btn {
+  font: 500 16px var(--font-body); padding: 11px 16px; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.btn.primary { background: var(--field); border-color: var(--field); color: var(--field-ink); }
+.btn.danger { border-color: var(--danger); color: var(--danger); }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:focus-visible, .tile:focus-visible, .chip:focus-visible, input:focus-visible, select:focus-visible, .who:focus-visible, .tabbar a:focus-visible {
+  outline: 3px solid var(--gold); outline-offset: 2px;
+}
+.form { display: flex; flex-direction: column; gap: 8px; }
+.form label { font-size: 14px; color: var(--muted); }
+.form.inline { flex-direction: row; flex-wrap: wrap; }
+.form.inline input { flex: 1 1 200px; min-width: 0; }
+.form.inline select { flex: 0 1 140px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+input, select {
+  font: 16px var(--font-body); padding: 10px 12px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); width: 100%;
+}
+.form.inline input, .form.inline select { width: auto; }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  font: 500 14px var(--font-body); padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.pickcard {
+  border: 2px dashed var(--line); border-radius: 18px; padding: 26px 18px; text-align: center;
+  background: var(--surface); display: flex; flex-direction: column; gap: 6px;
+}
+.pickcard.has { border-style: solid; border-color: var(--field); }
+.pc-cat { font-size: 13px; color: var(--muted); letter-spacing: .4px; }
+.pc-name { font: 500 26px/1.3 var(--font-display); text-wrap: balance; }
+.pickcard.rolling .pc-name { color: var(--muted); }
+
+.calc {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+  font-size: 14px; display: flex; flex-direction: column; gap: 4px;
+}
+.calc .formula { font-family: var(--font-data); font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.calc .big { font: 500 24px var(--font-data); color: var(--field); }
+
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px;
+}
+.list li .meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.list li > span:first-child { min-width: 0; }
+.list .del { border: 0; background: none; color: var(--danger); font: 14px var(--font-body); cursor: pointer; padding: 4px 8px; }
+.list .empty { color: var(--muted); justify-content: flex-start; }
+
+.quests { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.quest {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center;
+}
+.quest.done { border-color: var(--field); }
+.quest.claimed { opacity: .6; }
+.q-name { font-weight: 500; min-width: 0; }
+.q-xp { font: 500 13px var(--font-data); color: var(--gold); white-space: nowrap; }
+.q-bar { grid-column: 1 / -1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.q-bar i { display: block; height: 100%; background: var(--field); border-radius: 99px; }
+.q-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.q-foot .btn { padding: 6px 12px; font-size: 14px; }
+
+.chartwrap { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; overflow-x: auto; }
+.chartwrap svg { display: block; width: 100%; min-width: 300px; height: auto; }
+
+.statusbars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-cell { background: linear-gradient(180deg, #0A1628, #050B14); border: 1px solid color-mix(in srgb, var(--field) 55%, transparent); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; box-shadow: inset 0 0 14px color-mix(in srgb, var(--field) 12%, transparent), 0 0 10px color-mix(in srgb, var(--field) 18%, transparent); }
+.stat-cell b { font: 600 15px var(--font-data); color: var(--field); letter-spacing: 1px; }
+.stat-cell span { font-size: 12px; color: var(--muted); }
+.stat-cell strong { font: 600 26px var(--font-data); color: #F2FBFF; text-shadow: 0 0 8px var(--field); }
+.status-title { letter-spacing: 6px; text-shadow: 0 0 10px var(--field); }
+.sb { display: grid; grid-template-columns: 96px 1fr 36px; gap: 10px; align-items: center; }
+.sb b { font: 600 14px var(--font-data); }
+.sb small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; font-family: var(--font-body); }
+.sb .track { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.sb .track i { display: block; height: 100%; background: var(--field); }
+.sb span { font: 500 14px var(--font-data); text-align: right; font-variant-numeric: tabular-nums; }
+
+.confirm { border: 1.5px solid var(--danger); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.confirm p { margin: 0; }
+
+/* แถบเมนูล่าง */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
+}
+.tabbar a {
+  display: flex; flex-direction: column; align-items: center; gap: 0; padding: 8px 2px 10px;
+  color: var(--muted); text-decoration: none; font-size: 12px;
+}
+.tabbar .ic { font-size: 20px; line-height: 1.2; }
+.tabbar a[aria-current="page"] { color: var(--field); font-weight: 600; }
+
+/* หน้าเริ่มต้น */
+.onboard {
+  position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow-y: auto;
+  padding-top: calc(24px + env(safe-area-inset-top, 0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.ob-inner { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 30;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 15px;
+  max-width: calc(100% - 32px);
+}
+
+@media (prefers-reduced-motion: reduce) { .xpfill { transition: none; } }
+
+/* ===== ส่วนที่ 2–4: Training, Body Scan, Food Scanner ===== */
+.today.four { grid-template-columns: repeat(2, 1fr); }
+.lbl { font-size: 14px; color: var(--muted); }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--soon); border-radius: 12px; padding: 4px; gap: 4px; }
+.seg-btn { font: 500 15px var(--font-body); border: 0; border-radius: 9px; padding: 9px 4px; background: transparent; color: var(--muted); cursor: pointer; }
+.seg-btn[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 15%, transparent); }
+.seg-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.mode { display: flex; flex-direction: column; gap: 12px; }
+
+.clock { font: 500 64px/1.1 var(--font-data); text-align: center; font-variant-numeric: tabular-nums; padding-top: 10px; color: var(--muted); }
+.clock.live { color: var(--field); }
+.clock-sub { text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: -6px; }
+
+.stage { position: relative; background: #0B110E; border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 4; max-width: 100%; }
+.stage.tall { aspect-ratio: 3 / 4; }
+.stage video, .stage canvas, .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage.mirror video, .stage.mirror canvas { transform: scaleX(-1); }
+#bs-ghost { opacity: .35; pointer-events: none; }
+.stage-msg { position: absolute; inset: auto 12px 12px; background: rgba(0,0,0,.6); color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 14px; text-align: center; }
+.hud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 8px; }
+.hud > div { background: rgba(0,0,0,.55); color: #fff; border-radius: 10px; padding: 6px 10px; display: flex; flex-direction: column; min-width: 0; }
+.hud-num { font: 500 34px/1 var(--font-data); font-variant-numeric: tabular-nums; }
+.hud-num.sm { font-size: 20px; line-height: 1.3; }
+.hud-lbl { font-size: 11px; opacity: .85; }
+.guide { position: absolute; inset: 6% 22%; border: 2px dashed rgba(255,255,255,.45); border-radius: 40% 40% 12px 12px; pointer-events: none; }
+.feedback { margin: 0; min-height: 1.6em; font-weight: 500; color: var(--field); text-align: center; }
+
+.consent { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.consent p { margin: 0; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.check input { width: auto; }
+.filebtn { display: inline-flex; justify-content: center; align-items: center; }
+#bs-main { display: flex; flex-direction: column; gap: 12px; }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compare figure, .gallery figure { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.compare img, .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: var(--soon); }
+.compare figcaption, .gallery figcaption { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+.span2 { grid-column: 1 / -1; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gallery .del { border: 0; background: none; color: var(--danger); font: 13px var(--font-body); cursor: pointer; padding: 2px 4px; }
+
+.result { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.guesses { display: flex; flex-direction: column; gap: 6px; }
+.guess { position: relative; overflow: hidden; display: flex; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 15px var(--font-body); cursor: pointer; text-align: left; }
+.guess > span { position: relative; z-index: 1; }
+.guess i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--field) 16%, transparent); }
+.guess .pct { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.guess.off { cursor: default; color: var(--muted); }
+#fd-search { width: 100%; }
+.menulist { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.menuitem { display: flex; justify-content: space-between; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 15px var(--font-body); cursor: pointer; }
+.menuitem .meta { color: var(--muted); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.menuitem:hover, .menuitem:focus-visible, .guess:hover { border-color: var(--field); }
+.picked { background: var(--surface); border: 1.5px solid var(--field); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.pick-name { font: 500 20px var(--font-display); }
+@media (min-width: 480px) { .menulist { grid-template-columns: 1fr 1fr; } }
+
+/* ===== ธีมหน้าหลัก: การ์ดผู้เล่น + ภารกิจมุมตัด ===== */
+html { background: #070D1D; }
+body { min-height: 100vh; background: linear-gradient(180deg, #0A1730 0%, #070D1D 55%, #120F2A 100%); }
+body::before, .topbar { background: #0A1730; }
+.topbar { border-bottom-color: #16233D; }
+.hero { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 18px; border: 1.5px solid #6C7A96; border-radius: 20px; background: linear-gradient(160deg, #16233D, #0C1528); }
+.avatar { width: 72px; height: 72px; margin: 6px; border-radius: 50%; display: grid; place-items: center; position: relative; background: radial-gradient(circle, #1B3A5C, #0A1424); }
+.avatar::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 3px solid #fff; border-left-color: transparent; border-bottom-color: transparent; transform: rotate(20deg); }
+.avatar::after { content: ""; position: absolute; inset: 1px; border-radius: 50%; border: 2px dashed #2BC4B4; }
+.avatar span { font: 600 30px var(--font-display); color: #E6F1FF; }
+.hero-main { min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.hero-main h1 { font: 600 26px/1.2 var(--font-display); overflow-wrap: anywhere; }
+.streak { font: 500 15px var(--font-body); color: #FFC83D; background: linear-gradient(180deg, #6B4A12, #4A3410); border: 1.5px solid #C9952A; border-radius: 999px; padding: 3px 14px; box-shadow: 0 0 10px rgba(201,149,42,.35); white-space: nowrap; }
+.hero-rank { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hex { width: 52px; height: 46px; display: grid; place-items: center; font: 700 20px var(--font-display); color: #fff; background: #7A8494; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.hero-lv { font: 600 13px var(--font-data); letter-spacing: 2px; color: #B9C4D8; white-space: nowrap; }
+#view-home .levelcard { border: 1.5px solid #6C7A96; border-radius: 20px; background: linear-gradient(160deg, #141F38, #0C1528); box-shadow: none; }
+#view-home .lc-top { align-items: center; gap: 12px; }
+#view-home .lc-label { display: none; }
+.reset-lbl { font-size: 15px; color: #E6F1FF; }
+.reset-time { font: 600 26px/1.2 var(--font-data); color: #3D9BFF; font-variant-numeric: tabular-nums; }
+.datebox { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.datebox b { color: #2FA58C; font-family: var(--font-display); font-weight: 600; }
+.qhead { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.qtitle { font: 600 20px var(--font-display); letter-spacing: 2px; margin: 0; }
+.qall { color: #4C9BFF; text-decoration: none; font-size: 14px; }
+.quest { position: relative; isolation: isolate; border: 0; border-radius: 0; padding: 16px 18px; grid-template-columns: auto 1fr auto; gap: 10px 14px;
+  background: linear-gradient(45deg, #3D9BFF 0, #1B2C4F 12%, #1B2C4F 88%, #3D9BFF 100%);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px)); }
+.quest::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: linear-gradient(135deg, #0D1A33, #0A0F21);
+  clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 19px 100%, 0 calc(100% - 19px)); }
+.quest.done { background: #3D9BFF; }
+.q-box { width: 30px; height: 30px; border: 2px solid #3A7BD5; border-radius: 7px; display: grid; place-items: center; color: #4CC9FF; font-weight: 700; }
+.quest.done .q-box { border-color: #4CC9FF; box-shadow: 0 0 8px #4CC9FF; }
+.q-body { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; }
+.q-name { color: #2FB79A; font-family: var(--font-display); font-weight: 500; line-height: 1.35; }
+.q-tag { font: 600 12px var(--font-data); color: #5BD66B; background: #12301C; border: 1px solid #1E4A2B; border-radius: 6px; padding: 2px 8px; }
+.q-num { display: flex; flex-direction: column; align-items: flex-end; }
+.q-num b { font: 500 22px/1.2 var(--font-display); color: #fff; }
+.q-xp { color: #4C9BFF; font: 600 14px var(--font-data); }
+.tabbar { background: #0B1222; border-top-color: #16233D; }
+.tabbar a[aria-current="page"] { color: #35D46A; text-shadow: 0 0 10px #35D46A; }
+.tabbar { grid-template-columns: repeat(6, 1fr); }
+.tabbar a { font-size: 11px; }
+
+/* ธีมสีจากร้านค้า */
+:root[data-accent="purple"] { --field: #B388FF; --gold: #4CC9FF; --qline: #9B6BFF; }
+:root[data-accent="red"] { --field: #FF5C7A; --gold: #FFC83D; --qline: #FF3D5E; }
+:root[data-accent="gold"] { --field: #FFC83D; --gold: #FF8A3D; --qline: #E0A82E; }
+.quest { background: linear-gradient(45deg, var(--qline, #3D9BFF) 0, #1B2C4F 12%, #1B2C4F 88%, var(--qline, #3D9BFF) 100%); }
+.quest.done { background: var(--qline, #3D9BFF); }
+
+.topbar { gap: 8px; }
+.brand { margin-right: auto; }
+.gold-chip { color: #FFC83D; text-decoration: none; font: 600 14px var(--font-data); border: 1px solid #6B4A12; background: #241A08; border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+
+/* ค่าสถานะ */
+.stat-cell .sc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.stat-cell .sc-bar { height: 4px; background: #13233F; border-radius: 9px; overflow: hidden; margin-top: 4px; }
+.stat-cell .sc-bar i { display: block; height: 100%; background: var(--field); }
+.stat-cell small { font-size: 11px; color: var(--muted); line-height: 1.4; }
+.pf-title { color: #FFC83D; font: 500 15px var(--font-display); text-align: center; text-shadow: 0 0 8px rgba(255,200,61,.5); }
+.pf-title:empty { display: none; }
+.who-panel { display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.who-row { display: flex; flex-direction: column; gap: 4px; }
+.who-row .wr-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.who-row .wr-top b { font: 600 14px var(--font-data); white-space: nowrap; }
+.who-row .wr-bar { height: 8px; background: #13233F; border-radius: 9px; overflow: hidden; }
+.who-row .wr-bar i { display: block; height: 100%; background: var(--field); border-radius: 9px; }
+.who-row.ok .wr-bar i { background: #35D46A; }
+.who-row.ok .wr-top b { color: #35D46A; }
+
+/* กล้อง: แถบความลึกของท่า */
+#cam-moves .chip { font-size: 13px; padding: 5px 11px; }
+.depth { position: absolute; right: 10px; top: 76px; bottom: 60px; width: 14px; border-radius: 9px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); overflow: hidden; }
+.depth i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: #4CC9FF; transition: height .08s linear; }
+.depth i.full { background: #35D46A; }
+.depth b { position: absolute; left: 0; right: 0; bottom: calc(100% / 1.2); border-top: 2px dashed #fff; }
+.repstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.repstats:empty { display: none; }
+.repstats div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.repstats b { display: block; font: 600 20px var(--font-data); }
+.repstats span { font-size: 12px; color: var(--muted); }
+
+/* ร้านค้า */
+.goldcard { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px; border-radius: 14px; border: 1px solid #6B4A12; background: linear-gradient(160deg, #2A1E08, #120D04); }
+.goldcard > span, .goldcard small { color: #C9A35A; font-size: 13px; }
+.goldcard b { font: 600 32px var(--font-data); color: #FFC83D; text-shadow: 0 0 12px rgba(255,200,61,.5); }
+.active-fx { display: flex; flex-wrap: wrap; gap: 8px; }
+.active-fx span { font-size: 13px; border: 1px solid var(--field); color: var(--field); border-radius: 999px; padding: 3px 10px; }
+.shopgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shopgrid:empty { display: none; }
+.item { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 10px; background: linear-gradient(180deg, #0D1A33, #0A0F21); border: 1px solid var(--line); min-width: 0; }
+.item.owned { border-color: var(--field); }
+.item .it-icon { font-size: 22px; line-height: 1; }
+.item b { font: 500 15px var(--font-display); }
+.item p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; flex: 1; }
+.item .it-price { font: 600 14px var(--font-data); color: #FFC83D; }
+.item .btn { padding: 7px 10px; font-size: 14px; }
+.item .it-del { border: 0; background: none; color: var(--danger); font: 12px var(--font-body); cursor: pointer; padding: 0; align-self: flex-start; }
+.modelbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.modelbox summary { cursor: pointer; color: var(--field); font-size: 14px; }
+.modelbox[open] { display: flex; flex-direction: column; gap: 8px; }
+.guess .kc { color: #FFC83D; }
+.two-seg { grid-template-columns: 1fr 1fr; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.ltable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ltable th, .ltable td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ltable th:first-child, .ltable td:first-child { text-align: left; }
+.ltable th { color: var(--muted); font-weight: 500; }
+.ltable tr.total td { font-weight: 600; color: var(--field); border-bottom: 0; }
+.ltable .empty { text-align: center; color: var(--muted); }
+.copybox { width: 100%; min-height: 120px; font: 12px var(--font-data); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.acc-good { color: #35D46A; } .acc-mid { color: #FFC83D; } .acc-low { color: var(--danger); }
+.avatar.has-deco::before, .avatar.has-deco::after { display: none; }
+.deco { position: absolute; inset: -20%; pointer-events: none; }
+.deco svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.dspin { transform-origin: 60px 60px; animation: dspin 14s linear infinite; }
+.dspin.slow { animation-duration: 30s; }
+@keyframes dspin { to { transform: rotate(360deg); } }
+.tw { animation: tw 1.6s ease-in-out infinite; }
+.tw1 { animation-delay: .5s; } .tw2 { animation-delay: 1s; }
+@keyframes tw { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .dspin, .tw { animation: none; } }
+
+/* ===== ร้านค้า: แถวสินค้าแบบการ์ดภาพตัวอย่าง ===== */
+#view-shop { gap: 18px; }
+.ebanner { position: relative; overflow: hidden; border-radius: 18px; padding: 22px 16px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.12), transparent 50%), linear-gradient(135deg, #0B3D2E 0%, #0E2A3A 50%, #4A0E1C 100%); border: 1px solid #2E5E4E; }
+.eb-snow { position: absolute; inset: 0; opacity: .7; pointer-events: none;
+  background-image: radial-gradient(2px 2px at 12% 20%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 30% 70%, #fff 50%, transparent 51%), radial-gradient(2.5px 2.5px at 55% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 72% 80%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 88% 25%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 45% 90%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 95% 60%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 5% 85%, #fff 50%, transparent 51%); }
+.eb-tag { position: relative; font: 600 12px var(--font-body); letter-spacing: .3px; color: #A5D6A7; }
+.eb-title { position: relative; font: 600 34px/1.1 var(--font-display); letter-spacing: 4px; color: #F1FFF6; text-shadow: 0 0 18px rgba(165,214,167,.6); }
+.eb-sub { position: relative; margin: 0; font-size: 14px; color: #D7EDE0; max-width: 34ch; }
+.eb-left { position: relative; font: 600 12px var(--font-data); color: #FFCDD2; border: 1px solid #E57373; border-radius: 999px; padding: 3px 12px; margin-top: 4px; }
+.goldbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; border: 1px solid #6B4A12; background: linear-gradient(160deg, #2A1E08, #120D04); }
+.goldbar > span { color: #C9A35A; font-size: 13px; display: flex; flex-direction: column; }
+.goldbar small { font-size: 11px; opacity: .8; }
+.goldbar b { font: 600 24px var(--font-data); color: #FFC83D; white-space: nowrap; }
+.ssec { display: flex; flex-direction: column; gap: 10px; }
+.shead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.shead h2 { font: 600 15px var(--font-display); letter-spacing: .3px; color: var(--muted); margin: 0; }
+.shead-r { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.shead-r b { color: var(--field); font-family: var(--font-data); }
+.srow { display: grid; grid-auto-flow: column; grid-auto-columns: 46%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin: 0 -16px; padding-inline: 16px; scrollbar-width: none; }
+.srow::-webkit-scrollbar { display: none; }
+@media (min-width: 720px) { .srow { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); margin: 0; padding-inline: 0; overflow: visible; } }
+.scard { scroll-snap-align: start; display: flex; flex-direction: column; text-align: left; padding: 0; border-radius: 14px; overflow: hidden; cursor: pointer; background: #161B26; border: 1px solid #232B3B; color: var(--ink); font-family: var(--font-body); }
+.scard:hover, .scard:focus-visible { border-color: var(--field); }
+.scard.using { border-color: var(--field); box-shadow: 0 0 0 1px var(--field); }
+.sc-prev { position: relative; aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: radial-gradient(circle at 50% 45%, #1E2534, #0C0F16 70%); }
+.sc-prev.ev, .sheet-prev.ev { background: radial-gradient(circle at 50% 45%, #183A30, #0C1412 70%); }
+.av-wrap { position: relative; width: 52%; aspect-ratio: 1; }
+.av-wrap.big { width: 120px; }
+.av { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; background: #2B3550; color: #C7D2E8; font: 600 22px var(--font-display); }
+.av-wrap.big .av { font-size: 40px; }
+.sc-title { font: 500 12px var(--font-display); color: #FFC83D; text-shadow: 0 0 8px rgba(255,200,61,.5); text-align: center; padding: 0 6px; }
+.sc-swatch { display: flex; gap: 4px; } .sc-swatch i { width: 18px; height: 6px; border-radius: 4px; }
+.sc-badge { position: absolute; top: 8px; left: 8px; font: 700 10px var(--font-data); letter-spacing: 1px; padding: 2px 7px; border-radius: 6px; }
+.sc-badge.off { background: #FFC83D; color: #2A1E08; } .sc-badge.new { background: #4CC9FF; color: #03101F; }
+.sc-badge.hot { background: #FF5C7A; color: #fff; } .sc-badge.ev { background: #2E7D32; color: #E8F5E9; }
+.sc-body { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; flex: 1; }
+.sc-name { font: 600 15px/1.3 var(--font-display); }
+.sc-desc { font-size: 12px; color: var(--muted); line-height: 1.4; flex: 1; }
+.sc-price { margin-top: 6px; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; font-family: var(--font-data); }
+.sc-price s { color: var(--muted); font-size: 12px; } .sc-price b { color: #FFC83D; font-size: 14px; }
+.sc-own { color: var(--field); font: 600 13px var(--font-body); } .sc-lock { color: var(--muted); font: 12px var(--font-body); }
+.sheet-back { position: fixed; inset: 0; z-index: 25; background: rgba(2,5,12,.72); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 520px; background: #121826; border: 1px solid #232B3B; border-bottom: 0; border-radius: 20px 20px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 6px; max-height: 92vh; overflow-y: auto; }
+.sheet-prev { border-radius: 14px; padding: 34px 0 26px; display: flex; flex-direction: column; align-items: center; gap: 12px; background: radial-gradient(circle at 50% 45%, #1E2534, #0C0F16 70%); }
+.sheet h2 { font: 600 22px var(--font-display); margin: 8px 0 0; }
+.sheet p { margin: 0; }
+.sheet .row { margin-top: 8px; }
+
+/* ==========================================================
+   แอนิเมชันเวลากด และตอนเปลี่ยนหน้า (ปิดอัตโนมัติถ้าเครื่องตั้งค่าลดการเคลื่อนไหว)
+   ========================================================== */
+.tile, .btn, .chip, .scard, .seg-btn, .menuitem, .guess, .tabbar a, .who, .gold-chip, .quest, .stat-cell, .item, .qall {
+  transition: transform .14s cubic-bezier(.2,.8,.3,1), border-color .2s, box-shadow .2s, background-color .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tile:active, .btn:not(:disabled):active, .chip:active, .scard:active, .seg-btn:active, .menuitem:active, .guess:active, .who:active, .gold-chip:active { transform: scale(.97); }
+.tabbar a:active .ic { transform: scale(.82); }
+.tile, .btn, .scard, .menuitem, .seg-btn, .chip, .tabbar a { position: relative; overflow: hidden; }
+
+/* เปลี่ยนหน้า: ส่วนต่าง ๆ ค่อย ๆ เลื่อนขึ้นมาทีละชิ้น */
+.view.enter > * { animation: rise .3s ease-out both; }
+.view.enter > *:nth-child(2) { animation-delay: .04s; } .view.enter > *:nth-child(3) { animation-delay: .08s; }
+.view.enter > *:nth-child(4) { animation-delay: .12s; } .view.enter > *:nth-child(5) { animation-delay: .16s; }
+.view.enter > *:nth-child(6) { animation-delay: .2s; } .view.enter > *:nth-child(n+7) { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* หน้าต่างดูสินค้า: เลื่อนขึ้นจากล่าง */
+.sheet-back:not([hidden]) { animation: fadein .2s ease-out; }
+.sheet-back:not([hidden]) .sheet { animation: sheetup .32s cubic-bezier(.2,.9,.3,1); }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes sheetup { from { transform: translateY(40px); opacity: .4; } }
+
+/* ข้อความแจ้งเตือนเด้งขึ้น */
+.toast:not([hidden]) { animation: toastin .2s ease-out; }
+@keyframes toastin { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.shead h2, .sec, .qtitle { transition: color .2s; }
+
+/* ==========================================================
+   ลดเอฟเฟกต์: สีฟ้าเดิมคงไว้ แต่แสงเรืองเหลือเฉพาะการ์ดเลเวลในหน้าสถานะ
+   ========================================================== */
+html, body { background: #08101F; }
+body { background: #08101F; }
+body::before, .topbar { background: #08101F; }
+* { text-shadow: none !important; }
+.status-title { letter-spacing: 2px; }
+.stat-cell { box-shadow: none; background: #0B1424; }
+.streak { box-shadow: none; background: transparent; border: 1px solid #6B4A12; color: #FFC83D; font-size: 14px; }
+.quest.done .q-box { box-shadow: none; }
+.gold-chip { background: transparent; }
+.goldbar { background: #0B1424; border-color: #2A3550; }
+.ebanner { background: #0E2A22; border-color: #23423A; }
+.eb-title { letter-spacing: 2px; }
+.sc-prev, .sheet-prev { background: #0E1320; }
+.sc-prev.ev, .sheet-prev.ev { background: #0F1F1A; }
+.tabbar { background: #0B1222; }
+.tabbar a { gap: 3px; padding: 9px 2px 10px; }
+.tabbar .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar a[aria-current="page"] { color: var(--field); }
+.hero, #view-home .levelcard { background: #0D1628; }
+.shead h2 { color: var(--ink); letter-spacing: 0; }
+.datebox { text-align: right; color: var(--muted); font-size: 13px; }
+.qtitle, .sec { letter-spacing: 0; }
+html { scroll-padding-bottom: 96px; }
+/* ===== ปรับจากการรีวิว ===== */
+/* 1) กล้องก่อนเปิด: กรอบเล็กลง ปุ่มอยู่กลาง ซ่อนตัวเลขที่ยังไม่มีความหมาย */
+.cam-idle { display: none; }
+.stage.idle { aspect-ratio: 16 / 10; }
+#view-workout .stage.idle { aspect-ratio: 16 / 10; }
+.stage.idle .cam-idle { display: flex; position: absolute; inset: 0; z-index: 2; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; }
+.stage.idle .cam-idle span { font-size: 13px; color: #9FB0CF; max-width: 30ch; }
+.cam-go { padding: 14px 28px; font-size: 17px; }
+.stage.idle .hud, .stage.idle .depth { display: none; }
+/* 2) หน้าภารกิจ */
+.qsub { font-size: 12px; color: var(--muted); }
+.hq-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.hq-detail { font: 500 12px var(--font-data); color: #FFC83D; }
+.hq-row.claimed .hq-detail { color: var(--muted); }
+.hq-bar { height: 4px; background: #13233F; border-radius: 9px; overflow: hidden; }
+.hq-bar i { display: block; height: 100%; background: var(--field); border-radius: 9px; }
+.hq.detailed .hq-row { align-items: flex-start; padding: 14px 0; }
+.hq.detailed .hq-ic { margin-top: 2px; }
+/* 3) สถานะ: สูตรซ่อนไว้ แตะเพื่อดู */
+button.stat-cell { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.stat-cell small { display: none; }
+.stat-cell[aria-expanded="true"] small { display: block; margin-top: 4px; font-size: 12px; color: #A9B8D6; }
+.stat-cell[aria-expanded="true"] { border-color: var(--field); }
+/* 4) ตัวอย่างในช่องกรอกจางลง ไม่ให้ดูเหมือนกรอกแล้ว */
+input::placeholder { color: var(--muted); opacity: .5; }
+/* 5) ข้อความไทยไม่ใช้ฟอนต์ตัวพิมพ์ดีด (ฟอนต์นั้นไม่มีตัวไทย) */
+.hero-sub, .lc-sub, .who-row .wr-top b, .repstats b, .fcard li span, .nx-reset, .hq-detail, .shop-gold b { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+/* 6) สถิติ: ป้ายชนิดรายการ */
+.hk { display: inline-block; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 4px; margin-right: 8px; vertical-align: 1px; }
+.hk-ex { background: color-mix(in srgb, var(--field) 18%, transparent); color: var(--field); }
+.hk-pick { background: rgba(255,200,61,.15); color: #FFC83D; }
+/* 7) ร้านค้า: แบนเนอร์กระชับ */
+.shop-gold { margin: 0; font-size: 13px; color: var(--muted); }
+.shop-gold b { color: #FFC83D; font-size: 15px; }
+.ebanner { padding: 14px 16px 14px; gap: 4px; }
+.eb-title { font-size: 26px; }
+.eb-sub { font-size: 13px; }
+@media (min-width: 900px) { .ebanner { padding: 22px 24px; } .eb-title { font-size: 36px; } }
+/* 8) ปุ่มชิปสูงพอให้นิ้วกดง่าย */
+.chip, #cam-moves .chip { min-height: 44px; padding: 8px 14px; display: inline-flex; align-items: center; }
+/* ฟอร์มเพิ่มกิจกรรม: ช่องชื่อเต็มแถว หมวดกับปุ่มอยู่แถวเดียวกัน */
+.add-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.add-form input { grid-column: 1 / -1; }
+/* ปุ่มที่ยังกดไม่ได้: อ่านออก แต่ดูออกว่ายังไม่พร้อม */
+.btn:disabled { opacity: 1; color: var(--muted); border-style: dashed; background: transparent; }
+.btn.primary:disabled { background: transparent; border-color: var(--line); }
+
+/* ===== หน้าหลัก (โครงใหม่) ===== */
+.h-hero { order: 1; } .h-next { order: 2; } .h-qhead { order: 3; } .h-quests { order: 4; } .h-week { order: 5; } .h-more { order: 6; }
+.hero.h-hero { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.hero-top { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+.hero-sub { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); font-family: var(--font-data); flex-wrap: wrap; }
+.hero .xpbar { height: 8px; background: #13233F; border-radius: 9px; }
+.hero .xpfill { background: var(--gold); }
+.nextcard { position: relative; background: #0D1628; border: 1.5px solid var(--field); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.nextcard.all-done { border-color: #35D46A; }
+.nx-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.nx-label { font: 500 13px var(--font-display); color: var(--field); }
+.nextcard.all-done .nx-label { color: #35D46A; }
+.nx-reset { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.nx-reset b { font-family: var(--font-data); font-weight: 500; color: var(--ink); }
+.nx-title { margin: 0; font: 500 19px/1.35 var(--font-display); }
+.nx-bar { height: 8px; background: #13233F; border-radius: 9px; overflow: hidden; }
+.nx-bar i { display: block; height: 100%; background: var(--field); border-radius: 9px; transition: width .5s ease; }
+.nx-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.nx-foot .btn { padding: 9px 14px; font-size: 15px; }
+.nx-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.nx-hint a { color: var(--field); }
+.qtitle span { color: var(--muted); font-family: var(--font-data); font-size: 14px; font-weight: 500; }
+.hq { list-style: none; margin: 0; padding: 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.hq-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; min-height: 48px; }
+.hq-row:first-child { border-top: 0; }
+.hq-row[data-go] { cursor: pointer; }
+.hq-row[data-go]:active { opacity: .7; }
+.hq-ic { width: 20px; height: 20px; flex: none; border-radius: 50%; border: 1.5px solid var(--muted); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.hq-ic.ready { border-color: var(--field); background: color-mix(in srgb, var(--field) 20%, transparent); }
+.hq-ic.ok { border-color: #35D46A; background: #35D46A; color: #06140D; }
+.hq-name { flex: 1; min-width: 0; line-height: 1.4; }
+.hq-row.claimed .hq-name { color: var(--muted); text-decoration: line-through; }
+.hq-meta { font: 500 13px var(--font-data); color: var(--muted); white-space: nowrap; }
+.hq-claim { padding: 6px 12px; font-size: 13px; }
+.weekcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.wk-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wk-head .qtitle { font-size: 16px; margin: 0; }
+#home-wk-state { font-size: 13px; color: #35D46A; }
+#home-who { display: flex; flex-direction: column; gap: 12px; }
+.morelinks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.morelinks a { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform .14s, border-color .2s; }
+.morelinks a:active { transform: scale(.97); }
+.morelinks b { font: 500 15px var(--font-display); }
+.morelinks span { font-size: 12px; color: var(--muted); }
+@media (hover: hover) { .morelinks a:hover { border-color: var(--field); } .hq-row[data-go]:hover .hq-name { color: var(--field); } }
+@media (min-width: 900px) {
+  #view-home .h-col { gap: 16px; }
+  .h-qhead { margin-top: 4px; }
+}
+   /* ไม่ให้เมนูล่างบังสิ่งที่เลื่อนไปหา */
+@media (min-width: 900px) { html { scroll-padding-bottom: 16px; } }
+/* ===== โภชนาการและคู่มือ ===== */
+.nut-hero { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 12px; background: #0D1628; border: 1px solid var(--line); }
+.nh-lbl { font-size: 13px; color: var(--muted); }
+.nh-num { font: 600 32px/1.2 var(--font-data); color: var(--field); }
+.nh-sub { font-size: 14px; }
+.callout { margin: 0; padding: 12px 14px; border-left: 3px solid var(--field); background: #0B1424; border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.65; }
+.foodgrid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 600px) { .foodgrid { grid-template-columns: 1fr 1fr; } }
+.fcard { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.fcard > b { font: 500 17px var(--font-display); color: var(--field); }
+.fcard p { margin: 0; font-size: 13px; color: var(--muted); }
+.fcard ul { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.fcard li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.fcard li span { font-family: var(--font-data); color: #FFC83D; white-space: nowrap; }
+.timeline { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.timeline li { position: relative; padding: 6px 0 12px 18px; display: flex; flex-direction: column; gap: 2px; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 11px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--field); }
+.timeline b { font-weight: 500; } .timeline span { font-size: 14px; color: var(--muted); }
+.avoid { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.avoid li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0 10px 14px; border-bottom: 1px solid var(--line); position: relative; }
+.avoid li::before { content: ""; position: absolute; left: 0; top: 17px; width: 6px; height: 6px; border-radius: 50%; background: var(--danger); }
+.avoid b { font-weight: 500; } .avoid span { font-size: 14px; color: var(--muted); }
+.mgroups { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 600px) { .mgroups { grid-template-columns: 1fr 1fr; } }
+.mgroup { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.mgroup > b { font: 500 16px var(--font-display); }
+.mgroup p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.refs { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.refs a, .manual a { color: var(--field); }
+.manual { display: flex; flex-direction: column; gap: 8px; }
+.manual details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; }
+.manual details[open] { padding-bottom: 12px; border-color: color-mix(in srgb, var(--field) 50%, var(--line)); }
+.manual summary { cursor: pointer; padding: 13px 0; font: 500 16px var(--font-display); list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.manual summary::-webkit-details-marker { display: none; }
+.manual summary::after { content: "+"; color: var(--field); font-family: var(--font-data); transition: transform .2s; }
+.manual details[open] summary::after { transform: rotate(45deg); }
+.manual ol, .manual ul { margin: 0 0 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.6; }
+.manual p { margin: 8px 0; font-size: 14px; line-height: 1.6; }
+.manual dl { margin: 0; font-size: 14px; } .manual dt { font-weight: 500; margin-top: 8px; } .manual dd { margin: 2px 0 0; color: var(--muted); line-height: 1.6; }
+.gd-table td.wrap { white-space: normal; text-align: left; min-width: 0; }
+.gd-table td:first-child { white-space: nowrap; vertical-align: top; }
+.gd-table td, .gd-table th { text-align: left; }
+@media (min-width: 900px) { #view-nutrition, #view-guide { max-width: 820px; width: 100%; margin-inline: auto; } }
+
+
+/* ==========================================================
+   รองรับจอกว้าง (คอมพิวเตอร์ แท็บเล็ตแนวนอน)
+   มือถือใช้แบบเดิม ตั้งแต่ 900px ขึ้นไปเมนูย้ายไปเป็นแถบด้านซ้าย
+   ========================================================== */
+/* มือถือ: ไม่แบ่งคอลัมน์ เรียงตามลำดับเดิม */
+.h-col { display: contents; }
+.h-hero { order: 1; } .h-level { order: 2; } .h-qhead { order: 3; } .h-quests { order: 4; }
+.h-today { order: 5; } .h-menuh { order: 6; } .h-tiles { order: 7; }
+@media (min-width: 600px) {
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+}
+@media (hover: hover) {
+  .tile:hover, .scard:hover, .menuitem:hover { transform: translateY(-2px); border-color: var(--field); }
+  .tabbar a:hover { color: var(--ink); }
+}
+@media (min-width: 900px) {
+  body { padding-left: 92px; }
+  .tabbar { top: 0; bottom: 0; right: auto; width: 92px; grid-template-columns: 1fr; grid-auto-rows: min-content; align-content: center; gap: 6px;
+    border-top: 0; border-right: 1px solid var(--line); padding: 0; }
+  .tabbar a { padding: 12px 4px; font-size: 12px; border-radius: 10px; margin: 0 8px; }
+  .tabbar a[aria-current="page"] { background: color-mix(in srgb, var(--field) 12%, transparent); }
+  .topbar { padding-inline: 32px; }
+  main { max-width: 1080px; padding: 28px 32px 48px; }
+  .toast { bottom: 28px; left: calc(50% + 46px); }
+
+  /* หน้าที่เป็นฟอร์มหรือกล้อง: จำกัดความกว้างให้อ่านง่าย */
+  #view-pick, #view-workout, #view-body, #view-food, #view-quest { max-width: 680px; width: 100%; margin-inline: auto; }
+  .stage { max-width: 520px; width: 100%; margin-inline: auto; }
+  #view-workout .stage, #view-food .stage { aspect-ratio: 4 / 3; max-width: 680px; }   /* กล้องโน้ตบุ๊กเป็นแนวนอน */
+
+  /* หน้าหลัก: 2 คอลัมน์ ซ้ายโปรไฟล์และภารกิจ ขวาเลเวล สรุป และเมนู */
+  #view-home { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 28px; align-items: start; }
+  #view-home .h-col { display: flex; flex-direction: column; gap: 14px; }
+  .h-qhead, .h-menuh { margin-top: 8px; }
+  .h-hero, .h-level { min-height: 150px; }
+  #view-home .tiles { grid-template-columns: repeat(2, 1fr); }
+
+  /* สถานะ / สถิติ / ผลทดสอบ */
+  .statusbars { grid-template-columns: repeat(4, 1fr); }
+  #view-stats .today, #view-food .today { gap: 14px; }
+  #view-lab form { max-width: 640px; }
+
+  /* ร้านค้า: แบนเนอร์กว้างขึ้น การ์ดแถวละ 4 */
+  .ebanner { padding: 34px 24px 28px; }
+  .eb-title { font-size: 44px; }
+  .srow { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+
+  /* หน้าต่างดูสินค้า: อยู่กลางจอแทนการเลื่อนจากล่าง */
+  .sheet-back { align-items: center; padding-left: 92px; }
+  .sheet { border-radius: 16px; border-bottom: 1px solid #232B3B; max-width: 440px; }
+}
+@media (min-width: 1200px) {
+  #view-home .tiles { grid-template-columns: repeat(3, 1fr); }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
+</style>
+
+<header class="topbar">
+  <div class="brand">Daily<span>Pick</span></div>
+  <a class="gold-chip" href="#shop" aria-label="ร้านค้า">◆ <span id="top-gold">0</span> G</a>
+  <button class="who" id="btn-profile" type="button" aria-label="เปิดโปรไฟล์">
+    <span class="rank-chip" id="top-rank">E</span>
+    <span id="top-level">Lv.1</span>
+  </button>
+</header>
+
+<main id="app">
+  <!-- ===== หน้าหลัก ===== -->
+  <section class="view" id="view-home">
+    <div class="h-col h-left">
+    <div class="hero h-hero">
+      <div class="hero-top">
+        <div class="avatar" aria-hidden="true"><span id="home-avatar"></span><div class="deco" id="home-deco"></div></div>
+        <div class="hero-main"><h1 id="home-name">Player</h1><span class="streak" id="home-streak">0 วัน</span></div>
+        <div class="hero-rank"><div class="hex" id="home-rank">E</div><div class="hero-lv">LEVEL <span id="home-level">1</span></div></div>
+      </div>
+      <div class="xpbar"><div class="xpfill" id="home-xpfill"></div></div>
+      <div class="hero-sub"><span id="home-xptext">0 / 100 XP</span><span id="home-today">วันนี้ 0 นาที</span></div>
+    </div>
+
+    <div class="nextcard h-next" id="home-next"></div>
+
+    <div class="qhead h-qhead"><h2 class="qtitle">ภารกิจวันนี้ <span id="home-qcount"></span></h2><a class="qall" href="#quest">ทั้งหมด ›</a></div>
+    <ul class="hq h-quests" id="home-quests"></ul>
+    </div>
+
+    <div class="h-col h-right">
+    <div class="weekcard h-week">
+      <div class="wk-head"><h2 class="qtitle">7 วันล่าสุดเทียบเกณฑ์ WHO</h2><span id="home-wk-state"></span></div>
+      <div id="home-who"></div>
+      <a class="qall" href="#profile">ดูค่าสถานะ ›</a>
+    </div>
+
+    <div class="morelinks h-more">
+      <a href="#nutrition"><b>โภชนาการ</b><span>กินอะไรช่วยสร้างกล้าม</span></a>
+      <a href="#guide"><b>คู่มือ</b><span>วิธีใช้งานแอป</span></a>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===== Daily Pick ===== -->
+  <section class="view" id="view-pick" hidden>
+    <h1 class="title">สุ่มกิจกรรม</h1>
+    <p class="lead">เลือกหมวด แล้วให้ระบบช่วยตัดสินใจว่าจะทำอะไรต่อ</p>
+    <div class="chips" id="pick-cats" role="group" aria-label="หมวดหมู่"></div>
+
+    <div class="pickcard" id="pick-card">
+      <div class="pc-cat" id="pick-result-cat">พร้อมสุ่ม</div>
+      <div class="pc-name" id="pick-result">กดปุ่มด้านล่าง</div>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btn-roll" type="button">สุ่มกิจกรรม</button>
+      <button class="btn" id="btn-done" type="button" disabled>ทำแล้ว +10 XP</button>
+    </div>
+    <p class="note" id="pick-note"></p>
+
+    <h2 class="sec">เพิ่มกิจกรรมของฉัน</h2>
+    <form class="form add-form" id="form-add">
+      <input id="add-name" type="text" maxlength="40" placeholder="เช่น อ่านหนังสือ 20 หน้า" aria-label="ชื่อกิจกรรม">
+      <select id="add-cat" aria-label="หมวดหมู่"></select>
+      <button class="btn" type="submit">เพิ่ม</button>
+    </form>
+    <p class="err" id="add-err" hidden></p>
+    <ul class="list" id="custom-list"></ul>
+  </section>
+
+  <!-- ===== Training ===== -->
+  <section class="view" id="view-workout" hidden>
+    <h1 class="title">ฝึก</h1>
+    <div class="seg" role="tablist" aria-label="วิธีบันทึก">
+      <button type="button" class="seg-btn" data-mode="timer" role="tab">จับเวลา</button>
+      <button type="button" class="seg-btn" data-mode="camera" role="tab">กล้องนับท่า</button>
+      <button type="button" class="seg-btn" data-mode="manual" role="tab">บันทึกเอง</button>
+    </div>
+
+    <!-- โหมดจับเวลา: วิ่ง เดิน ปั่น ฯลฯ -->
+    <div class="mode" id="mode-timer">
+      <label class="lbl" for="tm-ex">กิจกรรม</label>
+      <select id="tm-ex"></select>
+      <div class="clock" id="tm-clock" aria-live="off">00:00</div>
+      <div class="clock-sub" id="tm-kcal">0 กิโลแคลอรีโดยประมาณ</div>
+      <div class="row">
+        <button class="btn primary" id="tm-start" type="button">เริ่ม</button>
+        <button class="btn" id="tm-pause" type="button" hidden>พัก</button>
+        <button class="btn" id="tm-finish" type="button" hidden>จบและบันทึก</button>
+      </div>
+      <button class="btn ghost" id="tm-cancel" type="button" hidden>ยกเลิกรอบนี้</button>
+      <p class="note">เวลายังเดินต่อแม้สลับไปหน้าอื่น บันทึกได้เมื่อครบอย่างน้อย 1 นาที</p>
+    </div>
+
+    <!-- โหมดกล้องนับท่า: MediaPipe Pose -->
+    <div class="mode" id="mode-camera" hidden>
+      <div class="chips" id="cam-moves" role="group" aria-label="ท่า"></div>
+      <p class="note" id="cam-howto"></p>
+      <div class="stage idle" id="cam-stage">
+        <div class="cam-idle">
+          <button class="btn primary cam-go" id="cam-start" type="button">เปิดกล้อง</button>
+          <span>หรือเลือก "นับจากวิดีโอ" / "นับเองด้วยการแตะ" ด้านล่าง</span>
+        </div>
+        <video id="cam-video" playsinline muted></video>
+        <canvas id="cam-canvas"></canvas>
+        <div class="hud">
+          <div><span class="hud-num" id="cam-count">0</span><span class="hud-lbl" id="cam-count-lbl">ครั้ง</span></div>
+          <div><span class="hud-num sm" id="cam-time">00:00</span><span class="hud-lbl">เวลา</span></div>
+          <div><span class="hud-num sm" id="cam-angle">–</span><span class="hud-lbl" id="cam-angle-lbl">ความลึก</span></div>
+        </div>
+        <div class="depth" aria-hidden="true"><i id="cam-depth"></i><b></b></div>
+        <div class="stage-msg" id="cam-msg" hidden></div>
+      </div>
+      <p class="feedback" id="cam-feedback"></p>
+      <div class="repstats" id="cam-repstats"></div>
+      <a class="qall" href="#lab">บันทึกเป็นผลทดสอบความแม่นยำ ›</a>
+      <div class="row">
+        <button class="btn" id="cam-flip" type="button" hidden>สลับกล้อง</button>
+        <button class="btn" id="cam-finish" type="button" hidden>จบและบันทึก</button>
+        <label class="btn filebtn" id="cam-videobtn">นับจากวิดีโอ<input id="cam-file" type="file" accept="video/*" hidden></label>
+        <button class="btn" id="cam-tapmode" type="button">นับเองด้วยการแตะ</button>
+      </div>
+      <div class="consent" id="cam-tapbox" hidden>
+        <p class="note" id="cam-tap-why"></p>
+        <button class="btn primary" id="cam-tap" type="button" style="font-size:22px;padding:22px">แตะ +1 ครั้ง</button>
+        <div class="row">
+          <button class="btn" id="cam-undo" type="button">ลบ 1 ครั้ง</button>
+          <button class="btn primary" id="cam-tap-finish" type="button">จบและบันทึก</button>
+        </div>
+      </div>
+      <p class="note">นับเฉพาะครั้งที่ทำถึง 100% ครั้งที่ไม่สุดจะแยกนับไว้ ครั้งแรกต้องใช้อินเทอร์เน็ตโหลดโมเดล (ประมาณ 6 MB) ผลขึ้นกับมุมกล้องและแสง</p>
+    </div>
+
+    <!-- โหมดบันทึกเอง -->
+    <div class="mode" id="mode-manual" hidden>
+      <form class="form" id="form-workout">
+        <label for="wk-ex">ประเภทกิจกรรม</label>
+        <select id="wk-ex"></select>
+        <label for="wk-min">ระยะเวลา (นาที)</label>
+        <input id="wk-min" type="number" inputmode="numeric" min="1" max="300" value="30">
+        <div class="calc" id="wk-calc"></div>
+        <p class="err" id="wk-err" hidden></p>
+        <button class="btn primary" type="submit">บันทึก</button>
+      </form>
+    </div>
+    <p class="note">ค่า MET อ้างอิง Compendium of Physical Activities (Ainsworth และคณะ, 2011) พลังงานที่แสดงเป็นค่าประมาณ</p>
+  </section>
+
+  <!-- ===== Body Scan ===== -->
+  <section class="view" id="view-body" hidden>
+    <h1 class="title">ถ่ายภาพร่างกาย</h1>
+    <p class="lead">ถ่ายภาพในท่าเดิม ระยะเดิม แล้วเทียบการเปลี่ยนแปลงตามเวลา</p>
+
+    <div class="consent" id="bs-consent">
+      <p>ภาพร่างกายจะเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปที่อื่น และลบได้ทุกเมื่อ</p>
+      <button class="btn primary" id="bs-agree" type="button">ยินยอมและเริ่มใช้งาน</button>
+    </div>
+
+    <div id="bs-main" hidden>
+      <div class="stage tall">
+        <video id="bs-video" playsinline muted></video>
+        <img id="bs-ghost" alt="" hidden>
+        <div class="guide" aria-hidden="true"></div>
+        <div class="stage-msg" id="bs-msg">เปิดกล้อง หรือเลือกรูปจากเครื่อง</div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="bs-cam" type="button">เปิดกล้อง</button>
+        <button class="btn" id="bs-shot" type="button" hidden>ถ่ายภาพ</button>
+        <label class="btn filebtn">ถ่ายรูป<input id="bs-capture" type="file" accept="image/*" capture="user" hidden></label>
+        <label class="btn filebtn">เลือกรูป<input id="bs-file" type="file" accept="image/*" hidden></label>
+      </div>
+      <label class="check"><input id="bs-ghost-on" type="checkbox" checked> แสดงภาพล่าสุดจาง ๆ เพื่อจัดท่าให้ตรงกัน</label>
+
+      <h2 class="sec">เปรียบเทียบ</h2>
+      <div class="two">
+        <div><label class="lbl" for="bs-a">ภาพก่อน</label><select id="bs-a"></select></div>
+        <div><label class="lbl" for="bs-b">ภาพหลัง</label><select id="bs-b"></select></div>
+      </div>
+      <div class="compare" id="bs-compare"></div>
+
+      <h2 class="sec">ภาพทั้งหมด</h2>
+      <div class="gallery" id="bs-gallery"></div>
+      <p class="note">ภาพถ่ายสองมิติใช้เปรียบเทียบเบื้องต้นเท่านั้น ไม่สามารถบอกน้ำหนักหรือเปอร์เซ็นต์ไขมันได้</p>
+    </div>
+  </section>
+
+  <!-- ===== โภชนาการ: อาหารกับการสร้างกล้ามเนื้อ ===== -->
+  <section class="view" id="view-nutrition" hidden>
+    <h1 class="title">โภชนาการ</h1>
+    <p class="lead">กินอย่างไรให้ร่างกายพร้อมฝึกและกล้ามเนื้อฟื้นตัวได้ดี</p>
+
+    <div class="nut-hero">
+      <span class="nh-lbl">โปรตีนที่ควรได้ต่อวัน (น้ำหนัก <b id="nu-w">-</b> กก.)</span>
+      <b class="nh-num" id="nu-range">-</b>
+      <span class="nh-sub" id="nu-meal"></span>
+      <p class="note" id="nu-basis"></p>
+    </div>
+    <p class="callout">กล้ามเนื้อโตจาก<b>การฝึกอย่างสม่ำเสมอ</b>เป็นหลัก อาหารเป็นวัตถุดิบให้ร่างกายซ่อมและสร้างกล้ามเนื้อหลังฝึก กินโปรตีนมากแต่ไม่ฝึก กล้ามเนื้อก็ไม่โตขึ้น</p>
+
+    <h2 class="sec">ควรกิน</h2>
+    <div class="foodgrid">
+      <div class="fcard"><b>โปรตีน</b><p>ซ่อมและสร้างกล้ามเนื้อ ควรกระจายกินทุกมื้อ ไม่กินรวดเดียว</p>
+        <ul><li>ไข่ไก่ 1 ฟอง <span>≈ 6 ก.</span></li><li>อกไก่ 100 ก. <span>≈ 31 ก.</span></li><li>นม 1 กล่อง (250 มล.) <span>≈ 8 ก.</span></li><li>เต้าหู้ 100 ก. <span>≈ 8 ก.</span></li><li>ปลา หมูไม่ติดมัน ถั่วเมล็ดแห้ง</li></ul></div>
+      <div class="fcard"><b>คาร์โบไฮเดรต</b><p>พลังงานหลักตอนฝึก ถ้ากินน้อยไปจะเหนื่อยเร็วและฝึกได้ไม่เต็มที่</p>
+        <ul><li>ข้าว (ข้าวกล้องดีกว่าข้าวขาว)</li><li>ขนมปังโฮลวีต</li><li>มันเทศ ข้าวโพด เผือก</li><li>กล้วย และผลไม้อื่น ๆ</li></ul></div>
+      <div class="fcard"><b>ไขมันดี</b><p>จำเป็นต่อฮอร์โมนและการดูดซึมวิตามิน กินพอประมาณ</p>
+        <ul><li>ถั่วต่าง ๆ งา</li><li>ปลา</li><li>อะโวคาโด</li><li>น้ำมันพืชแบบพอดี</li></ul></div>
+      <div class="fcard"><b>ผักและผลไม้</b><p>วิตามินและแร่ธาตุช่วยให้ร่างกายฟื้นตัวและไม่ป่วยง่าย</p>
+        <ul><li>ผักใบเขียว ผักหลากสี</li><li>ส้ม ฝรั่ง มะละกอ</li></ul></div>
+      <div class="fcard"><b>น้ำ</b><p>ดื่มก่อน ระหว่าง และหลังฝึก โดยเฉพาะตอนอากาศร้อนหรือเหงื่อออกมาก</p>
+        <ul><li>น้ำเปล่าเป็นหลัก</li><li>ปัสสาวะสีเหลืองอ่อน = ดื่มพอ</li></ul></div>
+    </div>
+
+    <h2 class="sec">ก่อนและหลังออกกำลังกาย</h2>
+    <ol class="timeline">
+      <li><b>ก่อนฝึก 1–3 ชั่วโมง</b><span>มื้อที่มีข้าวหรือแป้งกับโปรตีนเล็กน้อย เช่น ข้าวกับไข่ต้ม ขนมปังกับนม</span></li>
+      <li><b>ก่อนฝึก 30–60 นาที</b><span>ถ้าหิว กินของว่างเบา ๆ เช่น กล้วย 1 ผล</span></li>
+      <li><b>ระหว่างฝึก</b><span>จิบน้ำเป็นระยะ ถ้าฝึกนานเกิน 1 ชั่วโมงอาจต้องเติมพลังงาน</span></li>
+      <li><b>หลังฝึก ภายในประมาณ 2 ชั่วโมง</b><span>โปรตีนคู่กับแป้ง เช่น ข้าวกับอกไก่หรือปลา นมกับกล้วย</span></li>
+    </ol>
+
+    <h2 class="sec">ควรเลี่ยงหรือลด</h2>
+    <ul class="avoid">
+      <li><b>น้ำหวาน น้ำอัดลม ชานมไข่มุก</b><span>น้ำตาลสูง ได้พลังงานแต่แทบไม่มีสารอาหาร</span></li>
+      <li><b>ของทอด ขนมกรุบกรอบ</b><span>ไขมันและโซเดียมสูง อิ่มแต่ไม่ช่วยสร้างกล้ามเนื้อ</span></li>
+      <li><b>ไส้กรอก หมูยอ เนื้อแปรรูป</b><span>โซเดียมสูง เลือกเนื้อสัตว์สดไม่ติดมันแทน</span></li>
+      <li><b>อดอาหารหรือข้ามมื้อเช้า</b><span>ร่างกายไม่มีพลังงานพอสำหรับฝึก วัยรุ่นยังต้องใช้พลังงานเพื่อการเจริญเติบโตด้วย</span></li>
+      <li><b>เครื่องดื่มชูกำลัง</b><span>คาเฟอีนสูง ไม่เหมาะกับวัยรุ่น</span></li>
+      <li><b>อาหารเสริมที่ไม่รู้ที่มา</b><span>บางยี่ห้ออาจปนเปื้อนสเตียรอยด์หรือฮอร์โมน อายุต่ำกว่า 18 ปีควรได้โปรตีนจากอาหารปกติก่อน ถ้าจะใช้ควรปรึกษาผู้ปกครองหรือนักโภชนาการ</span></li>
+    </ul>
+
+    <h2 class="sec">อาหารกับกล้ามเนื้อแต่ละส่วน</h2>
+    <p class="callout">ไม่มีอาหารที่ทำให้กล้ามเนื้อส่วนใดส่วนหนึ่งโตเป็นพิเศษ ร่างกายใช้สารอาหารชุดเดียวกันซ่อมกล้ามเนื้อทุกส่วน กล้ามเนื้อส่วนไหนจะพัฒนาขึ้นอยู่กับว่า<b>ฝึกส่วนนั้น</b> ข้างล่างจึงเป็นท่าฝึกของแต่ละส่วนคู่กับเรื่องอาหารที่ควรใส่ใจ</p>
+    <div class="mgroups">
+      <div class="mgroup"><b>อก ไหล่ และแขน</b>
+        <p>ได้โปรตีนพอทุกวันและกระจายหลายมื้อ พักกล้ามเนื้อกลุ่มเดิมอย่างน้อย 1 วันก่อนฝึกซ้ำ</p>
+        <div class="chips"><button type="button" class="chip" data-train="pushup">วิดพื้น</button><button type="button" class="chip" data-train="curl">ยกดัมเบล</button></div></div>
+      <div class="mgroup"><b>ขาและสะโพก</b>
+        <p>เป็นกล้ามเนื้อมัดใหญ่ ใช้พลังงานมาก วันที่ฝึกขาควรกินข้าวหรือแป้งให้พอ</p>
+        <div class="chips"><button type="button" class="chip" data-train="squat">Squat</button><button type="button" class="chip" data-train="lunge">Lunge</button></div></div>
+      <div class="mgroup"><b>แกนกลางลำตัว</b>
+        <p>ซิทอัพไม่ได้ลดไขมันเฉพาะหน้าท้อง กล้ามท้องจะชัดขึ้นจากการกินสมดุลทั้งวันและฝึกทั้งตัว ไม่ใช่การอดอาหาร</p>
+        <div class="chips"><button type="button" class="chip" data-train="situp">ซิทอัพ</button><button type="button" class="chip" data-train="plank">Plank</button></div></div>
+      <div class="mgroup"><b>หัวใจและความอดทน</b>
+        <p>ต้องการแป้งเป็นพลังงานและน้ำมากขึ้น ถ้าเหงื่อออกมากควรดื่มน้ำให้พอ</p>
+        <div class="chips"><button type="button" class="chip" data-train="jack">Jumping Jack</button><button type="button" class="chip" data-train="highknee">ยกเข่าสูง</button></div></div>
+    </div>
+
+    <h2 class="sec">แหล่งอ้างอิง</h2>
+    <ul class="refs">
+      <li>Jäger, R. และคณะ (2017). International Society of Sports Nutrition Position Stand: Protein and exercise. <i>Journal of the International Society of Sports Nutrition, 14</i>, 20. <a href="https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0177-8" target="_blank" rel="noopener">ลิงก์</a></li>
+      <li>Current Concept Review (2023). <i>Journal of the Pediatric Orthopaedic Society of North America, 5</i>(1). <a href="https://jposna.org/index.php/jposna/article/view/599/702" target="_blank" rel="noopener">ลิงก์</a></li>
+      <li>UPMC HealthBeat. Protein for young athletes. <a href="https://www.upmc.com/healthbeat/sports-medicine/young-athletes-protein" target="_blank" rel="noopener">ลิงก์</a></li>
+      <li>กรมอนามัย กระทรวงสาธารณสุข. กรมอนามัย แนะเลือกอาหาร "ก่อน–หลัง" ออกกำลังกาย (ข่าวประชาสัมพันธ์). <a href="https://www.thaipr.net/?p=3707524" target="_blank" rel="noopener">ลิงก์</a></li>
+      <li>คณะแพทยศาสตร์ศิริราชพยาบาล มหาวิทยาลัยมหิดล. ความต้องการอาหารของวัยรุ่น (เอกสารเผยแพร่). <a href="https://www.si.mahidol.ac.th/th/division/hph/admin/news_files/538_49_1.pdf" target="_blank" rel="noopener">ลิงก์</a></li>
+      <li>Academy of Nutrition and Dietetics. How teen athletes can build muscles with protein. <a href="https://www.eatright.org/health/essential-nutrients/protein/how-teen-athletes-can-build-muscles-with-protein" target="_blank" rel="noopener">ลิงก์</a></li>
+    </ul>
+    <p class="note">ใครมีโรคประจำตัว เช่น โรคไต หรือแพ้อาหาร ควรถามแพทย์หรือนักโภชนาการก่อนเพิ่มโปรตีน</p>
+  </section>
+
+  <!-- ===== คู่มือการใช้งาน ===== -->
+  <section class="view" id="view-guide" hidden>
+    <h1 class="title">คู่มือการใช้งาน</h1>
+    <p class="lead">แตะหัวข้อเพื่อดูรายละเอียด</p>
+    <div class="manual">
+      <details open><summary>1. เริ่มต้นใช้งาน</summary>
+        <ol>
+          <li>เปิดแอปครั้งแรก กรอก<b>ชื่อเล่น น้ำหนัก และอายุ</b> แล้วกด "เริ่มใช้งาน"</li>
+          <li>น้ำหนักใช้คำนวณพลังงานที่ใช้และปริมาณโปรตีนที่แนะนำ อายุใช้เลือกเกณฑ์ WHO ให้เหมาะกับวัย</li>
+          <li>ถ้าอยากลองดูก่อน กด "ลองด้วยข้อมูลตัวอย่าง" ระบบจะใส่ข้อมูลย้อนหลัง 7 วันให้</li>
+          <li>แก้ข้อมูลส่วนตัวได้ภายหลังที่หน้า <a href="#profile">สถานะ</a> (แตะแรงก์มุมขวาบน)</li>
+          <li>ติดตั้งเป็นไอคอนบนมือถือ: เปิดเมนูของเบราว์เซอร์ แล้วเลือก "เพิ่มไปยังหน้าจอหลัก"</li>
+        </ol></details>
+
+      <details><summary>2. หน้าหลัก</summary>
+        <ul>
+          <li><b>การ์ดผู้เล่น:</b> ชื่อ จำนวนวันที่ออกกำลังกายต่อเนื่อง แรงก์ เลเวล แถบ XP และสรุปนาทีกับพลังงานที่ใช้วันนี้</li>
+          <li><b>การ์ด "ทำต่อเลย":</b> บอกภารกิจถัดไปที่ควรทำพร้อมปุ่มเริ่ม ถ้าทำภารกิจครบแล้วจะเปลี่ยนเป็นปุ่ม "รับรางวัล" และมีเวลาที่ภารกิจจะรีเซ็ต (เที่ยงคืน)</li>
+          <li><b>ภารกิจวันนี้:</b> แตะแถวเพื่อไปทำภารกิจนั้น ทำครบแล้วกด "รับ XP" ในแถวได้เลย</li>
+          <li><b>7 วันล่าสุดเทียบเกณฑ์ WHO:</b> ดูว่าออกกำลังกายพอตามแนวทางขององค์การอนามัยโลกหรือยัง</li>
+          <li>ไปหน้าอื่นด้วยแถบเมนูด้านล่าง (บนคอมอยู่ด้านซ้าย) ส่วนถ่ายภาพร่างกาย บันทึกผลทดสอบ และคู่มือ อยู่ในหน้าสถานะ (แตะแรงก์มุมขวาบน)</li>
+        </ul></details>
+
+      <details><summary>3. สุ่มกิจกรรม</summary>
+        <ol>
+          <li>เลือกหมวด เช่น การเรียน งานบ้าน ออกกำลังกาย หรือ "ทุกหมวด"</li>
+          <li>กด "สุ่มกิจกรรม" ระบบจะเลือกให้ 1 อย่าง (ไม่ซ้ำกับครั้งก่อน)</li>
+          <li>ทำกิจกรรมนั้นจริง แล้วกด "ทำแล้ว +10 XP"</li>
+          <li>เพิ่มกิจกรรมของตัวเองได้ที่ส่วน "เพิ่มกิจกรรมของฉัน" ด้านล่าง</li>
+        </ol></details>
+
+      <details><summary>4. ฝึก</summary>
+        <ul>
+          <li><b>จับเวลา:</b> เลือกกิจกรรม เช่น วิ่ง ปั่นจักรยาน กด "เริ่ม" เมื่อจบกด "จบและบันทึก" เวลายังเดินแม้สลับไปหน้าอื่น</li>
+          <li><b>กล้องนับท่า:</b> เลือกท่า แล้วให้กล้องนับจำนวนครั้งและวัดความลึกของแต่ละครั้ง (ดูหัวข้อ 5)</li>
+          <li><b>บันทึกเอง:</b> กรอกประเภทกิจกรรมและจำนวนนาที</li>
+          <li>พลังงานที่ใช้คำนวณจาก ค่า MET × น้ำหนัก (กก.) × เวลา (ชั่วโมง) เป็นค่าประมาณ</li>
+        </ul></details>
+
+      <details><summary>5. วิธีใช้กล้องนับท่า</summary>
+        <ol>
+          <li>ไปที่ ฝึก → กล้องนับท่า แล้วเลือกท่า</li>
+          <li>กด "เปิดกล้อง" และอนุญาตให้ใช้กล้อง ครั้งแรกต้องต่ออินเทอร์เน็ตเพื่อโหลดโมเดล</li>
+          <li>วางมือถือให้นิ่ง ห่างประมาณ 2–3 เมตร ให้เห็นทั้งตัวตามวิธีของแต่ละท่า</li>
+          <li>ทำท่า ระบบจะแสดงจำนวนครั้ง เวลา และแถบความลึกทางขวาของภาพ</li>
+          <li>เสร็จแล้วกด "จบและบันทึก"</li>
+        </ol>
+        <p><b>กติกาการนับ:</b> ทำถึง 95% ขึ้นไปนับ 1 ครั้ง ทำได้ 50–94% ไม่นับแต่บันทึกเป็น "ยังไม่สุด" ส่วน Plank นับเฉพาะวินาทีที่ลำตัวตรง</p>
+        <div class="tablewrap"><table class="ltable gd-table" id="gd-moves"></table></div>
+        <p><b>เคล็ดลับให้นับแม่น:</b> แสงสว่างพอ พื้นหลังโล่ง ใส่เสื้อผ้าไม่หลวมมาก และอยู่ในกรอบภาพตลอด</p>
+        <p><b>ถ้าเปิดกล้องสดไม่ได้:</b> กด "นับจากวิดีโอ" แล้วเลือกคลิปที่ถ่ายไว้ หรือกด "นับเองด้วยการแตะ"</p></details>
+
+      <details><summary>6. ภารกิจ XP เลเวล และแรงก์</summary>
+        <ul>
+          <li>ทำกิจกรรมจากการสุ่มสำเร็จ: +10 XP</li>
+          <li>ออกกำลังกาย: 1 นาที = 1 XP (สูงสุด 60 ต่อครั้ง) + 1 XP ทุก 5 ครั้ง + 1 XP ทุก 10 วินาทีที่ค้างท่า</li>
+          <li>ทำภารกิจครบ: ได้ XP ตามที่ระบุ (กด "รับ XP")</li>
+          <li>ถ่ายภาพร่างกายครั้งแรกของวัน: +15 XP</li>
+          <li>XP ที่ต้องใช้ขึ้นเลเวล = 100 + (เลเวลปัจจุบัน − 1) × 50</li>
+          <li>ได้ Gold ครึ่งหนึ่งของ XP ทุกครั้ง ใช้ซื้อของตกแต่งในร้านค้า</li>
+        </ul>
+        <div class="tablewrap"><table class="ltable gd-table" id="gd-ranks"></table></div></details>
+
+      <details><summary>7. สถานะ (STATUS)</summary>
+        <p>ค่าสถานะเริ่มที่ 10 และเพิ่มตามกิจกรรมจริง คำนวณจากหน่วยทางการแพทย์แล้วแปลงเป็นแต้มแบบเกม</p>
+        <div class="tablewrap"><table class="ltable gd-table" id="gd-stats"></table></div>
+        <p>ส่วน "เกณฑ์ WHO สัปดาห์นี้" เทียบกิจกรรมของคุณกับแนวทางขององค์การอนามัยโลก (2020) ผ่านเกณฑ์ในสัปดาห์ไหนได้ VIT +10</p></details>
+
+      <details><summary>8. ถ่ายภาพร่างกาย</summary>
+        <ol>
+          <li>กด "ยินยอมและเริ่มใช้งาน" (ภาพเก็บในเครื่องนี้เท่านั้น)</li>
+          <li>ถ่ายรูปในท่าเดิม ระยะเดิม ทุกครั้ง เปิด "แสดงภาพล่าสุดจาง ๆ" เพื่อจัดท่าให้ตรงกัน</li>
+          <li>เลือกภาพก่อนและภาพหลังเพื่อเปรียบเทียบ ลบภาพได้ทุกเมื่อ</li>
+        </ol>
+        <p class="note">ภาพ 2 มิติใช้เปรียบเทียบเบื้องต้นเท่านั้น บอกน้ำหนักหรือเปอร์เซ็นต์ไขมันไม่ได้</p></details>
+
+      <details><summary>9. ร้านค้า</summary>
+        <ul>
+          <li>แตะการ์ดเพื่อดูตัวอย่าง แล้วกดซื้อหรือใช้</li>
+          <li><b>ร้านประจำวัน</b> สุ่มสินค้าใหม่และลด 30% ทุกเที่ยงคืน</li>
+          <li><b>อีเวนต์</b> มีของรุ่นพิเศษตามเทศกาล ขายเฉพาะช่วงเวลาที่กำหนด</li>
+          <li>ของทุกชิ้นเป็นของตกแต่ง ไม่มีผลกับ XP หรือค่าสถานะ</li>
+        </ul></details>
+
+      <details><summary>10. สถิติและบันทึกผลทดสอบ</summary>
+        <ul>
+          <li><b>สถิติ</b> แสดงพลังงานที่ใช้ 7 วันเป็นกราฟ และประวัติล่าสุด</li>
+          <li><b>บันทึกผลทดสอบ</b> ใช้วัดความแม่นยำของกล้อง: ทำท่าตามจำนวนที่กำหนด กด "ใช้ผลนี้กรอกฟอร์ม" กรอกจำนวนที่ทำจริง แล้วบันทึก ระบบคิดความแม่นยำและคัดลอกเป็นตารางได้</li>
+        </ul></details>
+
+      <details><summary>11. โภชนาการ</summary>
+        <p>หน้า <a href="#nutrition">โภชนาการ</a> คำนวณโปรตีนที่ควรได้ต่อวันจากน้ำหนักและอายุ และแนะนำอาหารที่ควรกิน ควรเลี่ยง และท่าฝึกของกล้ามเนื้อแต่ละส่วน</p></details>
+
+      <details><summary>12. ข้อมูลและความเป็นส่วนตัว</summary>
+        <ul>
+          <li>ข้อมูลทั้งหมดเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ส่งไปที่เซิร์ฟเวอร์</li>
+          <li>ภาพจากกล้องนับท่าประมวลผลในเครื่องและไม่ถูกบันทึก ภาพ Body Scan เก็บในเครื่องและลบได้</li>
+          <li>ล้างข้อมูลทั้งหมดได้ที่หน้าสถานะ → "ล้างข้อมูลทั้งหมด"</li>
+          <li>ค่าพลังงาน ค่าสถานะ และคำแนะนำอาหารเป็นค่าประมาณ ไม่ใช่คำแนะนำทางการแพทย์</li>
+        </ul></details>
+
+      <details><summary>13. ปัญหาที่พบบ่อย</summary>
+        <dl>
+          <dt>เปิดกล้องไม่ได้</dt><dd>ต้องเปิดแอปผ่านลิงก์ https และกดอนุญาตกล้อง ถ้าเคยกดปฏิเสธ ให้เปิดสิทธิ์กล้องในการตั้งค่าเบราว์เซอร์</dd>
+          <dt>โหลดโมเดลท่าทางไม่ได้</dt><dd>ครั้งแรกต้องต่ออินเทอร์เน็ต (ประมาณ 6 MB)</dd>
+          <dt>นับไม่ตรง</dt><dd>ตรวจว่ากล้องเห็นข้อต่อตามวิธีของท่านั้นครบ ใช้มุมด้านข้างสำหรับวิดพื้น Squat ซิทอัพ และ Plank และเพิ่มแสง</dd>
+          <dt>ข้อมูลหาย</dt><dd>ข้อมูลอยู่ในเบราว์เซอร์ ถ้าล้างประวัติ ใช้โหมดไม่ระบุตัวตน หรือเปลี่ยนเครื่อง ข้อมูลจะไม่ตามไป</dd>
+        </dl></details>
+    </div>
+  </section>
+
+  <!-- ===== Quest ===== -->
+  <section class="view" id="view-quest" hidden>
+    <h1 class="title">ภารกิจ</h1>
+    <p class="lead">ทำครบแล้วกดรับ XP และ Gold แตะภารกิจเพื่อไปทำ</p>
+    <div class="qhead"><h2 class="qtitle">ภารกิจวันนี้ <span id="quest-dcount"></span></h2><span class="qsub">รีเซ็ตทุกเที่ยงคืน</span></div>
+    <ul class="hq detailed" id="quest-daily"></ul>
+    <div class="qhead"><h2 class="qtitle">ภารกิจสัปดาห์นี้ <span id="quest-wcount"></span></h2><span class="qsub">รีเซ็ตทุกวันจันทร์</span></div>
+    <ul class="hq detailed" id="quest-weekly"></ul>
+  </section>
+
+  <!-- ===== Statistics ===== -->
+  <section class="view" id="view-stats" hidden>
+    <h1 class="title">สถิติ</h1>
+    <div class="today">
+      <div class="stat"><div class="num" id="st-kcal">0</div><div class="unit">กิโลแคลอรี 7 วัน</div></div>
+      <div class="stat"><div class="num" id="st-min">0</div><div class="unit">นาที 7 วัน</div></div>
+      <div class="stat"><div class="num" id="st-picks">0</div><div class="unit">กิจกรรมสุ่มที่ทำ 7 วัน</div></div>
+    </div>
+    <h2 class="sec">พลังงานที่ใช้รายวัน (กิโลแคลอรี)</h2>
+    <div class="chartwrap" id="st-chart"></div>
+    <h2 class="sec">ประวัติล่าสุด</h2>
+    <ul class="list" id="st-history"></ul>
+  </section>
+
+  <!-- ===== Profile ===== -->
+  <section class="view" id="view-profile" hidden>
+    <h1 class="title status-title">STATUS</h1>
+    <div class="levelcard">
+      <div class="lc-top">
+        <div>
+          <div class="lc-label" id="pf-name">-</div>
+          <div class="lc-level">Lv.<span id="pf-level">1</span></div>
+        </div>
+        <div class="rank-big" id="pf-rank">E</div>
+      </div>
+      <div class="xpbar"><div class="xpfill" id="pf-xpfill"></div></div>
+      <div class="lc-sub"><span id="pf-xptext"></span><span id="pf-total"></span></div>
+    </div>
+    <div class="pf-title" id="pf-title"></div>
+    <h2 class="sec">ค่าสถานะ</h2>
+    <div class="statusbars" id="pf-status"></div>
+    <p class="note">เพิ่มขึ้นจากการออกกำลังกายจริง แตะแต่ละช่องเพื่อดูวิธีคิด</p>
+
+    <h2 class="sec">เกณฑ์ WHO สัปดาห์นี้</h2>
+    <div class="who-panel" id="pf-who"></div>
+    <p class="note">อ้างอิงแนวทางกิจกรรมทางกายขององค์การอนามัยโลก (WHO, 2020) ความหนักแบ่งตามค่า MET: เบา &lt; 3, ปานกลาง 3–5.9, หนัก ≥ 6</p>
+
+    <h2 class="sec">ข้อมูลส่วนตัว</h2>
+    <form class="form" id="form-edit">
+      <label for="ed-name">ชื่อเล่น</label>
+      <input id="ed-name" type="text" maxlength="30">
+      <div class="two">
+        <div><label for="ed-weight">น้ำหนัก (กก.)</label><input id="ed-weight" type="number" inputmode="decimal" min="20" max="200" step="0.1"></div>
+        <div><label for="ed-age">อายุ (ปี)</label><input id="ed-age" type="number" inputmode="numeric" min="10" max="80"></div>
+      </div>
+      <p class="err" id="ed-err" hidden></p>
+      <button class="btn primary" type="submit">บันทึกข้อมูล</button>
+    </form>
+
+    <h2 class="sec">เครื่องมืออื่น ๆ</h2>
+    <div class="tiles">
+      <a class="tile" href="#body"><b>ถ่ายภาพร่างกาย</b><span>เทียบความเปลี่ยนแปลง</span></a>
+      <a class="tile" href="#lab"><b>บันทึกผลทดสอบ</b><span>วัดความแม่นยำของกล้อง</span></a>
+      <a class="tile" href="#guide"><b>คู่มือ</b><span>วิธีใช้งานแอป</span></a>
+    </div>
+
+    <h2 class="sec">ข้อมูลในเครื่อง</h2>
+    <button class="btn" id="btn-demo2" type="button">โหลดข้อมูลตัวอย่าง (สำหรับนำเสนอ)</button>
+    <button class="btn danger" id="btn-reset" type="button">ล้างข้อมูลทั้งหมด</button>
+    <div class="confirm" id="reset-confirm" hidden>
+      <p>ข้อมูลและภาพ Body Scan ทั้งหมดในเครื่องนี้จะหายและกู้คืนไม่ได้</p>
+      <div class="row">
+        <button class="btn danger" id="btn-reset-yes" type="button">ยืนยันล้างข้อมูล</button>
+        <button class="btn" id="btn-reset-no" type="button">ยกเลิก</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Test Log: บันทึกผลทดสอบความแม่นยำ (ใช้ในบทที่ 4) ===== -->
+  <section class="view" id="view-lab" hidden>
+    <h1 class="title">บันทึกผลทดสอบ</h1>
+    <p class="lead">บันทึกผลทดสอบความแม่นยำของกล้องนับท่า แล้วคัดลอกตารางไปใส่เล่มรายงาน</p>
+
+    <div class="mode" id="lab-cam">
+      <div class="consent" id="lab-last"></div>
+      <form class="form" id="form-trial">
+        <label for="tr-move">ท่า</label>
+        <select id="tr-move"></select>
+        <div class="two">
+          <div><label for="tr-tester">ผู้ทดสอบ</label><input id="tr-tester" type="text" maxlength="20" placeholder="ผู้ทดสอบ 1"></div>
+          <div><label for="tr-view">มุมกล้อง</label><select id="tr-view"><option>ด้านข้าง</option><option>ด้านหน้า</option><option>เฉียง</option></select></div>
+        </div>
+        <div class="two">
+          <div><label for="tr-light">แสง</label><select id="tr-light"><option>สว่าง</option><option>ปานกลาง</option><option>มืด</option></select></div>
+          <div><label for="tr-src">แหล่งภาพ</label><select id="tr-src"><option>กล้องสด</option><option>วิดีโอ</option></select></div>
+        </div>
+        <div class="two">
+          <div><label for="tr-actual" id="tr-actual-lbl">ทำจริง (ครั้ง)</label><input id="tr-actual" type="number" inputmode="numeric" min="1" max="999"></div>
+          <div><label for="tr-counted" id="tr-counted-lbl">ระบบนับได้ (ครั้ง)</label><input id="tr-counted" type="number" inputmode="numeric" min="0" max="999"></div>
+        </div>
+        <p class="err" id="tr-err" hidden></p>
+        <button class="btn primary" type="submit">บันทึกผลทดสอบ</button>
+      </form>
+      <h2 class="sec">สรุปความแม่นยำรายท่า</h2>
+      <div class="tablewrap"><table class="ltable" id="lab-cam-table"></table></div>
+      <div class="row"><button class="btn" id="lab-copy-cam" type="button">คัดลอกตารางสรุป</button><button class="btn" id="lab-copy-cam-all" type="button">คัดลอกผลทุกครั้ง</button></div>
+      <h2 class="sec">ผลทดสอบทุกครั้ง</h2>
+      <ul class="list" id="lab-cam-list"></ul>
+    </div>
+
+
+    <textarea class="copybox" id="lab-copybox" readonly hidden aria-label="ตารางสำหรับคัดลอก"></textarea>
+    <p class="note" id="lab-formula"></p>
+  </section>
+
+  <!-- ===== Shop ===== -->
+  <section class="view" id="view-shop" hidden>
+    <div class="ebanner" id="sh-banner" hidden></div>
+    <p class="shop-gold">Gold ของคุณ <b>◆ <span id="sh-gold">0</span> G</b> · ได้ครึ่งหนึ่งของ XP ทุกครั้ง</p>
+    <div id="sh-sections"></div>
+    <h2 class="sec">ประวัติการแลก</h2>
+    <ul class="list" id="sh-history"></ul>
+    <p class="note">ของตกแต่งทั้งหมดใช้เพื่อความสวยงาม ไม่มีผลกับ XP หรือค่าสถานะ</p>
+  </section>
+</main>
+
+<div class="sheet-back" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name">
+    <div class="sheet-prev" id="sheet-prev"></div>
+    <h2 id="sheet-name"></h2>
+    <p id="sheet-desc"></p>
+    <p class="note" id="sheet-meta"></p>
+    <div class="row" id="sheet-btns"></div>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="เมนูหลัก">
+  <a href="#home" data-tab="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>หน้าหลัก</a>
+  <a href="#pick" data-tab="pick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></svg>สุ่ม</a>
+  <a href="#workout" data-tab="workout"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg>ฝึก</a>
+  <a href="#quest" data-tab="quest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2.5 4 2.5 4H6"/></svg>ภารกิจ</a>
+  <a href="#shop" data-tab="shop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>ร้านค้า</a>
+  <a href="#stats" data-tab="stats"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M11 20V5M17 20v-10M3 20h18"/></svg>สถิติ</a>
+</nav>
+
+<!-- ===== หน้าเริ่มต้น (ครั้งแรก) ===== -->
+<div class="onboard" id="onboard" hidden>
+  <div class="ob-inner">
+    <div class="brand big">Daily<span>Pick</span></div>
+    <p class="lead">ตั้งค่าโปรไฟล์ก่อนเริ่ม ระบบใช้น้ำหนักเพื่อประมาณพลังงานที่ใช้</p>
+    <form class="form" id="form-onboard">
+      <label for="ob-name">ชื่อเล่น</label>
+      <input id="ob-name" type="text" maxlength="30" placeholder="เช่น ต้น">
+      <div class="two">
+        <div><label for="ob-weight">น้ำหนัก (กก.)</label><input id="ob-weight" type="number" inputmode="decimal" min="20" max="200" step="0.1" placeholder="เช่น 55"></div>
+        <div><label for="ob-age">อายุ (ปี)</label><input id="ob-age" type="number" inputmode="numeric" min="10" max="80" placeholder="เช่น 17"></div>
+      </div>
+      <p class="err" id="ob-err" hidden></p>
+      <button class="btn primary" type="submit">เริ่มใช้งาน</button>
+      <button class="btn ghost" id="btn-demo" type="button">ลองด้วยข้อมูลตัวอย่าง</button>
+    </form>
+    <p class="note">ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปที่อื่น · <a href="#guide" id="ob-guide" style="color:var(--field)">อ่านคู่มือการใช้งาน</a></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* ============================================================
+   Daily Pick — ส่วนที่ 1
+   โปรไฟล์ / สุ่มกิจกรรม / บันทึกออกกำลังกาย (MET) / XP เลเวล แรงก์ / Quest / สถิติ
+   ข้อมูลทั้งหมดเก็บใน Local Storage ของเบราว์เซอร์
+   ============================================================ */
+
+/* ---------- 1) ข้อมูลตั้งต้น ---------- */
+
+// หมวดหมู่กิจกรรม
+const CATEGORIES = [
+  { id: 'study', name: 'การเรียน' },
+  { id: 'home', name: 'งานบ้าน' },
+  { id: 'free', name: 'ยามว่าง' },
+  { id: 'exercise', name: 'ออกกำลังกาย' },
+  { id: 'health', name: 'ดูแลตัวเอง' },
+];
+
+// กิจกรรมตั้งต้นในแต่ละหมวด
+const DEFAULT_ACTIVITIES = [
+  { name: 'ทบทวนบทเรียนวันนี้ 20 นาที', cat: 'study' },
+  { name: 'ทำการบ้านที่ใกล้ส่งที่สุด', cat: 'study' },
+  { name: 'ฝึกคำศัพท์ภาษาอังกฤษ 10 คำ', cat: 'study' },
+  { name: 'จดสรุปเนื้อหา 1 หน้า', cat: 'study' },
+  { name: 'ล้างจาน', cat: 'home' },
+  { name: 'จัดโต๊ะเรียน', cat: 'home' },
+  { name: 'พับผ้า', cat: 'home' },
+  { name: 'กวาดห้อง', cat: 'home' },
+  { name: 'อ่านหนังสือที่ชอบ 15 นาที', cat: 'free' },
+  { name: 'ฟังเพลงพร้อมยืดเหยียด', cat: 'free' },
+  { name: 'วาดรูปเล่น', cat: 'free' },
+  { name: 'เล่นดนตรี 15 นาที', cat: 'free' },
+  { name: 'เดินเร็ว 20 นาที', cat: 'exercise' },
+  { name: 'วิดพื้น 3 เซต', cat: 'exercise' },
+  { name: 'Squat 3 เซต', cat: 'exercise' },
+  { name: 'กระโดดเชือก 10 นาที', cat: 'exercise' },
+  { name: 'ดื่มน้ำ 1 แก้วใหญ่', cat: 'health' },
+  { name: 'นอนให้ได้ก่อน 4 ทุ่ม', cat: 'health' },
+  { name: 'พักสายตาจากจอ 10 นาที', cat: 'health' },
+  { name: 'กินผลไม้ 1 จาน', cat: 'health' },
+];
+
+// ประเภทการออกกำลังกาย ค่า MET อ้างอิง Compendium of Physical Activities (Ainsworth et al., 2011)
+// cat = ประเภทตามแนวทาง WHO: aerobic (แอโรบิก) / strength (เสริมสร้างกล้ามเนื้อ) / flex (ยืดเหยียด)
+const EXERCISES = [
+  { id: 'walk', name: 'เดินเร็ว', met: 4.3, cat: 'aerobic' },
+  { id: 'jog', name: 'วิ่งเหยาะ', met: 7.0, cat: 'aerobic' },
+  { id: 'bike', name: 'ปั่นจักรยาน', met: 7.5, cat: 'aerobic' },
+  { id: 'swim', name: 'ว่ายน้ำ', met: 6.0, cat: 'aerobic' },
+  { id: 'rope', name: 'กระโดดเชือก', met: 11.8, cat: 'aerobic' },
+  { id: 'badminton', name: 'แบดมินตัน', met: 5.5, cat: 'aerobic' },
+  { id: 'basketball', name: 'บาสเกตบอล', met: 6.5, cat: 'aerobic' },
+  { id: 'football', name: 'ฟุตบอล', met: 7.0, cat: 'aerobic' },
+  { id: 'jack', name: 'Jumping Jack', met: 8.0, cat: 'aerobic' },
+  { id: 'highknee', name: 'ยกเข่าสูง', met: 8.0, cat: 'aerobic' },
+  { id: 'pushup', name: 'วิดพื้น', met: 8.0, cat: 'strength' },
+  { id: 'situp', name: 'ซิทอัพ', met: 8.0, cat: 'strength' },
+  { id: 'squat', name: 'Squat', met: 3.8, cat: 'strength' },
+  { id: 'lunge', name: 'Lunge', met: 3.8, cat: 'strength' },
+  { id: 'curl', name: 'ยกดัมเบล (Curl)', met: 3.5, cat: 'strength' },
+  { id: 'plank', name: 'Plank', met: 3.8, cat: 'strength' },
+  { id: 'yoga', name: 'โยคะ', met: 2.5, cat: 'flex' },
+];
+function exOf(id) { return EXERCISES.find(e => e.id === id) || { id, name: id, met: 3, cat: 'aerobic' }; }
+
+
+// ค่าสถานะ 4 ด้าน: คำนวณจากหน่วยทางการแพทย์ แล้วแปลงเป็นแต้มแบบเกม (ค่าเริ่มต้น 10)
+const STATS = [
+  { id: 'STR', name: 'พละกำลัง', rule: 'ครั้งที่ทำถึง ÷ 5 + Plank ทุก 30 วินาที' },
+  { id: 'AGI', name: 'ความคล่องตัว', rule: 'MET-นาที ของกิจกรรมหนัก (≥ 6 MET) ÷ 40' },
+  { id: 'END', name: 'ความอดทน', rule: 'MET-นาที ของแอโรบิกปานกลางขึ้นไป ÷ 40' },
+  { id: 'VIT', name: 'พลังชีวิต', rule: 'วันที่ออกกำลังกาย × 2 + สัปดาห์ที่ผ่านเกณฑ์ WHO × 10' },
+];
+const STAT_BASE = 10;
+
+// สรุปกิจกรรมตามเกณฑ์ WHO (2020) ในช่วงวันที่กำหนด
+// อายุต่ำกว่า 18: แอโรบิกปานกลาง–หนัก เฉลี่ย 60 นาที/วัน (420 นาที/สัปดาห์) กิจกรรมหนัก ≥ 3 วัน และเสริมกล้ามเนื้อ ≥ 3 วัน
+// อายุ 18 ขึ้นไป: ปานกลาง 150 นาที/สัปดาห์ (หนัก 1 นาที = ปานกลาง 2 นาที) และเสริมกล้ามเนื้อ ≥ 2 วัน
+function whoWeek(fromK, toK) {
+  const teen = !state.profile || state.profile.age < 18;
+  const ws = state.workouts.filter(w => w.date >= fromK && w.date <= toK);
+  let mvpa = 0, vig = 0;
+  const vigDays = new Set(), strDays = new Set();
+  ws.forEach(w => {
+    const ex = exOf(w.exId);
+    if (ex.met >= 3) mvpa += w.min;
+    if (ex.met >= 6) { vig += w.min; vigDays.add(w.date); }
+    if (ex.cat === 'strength') strDays.add(w.date);
+  });
+  const rows = teen ? [
+    { name: 'แอโรบิกปานกลาง–หนัก', val: mvpa, goal: 420, unit: 'นาที' },
+    { name: 'วันที่ทำกิจกรรมหนัก', val: vigDays.size, goal: 3, unit: 'วัน' },
+    { name: 'วันที่เสริมสร้างกล้ามเนื้อ', val: strDays.size, goal: 3, unit: 'วัน' },
+  ] : [
+    { name: 'กิจกรรมปานกลาง (หนักนับ 2 เท่า)', val: mvpa + vig, goal: 150, unit: 'นาที' },
+    { name: 'วันที่เสริมสร้างกล้ามเนื้อ', val: strDays.size, goal: 2, unit: 'วัน' },
+  ];
+  return { teen, rows, met: rows.every(r => r.val >= r.goal) };
+}
+
+function computeStats() {
+  const pts = { STR: 0, AGI: 0, END: 0, VIT: 0 };
+  const days = new Set(), weeks = new Set();
+  state.workouts.forEach(w => {
+    const ex = exOf(w.exId), metMin = ex.met * w.min;
+    if (ex.cat === 'aerobic' && ex.met >= 3) pts.END += metMin / 40;
+    if (ex.met >= 6) pts.AGI += metMin / 40;
+    if (ex.cat === 'strength') pts.STR += (w.reps || 0) / 5 + (w.sec || 0) / 30 + (!w.reps && !w.sec ? w.min / 2 : 0);
+    days.add(w.date); weeks.add(weekKey(fromKey(w.date)));
+  });
+  pts.VIT = days.size * 2;
+  weeks.forEach(wk => { if (whoWeek(wk, dayKey(addDays(fromKey(wk), 6))).met) pts.VIT += 10; });
+  const out = {};
+  STATS.forEach(s => { out[s.id] = { value: STAT_BASE + Math.floor(pts[s.id]), frac: pts[s.id] % 1 }; });
+  return out;
+}
+
+// ภารกิจ: check(ข้อมูลช่วงเวลา) คืนค่าความคืบหน้าปัจจุบัน
+const DAILY_QUESTS = [
+  { id: 'd1', name: 'ทำกิจกรรมจากการสุ่มให้เสร็จ 1 ครั้ง', goal: 1, xp: 20, unit: 'ครั้ง', check: p => p.picks, go: 'pick' },
+  { id: 'd2', name: 'ออกกำลังกายรวม 15 นาที', goal: 15, xp: 30, unit: 'นาที', check: p => p.minutes, go: 'timer' },
+  { id: 'd3', name: 'ออกกำลังกาย 2 ประเภท', goal: 2, xp: 30, unit: 'ประเภท', check: p => p.types, go: 'timer' },
+  { id: 'd4', name: 'ทำท่าผ่านกล้องให้ถึง 20 ครั้ง (ท่าใดก็ได้)', goal: 20, xp: 30, unit: 'ครั้ง', check: p => p.reps, go: 'camera' },
+];
+const WEEKLY_QUESTS = [
+  { id: 'w1', name: 'ออกกำลังกายรวม 90 นาที', goal: 90, xp: 100, unit: 'นาที', check: p => p.minutes, go: 'timer' },
+  { id: 'w2', name: 'ทำกิจกรรมจากการสุ่ม 5 ครั้ง', goal: 5, xp: 60, unit: 'ครั้ง', check: p => p.picks, go: 'pick' },
+  { id: 'w3', name: 'ออกกำลังกาย 4 วันในสัปดาห์', goal: 4, xp: 80, unit: 'วัน', check: p => p.days, go: 'timer' },
+];
+
+/* ---------- 2) จัดเก็บข้อมูล (Local Storage) ---------- */
+
+const STORAGE_KEY = 'dailypick_v1';
+
+function emptyState() {
+  return {
+    profile: null,                 // { name, weight, age }
+    custom: [],                    // กิจกรรมที่ผู้ใช้เพิ่มเอง { name, cat }
+    picks: [],                     // กิจกรรมสุ่มที่ทำแล้ว { date, name, cat }
+    workouts: [],                  // { date, exId, min, kcal, reps?, src? }
+    foods: [],                     // { date, name, portion, kcal, src: 'ai' | 'manual' }
+    timer: null,                   // ตัวจับเวลาที่กำลังเดิน { exId, start, acc, running }
+    bodyConsent: false,            // ยินยอมให้เก็บภาพร่างกายในเครื่อง
+    xp: 0,                         // XP สะสมทั้งหมด
+    claimed: {},                   // { 'd:2026-11-02:d1': true, 'w:2026-10-27:w1': true }
+    gold: 0,                       // เงินในเกม ได้ครึ่งหนึ่งของ XP
+    owned: [],                     // ของตกแต่งที่ซื้อแล้ว (ฉายา ธีม กรอบ)
+    title: null, accent: 'blue', frame: null,
+    purchases: [],                 // ประวัติการแลก { date, name, price }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    return Object.assign(emptyState(), JSON.parse(raw));
+  } catch (e) {
+    return emptyState();   // เปิดในโหมดที่ใช้ Local Storage ไม่ได้ ให้ทำงานต่อแบบไม่บันทึก
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* บันทึกไม่ได้ ข้ามไป */ }
+}
+
+let state = loadState();
+
+/* ---------- 3) ฟังก์ชันช่วยเรื่องวันที่ ---------- */
+
+// วันที่ตามเวลาเครื่อง รูปแบบ YYYY-MM-DD
+function dayKey(d = new Date()) {
+  const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${dd}`;
+}
+// วันจันทร์ของสัปดาห์นั้น ใช้เป็นรหัสสัปดาห์
+function weekKey(d = new Date()) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const shift = (x.getDay() + 6) % 7;   // จันทร์ = 0
+  x.setDate(x.getDate() - shift);
+  return dayKey(x);
+}
+// แปลง YYYY-MM-DD กลับเป็นวันที่ตามเวลาเครื่อง
+function fromKey(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+const TH_DAYS = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+function thaiDate(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return `${d} ${TH_MONTHS[m - 1]} ${y + 543}`;
+}
+
+/* ---------- 4) ระบบเลเวลและแรงก์ ---------- */
+
+// XP ที่ต้องใช้เพื่อขึ้นจากเลเวล L ไป L+1 = 100 + (L-1) x 50
+function xpNeeded(level) { return 100 + (level - 1) * 50; }
+
+function levelInfo(totalXp) {
+  let level = 1, rest = totalXp;
+  while (rest >= xpNeeded(level)) { rest -= xpNeeded(level); level++; }
+  return { level, current: rest, need: xpNeeded(level) };
+}
+
+function rankOf(level) {
+  if (level >= 30) return 'S';
+  if (level >= 20) return 'A';
+  if (level >= 15) return 'B';
+  if (level >= 10) return 'C';
+  if (level >= 5) return 'D';
+  return 'E';
+}
+
+function addXp(amount, reason) {
+  const before = levelInfo(state.xp).level;
+  state.xp += amount;
+  const g = Math.ceil(amount / 2);
+  state.gold = (state.gold || 0) + g;
+  const after = levelInfo(state.xp).level;
+  if (after > before) toast(`เลเวลอัป! ตอนนี้ Lv.${after} (แรงก์ ${rankOf(after)})`);
+  else toast(`+${amount} XP  +${g} G ${reason}`);
+}
+
+/* ---------- 5) สรุปข้อมูลตามช่วงเวลา (ใช้กับภารกิจและสถิติ) ---------- */
+
+function summarize(fromKey, toKey) {
+  const inRange = r => r.date >= fromKey && r.date <= toKey;
+  const ws = state.workouts.filter(inRange);
+  return {
+    picks: state.picks.filter(inRange).length,
+    minutes: ws.reduce((s, w) => s + w.min, 0),
+    kcal: ws.reduce((s, w) => s + w.kcal, 0),
+    types: new Set(ws.map(w => w.exId)).size,
+    days: new Set(ws.map(w => w.date)).size,
+    reps: ws.reduce((s, w) => s + (w.reps || 0), 0),
+    meals: state.foods.filter(inRange).length,
+    intake: state.foods.filter(inRange).reduce((s, f) => s + f.kcal, 0),
+  };
+}
+
+// จำนวนวันที่ออกกำลังกายติดต่อกันจนถึงวันนี้ (หรือถึงเมื่อวาน ถ้าวันนี้ยังไม่ได้ทำ)
+function streak() {
+  const days = new Set(state.workouts.map(w => w.date));
+  let d = new Date();
+  if (!days.has(dayKey(d))) d = addDays(d, -1);
+  let n = 0;
+  while (days.has(dayKey(d))) { n++; d = addDays(d, -1); }
+  return n;
+}
+
+/* ---------- 6) ตัวช่วยหน้าจอ ---------- */
+
+const $ = id => document.getElementById(id);
+let toastTimer;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+}
+function showError(id, msg) { const e = $(id); e.textContent = msg; e.hidden = !msg; }
+function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function catName(id) { return (CATEGORIES.find(c => c.id === id) || {}).name || ''; }
+const fmt = n => Math.round(n).toLocaleString('th-TH');
+
+// ตรวจข้อมูลโปรไฟล์ คืนข้อความผิดพลาด หรือ '' ถ้าถูกต้อง
+function validateProfile(name, weight, age) {
+  if (!name.trim()) return 'กรุณากรอกชื่อเล่น';
+  if (!(weight >= 20 && weight <= 200)) return 'น้ำหนักต้องอยู่ระหว่าง 20–200 กิโลกรัม';
+  if (!(age >= 10 && age <= 80) || !Number.isInteger(age)) return 'อายุต้องเป็นจำนวนเต็มระหว่าง 10–80 ปี';
+  return '';
+}
+
+/* ---------- 7) เปลี่ยนหน้า (ใช้ # ใน URL) ---------- */
+
+const VIEWS = ['home', 'pick', 'workout', 'quest', 'stats', 'profile', 'body', 'shop', 'lab', 'nutrition', 'guide'];
+const HOOKS = [];                         // ฟังก์ชันวาดหน้าจอจากไฟล์อื่น (timer.js, pose.js, body.js, food.js)
+const LEAVE_HOOKS = [];                   // เรียกเมื่อออกจากหน้า เช่น ปิดกล้อง
+let currentView = 'home';
+function route() {
+  const name = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  if (currentView !== name) LEAVE_HOOKS.forEach(f => f(currentView, name));
+  currentView = name;
+  VIEWS.forEach(v => { $('view-' + v).hidden = v !== name; });
+  // เล่นแอนิเมชันเข้าหน้าใหม่ (ลบคลาสแล้วใส่กลับเพื่อเริ่มใหม่)
+  const vw = $('view-' + name);
+  vw.classList.remove('enter'); void vw.offsetWidth; vw.classList.add('enter');
+  clearTimeout(vw._enterT); vw._enterT = setTimeout(() => vw.classList.remove('enter'), 900);
+  document.querySelectorAll('.tabbar a').forEach(a => {
+    if (a.dataset.tab === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 8) วาดหน้าจอทั้งหมดจากข้อมูล ---------- */
+
+function render() {
+  const p = state.profile;
+  $('onboard').hidden = !!p || currentView === 'guide';   // อ่านคู่มือได้ก่อนตั้งค่าโปรไฟล์
+  if (!p) { if (currentView === 'guide') renderGuide(); return; }
+
+  const li = levelInfo(state.xp);
+  const rank = rankOf(li.level);
+  const pct = Math.round(li.current / li.need * 100) + '%';
+  const today = dayKey();
+  const sumToday = summarize(today, today);
+  const doneDaily = DAILY_QUESTS.filter(q => q.check(sumToday) >= q.goal).length;
+
+  // แถบบน
+  document.documentElement.dataset.accent = state.accent || 'blue';
+  $('top-gold').textContent = fmt(state.gold || 0);
+  $('top-rank').textContent = rank;
+  $('top-level').textContent = 'Lv.' + li.level;
+
+  // หน้าหลัก
+  const now = new Date();
+  $('home-avatar').textContent = p.name.trim().charAt(0).toUpperCase();
+  $('home-avatar').parentElement.classList.toggle('has-deco', !!decoOf(state.frame));
+  $('home-deco').innerHTML = decoSvg(state.frame);
+  drawReset();
+  $('home-name').textContent = p.name;
+  $('home-level').textContent = li.level;
+  $('home-rank').textContent = rank;
+  $('home-xpfill').style.width = pct;
+  $('home-xptext').textContent = `${fmt(li.current)} / ${fmt(li.need)} XP`;
+  $('home-streak').textContent = `ต่อเนื่อง ${streak()} วัน`;
+  $('home-today').textContent = `วันนี้ ${fmt(sumToday.minutes)} นาที · ${fmt(sumToday.kcal)} กิโลแคลอรี`;
+  $('home-qcount').textContent = `${doneDaily}/${DAILY_QUESTS.length}`;
+  renderHomeNext(sumToday, today);
+  renderHomeWeek();
+
+  renderPick();
+  renderWorkoutCalc();
+  renderQuests();
+  renderStats();
+  renderProfile(li, rank, pct);
+  HOOKS.forEach(f => f());
+}
+
+/* ----- Daily Pick ----- */
+let pickCat = 'all';
+let currentPick = null;     // กิจกรรมที่สุ่มได้ล่าสุด
+let pickDone = false;
+
+function allActivities() { return DEFAULT_ACTIVITIES.concat(state.custom); }
+
+function renderPick() {
+  const chips = [{ id: 'all', name: 'ทุกหมวด' }].concat(CATEGORIES);
+  $('pick-cats').innerHTML = chips.map(c =>
+    `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${c.id === pickCat}">${c.name}</button>`).join('');
+  if (!$('add-cat').options.length) $('add-cat').innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  $('custom-list').innerHTML = state.custom.length
+    ? state.custom.map((a, i) => `<li><span>${escapeHtml(a.name)} <span class="meta">· ${catName(a.cat)}</span></span><button type="button" class="del" data-del="${i}">ลบ</button></li>`).join('')
+    : '<li class="empty">ยังไม่มีกิจกรรมที่เพิ่มเอง</li>';
+  $('btn-done').disabled = !currentPick || pickDone;
+}
+
+// ขั้นตอนสุ่ม: รับหมวด → คัดกรอง → ตรวจว่ามีรายการ → สุ่ม 1 รายการ (ไม่ซ้ำกับครั้งก่อน) → แสดงผล
+function rollPick() {
+  let pool = allActivities().filter(a => pickCat === 'all' || a.cat === pickCat);
+  if (pool.length === 0) { $('pick-note').textContent = 'หมวดนี้ยังไม่มีกิจกรรม ลองเพิ่มกิจกรรมของคุณด้านล่าง'; return; }
+  if (pool.length > 1 && currentPick) pool = pool.filter(a => a.name !== currentPick.name);
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  $('pick-note').textContent = '';
+
+  const card = $('pick-card');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = a => { $('pick-result').textContent = a.name; $('pick-result-cat').textContent = catName(a.cat); };
+  const finish = () => {
+    card.classList.remove('rolling'); card.classList.add('has');
+    show(chosen); currentPick = chosen; pickDone = false; renderPick();
+  };
+  if (reduce) return finish();
+  // เอฟเฟกต์สลับชื่อสั้น ๆ ก่อนแสดงผลจริง
+  card.classList.add('rolling'); $('btn-roll').disabled = true;
+  let n = 0;
+  const all = allActivities();
+  const timer = setInterval(() => {
+    show(all[Math.floor(Math.random() * all.length)]);
+    if (++n >= 8) { clearInterval(timer); $('btn-roll').disabled = false; finish(); }
+  }, 70);
+}
+
+/* ----- Training ----- */
+function renderWorkoutCalc() {
+  const sel = $('wk-ex');
+  if (!sel.options.length) {
+    sel.innerHTML = EXERCISES.map(e => `<option value="${e.id}">${e.name} (${e.met} MET)</option>`).join('');
+  }
+  const ex = EXERCISES.find(e => e.id === sel.value) || EXERCISES[0];
+  const min = Number($('wk-min').value);
+  const w = state.profile ? state.profile.weight : 0;
+  if (!(min >= 1 && min <= 300)) { $('wk-calc').innerHTML = '<span class="formula">กรอกระยะเวลา 1–300 นาที</span>'; return; }
+  const kcal = ex.met * w * (min / 60);
+  $('wk-calc').innerHTML =
+    `<span>พลังงานโดยประมาณ</span><span class="big">${fmt(kcal)} กิโลแคลอรี</span>` +
+    `<span class="formula">${ex.met} MET × ${w} กก. × ${(min / 60).toFixed(2)} ชม. ≈ ${kcal.toFixed(1)}</span>`;
+}
+
+// บันทึกการออกกำลังกาย 1 รายการ (ใช้ร่วมกันทั้งบันทึกเอง ตัวจับเวลา และกล้อง)
+// extra = ข้อมูลเพิ่มจากกล้อง { partial, depth, sec }
+function addWorkout(exId, min, reps, src, extra) {
+  const ex = exOf(exId);
+  const kcal = Math.round(ex.met * state.profile.weight * (min / 60) * 10) / 10;
+  const rec = Object.assign({ date: dayKey(), exId, min, kcal, src: src || 'manual' }, extra || {});
+  if (reps) rec.reps = reps;
+  const before = computeStats();
+  state.workouts.push(rec);
+  // 1 นาที = 1 XP (สูงสุด 60) + 1 XP ทุก 5 ครั้ง + 1 XP ทุก 10 วินาทีที่ค้างท่า
+  let xp = Math.min(min, 60) + Math.floor((reps || 0) / 5) + Math.floor((rec.sec || 0) / 10);
+  addXp(xp, 'จากการออกกำลังกาย');
+  const after = computeStats();
+  const ups = STATS.filter(s => after[s.id].value > before[s.id].value).map(s => `${s.id} +${after[s.id].value - before[s.id].value}`);
+  if (ups.length) setTimeout(() => toast('ค่าสถานะเพิ่ม: ' + ups.join('  ')), 2700);
+  saveState(); render();
+  return kcal;
+}
+
+function saveWorkout(ev) {
+  ev.preventDefault();
+  const ex = EXERCISES.find(e => e.id === $('wk-ex').value);
+  const min = Number($('wk-min').value);
+  if (!ex) return showError('wk-err', 'กรุณาเลือกประเภทกิจกรรม');
+  if (!(min >= 1 && min <= 300) || !Number.isInteger(min)) return showError('wk-err', 'ระยะเวลาต้องเป็นจำนวนเต็ม 1–300 นาที');
+  showError('wk-err', '');
+  addWorkout(ex.id, min, 0, 'manual');
+}
+
+/* ----- Quest ----- */
+function questHtml(q, prog, key) {
+  const val = Math.min(q.check(prog), q.goal);
+  const done = val >= q.goal, claimed = !!state.claimed[key];
+  const goLabel = { timer: 'เริ่มจับเวลา', camera: 'เปิดกล้องนับท่า', food: 'บันทึกอาหาร', pick: 'ไปสุ่มกิจกรรม' }[q.go];
+  const btn = claimed ? '<span>รับแล้ว</span>'
+    : done ? `<button type="button" class="btn primary" data-claim="${key}" data-xp="${q.xp}">รับ XP</button>`
+    : `<button type="button" class="btn" data-go="${q.go}">${goLabel} ›</button>`;
+  return `<li class="quest ${done ? 'done' : ''} ${claimed ? 'claimed' : ''}">
+    <span class="q-box" aria-hidden="true">${claimed ? '✓' : ''}</span><span class="q-body"><span class="q-name">${q.name}</span><span class="q-tag">+${Math.ceil(q.xp / 2)} G</span></span><span class="q-num"><b>${fmt(q.goal)}</b><span class="q-xp">+${q.xp} XP</span></span>
+    <span class="q-bar"><i style="width:${Math.round(val / q.goal * 100)}%"></i></span>
+    <span class="q-foot"><span>${fmt(val)} / ${fmt(q.goal)} ${q.unit}</span>${btn}</span></li>`;
+}
+
+function renderQuests() {
+  const today = dayKey(), wk = weekKey();
+  const dayProg = summarize(today, today);
+  const weekProg = summarize(wk, dayKey(addDays(fromKey(wk), 6)));
+  $('quest-daily').innerHTML = DAILY_QUESTS.map(q => homeQuestRow(q, dayProg, `d:${today}:${q.id}`, true)).join('');
+  const cnt = (list, prog, pre) => `${list.filter(q => q.check(prog) >= q.goal).length}/${list.length}`;
+  $('quest-dcount').textContent = cnt(DAILY_QUESTS, dayProg);
+  $('quest-wcount').textContent = cnt(WEEKLY_QUESTS, weekProg);
+  $('home-quests').innerHTML = DAILY_QUESTS.map(q => homeQuestRow(q, dayProg, `d:${today}:${q.id}`)).join('');
+  $('quest-weekly').innerHTML = WEEKLY_QUESTS.map(q => homeQuestRow(q, weekProg, `w:${wk}:${q.id}`, true)).join('');
+}
+
+/* ----- หน้าหลัก: การ์ด "ทำต่อเลย" ภารกิจแบบย่อ และสัปดาห์นี้ ----- */
+const GO_LABEL = { timer: 'เริ่มจับเวลา', camera: 'เปิดกล้องนับท่า', pick: 'ไปสุ่มกิจกรรม' };
+
+// แถวภารกิจแบบย่อ: แตะทั้งแถวเพื่อไปทำ ทำครบแล้วมีปุ่มรับ XP
+function homeQuestRow(q, prog, key, detailed) {
+  const val = Math.min(q.check(prog), q.goal), done = val >= q.goal, claimed = !!state.claimed[key];
+  const extra = detailed ? `<span class="hq-detail">+${q.xp} XP · +${Math.ceil(q.xp / 2)} G</span><span class="hq-bar"><i style="width:${Math.round(val / q.goal * 100)}%"></i></span>` : '';
+  const icon = claimed ? '<span class="hq-ic ok" aria-hidden="true">✓</span>' : `<span class="hq-ic ${done ? 'ready' : ''}" aria-hidden="true"></span>`;
+  const right = claimed ? `<span class="hq-meta">+${q.xp}</span>`
+    : done ? `<button type="button" class="btn primary hq-claim" data-claim="${key}" data-xp="${q.xp}">รับ ${q.xp} XP</button>`
+    : `<span class="hq-meta">${fmt(val)}/${fmt(q.goal)}</span>`;
+  const attrs = claimed || done ? '' : ` data-go="${q.go}" role="button" tabindex="0"`;
+  return `<li class="hq-row ${claimed ? 'claimed' : ''}"${attrs}>${icon}<span class="hq-text"><span class="hq-name">${q.name}</span>${extra}</span>${right}</li>`;
+}
+
+// การ์ดเด่น: บอกว่าควรทำอะไรต่อ
+function renderHomeNext(prog, today) {
+  const items = DAILY_QUESTS.map(q => {
+    const key = `d:${today}:${q.id}`, val = Math.min(q.check(prog), q.goal);
+    return { q, key, val, done: val >= q.goal, claimed: !!state.claimed[key] };
+  });
+  const firstRun = !state.workouts.length && !state.picks.length;
+  const ready = items.find(x => x.done && !x.claimed);
+  const next = items.find(x => !x.done);
+  const head = (label) => `<div class="nx-head"><span class="nx-label">${label}</span><span class="nx-reset">รีเซ็ตใน <b id="home-reset">--:--:--</b></span></div>`;
+  let html;
+  if (ready) {
+    html = head('ภารกิจสำเร็จ') + `<p class="nx-title">${ready.q.name}</p>` +
+      `<div class="nx-foot"><span>ได้ +${ready.q.xp} XP และ +${Math.ceil(ready.q.xp / 2)} G</span><button type="button" class="btn primary" data-claim="${ready.key}" data-xp="${ready.q.xp}">รับรางวัล</button></div>`;
+  } else if (next) {
+    const pct = Math.round(next.val / next.q.goal * 100);
+    html = head(firstRun ? 'เริ่มภารกิจแรก' : 'ทำต่อเลย') + `<p class="nx-title">${next.q.name}</p>` +
+      `<div class="nx-bar"><i style="width:${pct}%"></i></div>` +
+      `<div class="nx-foot"><span>${fmt(next.val)} / ${fmt(next.q.goal)} ${next.q.unit} · +${next.q.xp} XP</span><button type="button" class="btn primary" data-go="${next.q.go}">${GO_LABEL[next.q.go]} ›</button></div>` +
+      (firstRun ? '<p class="nx-hint">ใช้ครั้งแรก? <a href="#guide">อ่านคู่มือสั้น ๆ</a> ก่อนก็ได้</p>' : '');
+  } else {
+    html = head('ครบทุกภารกิจวันนี้แล้ว') + `<p class="nx-title">เก่งมาก พรุ่งนี้มีภารกิจใหม่รออยู่</p>` +
+      `<div class="nx-foot"><span>อยากทำต่อ ลองสุ่มกิจกรรมเพิ่มได้</span><button type="button" class="btn" data-go="pick">สุ่มกิจกรรม ›</button></div>`;
+  }
+  $('home-next').innerHTML = html;
+  $('home-next').classList.toggle('all-done', !ready && !next);
+  drawReset();
+}
+
+// 7 วันล่าสุดเทียบเกณฑ์ WHO (นับย้อนหลัง จึงไม่ว่างเปล่าในวันจันทร์)
+function renderHomeWeek() {
+  const who = whoWeek(dayKey(addDays(new Date(), -6)), dayKey());
+  $('home-wk-state').textContent = who.met ? 'ผ่านแล้ว' : '';
+  $('home-who').innerHTML = who.rows.map(r => `<div class="who-row ${r.val >= r.goal ? 'ok' : ''}"><div class="wr-top"><span>${r.name}</span><b>${fmt(r.val)} / ${fmt(r.goal)} ${r.unit}</b></div>` +
+    `<div class="wr-bar"><i style="width:${Math.min(100, Math.round(r.val / r.goal * 100))}%"></i></div></div>`).join('');
+}
+// แถวภารกิจที่แตะได้ รองรับคีย์บอร์ดด้วย
+document.addEventListener('keydown', ev => {
+  const row = ev.target.closest && ev.target.closest('.hq-row[data-go]');
+  if (row && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); goTo(row.dataset.go); }
+});
+document.addEventListener('click', ev => {
+  const row = ev.target.closest('.hq-row[data-go]');
+  if (row && !ev.target.closest('button')) goTo(row.dataset.go);
+});
+
+/* ----- Statistics ----- */
+function renderStats() {
+  const days = [];
+  for (let i = 6; i >= 0; i--) days.push(dayKey(addDays(new Date(), -i)));
+  const sum7 = summarize(days[0], days[6]);
+  $('st-kcal').textContent = fmt(sum7.kcal);
+  $('st-min').textContent = fmt(sum7.minutes);
+  $('st-picks').textContent = fmt(sum7.picks);
+
+  // กราฟแท่ง SVG: แกน Y ใช้สเกลเดียวกับความสูงแท่ง
+  const vals = days.map(d => summarize(d, d).kcal);
+  const max = Math.max(100, ...vals);
+  const step = max <= 300 ? 100 : max <= 1000 ? 250 : 500;
+  const top = Math.ceil(max / step) * step;
+  const W = 340, H = 190, L = 40, B = 26, T = 12, plotH = H - B - T, bw = (W - L - 8) / 7;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="พลังงานที่ใช้ 7 วันล่าสุด">`;
+  for (let v = 0; v <= top; v += step) {
+    const y = T + plotH - v / top * plotH;
+    svg += `<line x1="${L}" x2="${W - 4}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>` +
+      `<text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${v}</text>`;
+  }
+  vals.forEach((v, i) => {
+    const h = v / top * plotH, x = L + 4 + i * bw, y = T + plotH - h;
+    const d = fromKey(days[i]);
+    const isToday = i === 6;
+    svg += `<rect x="${x + 4}" y="${y}" width="${bw - 8}" height="${Math.max(h, 0)}" rx="4" fill="${isToday ? 'var(--gold)' : 'var(--field)'}"/>`;
+    if (v > 0) svg += `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" font-size="10" fill="var(--ink)" font-family="IBM Plex Mono, monospace">${Math.round(v)}</text>`;
+    svg += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${isToday ? 'วันนี้' : TH_DAYS[d.getDay()]}</text>`;
+  });
+  $('st-chart').innerHTML = svg + '</svg>';
+
+  // ประวัติล่าสุด 10 รายการ
+  const items = state.workouts.map(w => {
+    const ex = EXERCISES.find(e => e.id === w.exId) || { name: w.exId };
+    return { kind: 'ex', date: w.date, text: `${ex.name} ${w.reps ? w.reps + ' ครั้ง ' : ''}${w.depth ? '(ลึกเฉลี่ย ' + w.depth + '%) ' : ''}${w.sec ? w.sec + ' วินาที' : w.min + ' นาที'}`, meta: `−${fmt(w.kcal)} kcal` };
+  }).concat(state.picks.map(p => ({ kind: 'pick', date: p.date, text: p.name, meta: catName(p.cat) })))
+    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
+  $('st-history').innerHTML = items.length
+    ? items.map(it => `<li><span><span class="hk hk-${it.kind}">${it.kind === 'ex' ? 'ฝึก' : 'สุ่ม'}</span>${escapeHtml(it.text)}</span><span class="meta">${thaiDate(it.date)} · ${escapeHtml(it.meta)}</span></li>`).join('')
+    : '<li class="empty">ยังไม่มีประวัติ</li>';
+}
+
+/* ----- Profile ----- */
+function renderProfile(li, rank, pct) {
+  const p = state.profile;
+  $('pf-name').textContent = p.name;
+  $('pf-level').textContent = li.level;
+  $('pf-rank').textContent = rank;
+  $('pf-xpfill').style.width = pct;
+  $('pf-xptext').textContent = `${fmt(li.current)} / ${fmt(li.need)} XP`;
+  $('pf-total').textContent = `รวม ${fmt(state.xp)} XP`;
+  const st = computeStats();
+  $('pf-status').innerHTML = STATS.map(s =>
+    `<button type="button" class="stat-cell" aria-expanded="false" data-stat="${s.id}"><div class="sc-top"><b>${s.id}</b><strong>${st[s.id].value}</strong></div><span>${s.name}</span>` +
+    `<div class="sc-bar"><i style="width:${Math.round(st[s.id].frac * 100)}%"></i></div><small>${s.rule}</small></button>`).join('');
+  const t = SHOP_TITLES.find(x => x.id === state.title);
+  $('pf-title').textContent = t ? `ฉายา: 「${t.name}」` : '';
+  const wk = weekKey(), who = whoWeek(wk, dayKey(addDays(fromKey(wk), 6)));
+  $('pf-who').innerHTML = `<div class="note">${who.teen ? 'เกณฑ์สำหรับอายุ 5–17 ปี' : 'เกณฑ์สำหรับอายุ 18 ปีขึ้นไป'} · ${who.met ? 'ผ่านเกณฑ์แล้ว (VIT +10)' : 'ยังไม่ผ่านเกณฑ์'}</div>` +
+    who.rows.map(r => `<div class="who-row ${r.val >= r.goal ? 'ok' : ''}"><div class="wr-top"><span>${r.name}</span><b>${fmt(r.val)} / ${fmt(r.goal)} ${r.unit}</b></div>` +
+      `<div class="wr-bar"><i style="width:${Math.min(100, Math.round(r.val / r.goal * 100))}%"></i></div></div>`).join('');
+  // เติมค่าในฟอร์มเฉพาะตอนที่ผู้ใช้ไม่ได้กำลังพิมพ์อยู่
+  if (!$('form-edit').contains(document.activeElement)) {
+    $('ed-name').value = p.name; $('ed-weight').value = p.weight; $('ed-age').value = p.age;
+  }
+}
+
+// ไปยังหน้าที่ภารกิจต้องใช้ (timer / camera ใช้หน้า Training)
+function goTo(where) {
+  if (where === 'timer' || where === 'camera') { trainingMode = where; location.hash = 'workout'; }
+  else location.hash = where;
+}
+let trainingMode = 'timer';   // โหมดหน้า Training: timer | camera | manual
+
+/* ---------- 9) ข้อมูลตัวอย่าง (ปุ่ม "ลองด้วยข้อมูลตัวอย่าง") ---------- */
+
+function loadDemo() {
+  state = emptyState();
+  state.profile = { name: 'ตัวอย่าง', weight: 55, age: 17 };
+  const plan = [['walk', 30], ['pushup', 15], ['jog', 20], ['badminton', 40], ['yoga', 20], ['rope', 10], ['bike', 25]];
+  plan.forEach(([exId, min], i) => {
+    const ex = EXERCISES.find(e => e.id === exId);
+    const date = dayKey(addDays(new Date(), -(6 - i)));
+    if (i === 6) return;   // วันนี้ยังว่าง ให้ลองบันทึกเอง
+    state.workouts.push({ date, exId, min, kcal: Math.round(ex.met * 55 * min / 60 * 10) / 10 });
+  });
+  const d2 = dayKey(addDays(new Date(), -2)), d1 = dayKey(addDays(new Date(), -1));
+  state.workouts.push({ date: d2, exId: 'squat', min: 3, kcal: 10.5, reps: 25, partial: 3, depth: 104, src: 'camera' });
+  state.workouts.push({ date: d1, exId: 'situp', min: 2, kcal: 14.7, reps: 18, partial: 2, depth: 98, src: 'camera' });
+  state.workouts.push({ date: d1, exId: 'plank', min: 1, kcal: 3.5, sec: 60, src: 'camera' });
+  state.gold = 320;
+  [['ทบทวนบทเรียนวันนี้ 20 นาที', 'study', -3], ['ล้างจาน', 'home', -2], ['ดื่มน้ำ 1 แก้วใหญ่', 'health', -1]]
+    .forEach(([name, cat, d]) => state.picks.push({ name, cat, date: dayKey(addDays(new Date(), d)) }));
+  state.xp = 430;
+  saveState();
+  toast('โหลดข้อมูลตัวอย่างแล้ว');
+}
+
+/* ---------- 10) ผูกเหตุการณ์ปุ่มและฟอร์ม ---------- */
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button');
+  if (!t) return;
+  if (t.dataset.cat) { pickCat = t.dataset.cat; renderPick(); return; }
+  if (t.dataset.del !== undefined) { state.custom.splice(Number(t.dataset.del), 1); saveState(); renderPick(); return; }
+  if (t.dataset.go) { goTo(t.dataset.go); return; }
+  if (t.dataset.claim) {
+    if (state.claimed[t.dataset.claim]) return;
+    state.claimed[t.dataset.claim] = true;
+    addXp(Number(t.dataset.xp), 'จากภารกิจ');
+    saveState(); render(); return;
+  }
+});
+
+$('btn-roll').addEventListener('click', rollPick);
+$('btn-done').addEventListener('click', () => {
+  if (!currentPick || pickDone) return;
+  pickDone = true;
+  state.picks.push({ date: dayKey(), name: currentPick.name, cat: currentPick.cat });
+  addXp(10, 'ทำกิจกรรมสำเร็จ');
+  saveState(); render();
+});
+
+$('form-add').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const name = $('add-name').value.trim();
+  if (!name) return showError('add-err', 'กรุณาพิมพ์ชื่อกิจกรรม');
+  if (allActivities().some(a => a.name === name)) return showError('add-err', 'มีกิจกรรมนี้อยู่แล้ว');
+  showError('add-err', '');
+  state.custom.push({ name, cat: $('add-cat').value });
+  $('add-name').value = '';
+  saveState(); renderPick(); toast('เพิ่มกิจกรรมแล้ว');
+});
+
+$('wk-ex').addEventListener('change', renderWorkoutCalc);
+$('wk-min').addEventListener('input', renderWorkoutCalc);
+$('form-workout').addEventListener('submit', saveWorkout);
+
+$('form-onboard').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const name = $('ob-name').value, weight = Number($('ob-weight').value), age = Number($('ob-age').value);
+  const msg = validateProfile(name, weight, age);
+  showError('ob-err', msg);
+  if (msg) return;
+  state.profile = { name: name.trim(), weight, age };
+  saveState(); route();
+});
+$('btn-demo').addEventListener('click', () => { loadDemo(); route(); });
+$('btn-demo2').addEventListener('click', () => { loadDemo(); location.hash = 'home'; route(); });
+
+$('form-edit').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const name = $('ed-name').value, weight = Number($('ed-weight').value), age = Number($('ed-age').value);
+  const msg = validateProfile(name, weight, age);
+  showError('ed-err', msg);
+  if (msg) return;
+  state.profile = { name: name.trim(), weight, age };
+  document.activeElement.blur();
+  saveState(); render(); toast('บันทึกข้อมูลแล้ว');
+});
+
+$('btn-profile').addEventListener('click', () => { location.hash = 'profile'; });
+$('btn-reset').addEventListener('click', () => { $('reset-confirm').hidden = false; });
+$('btn-reset-no').addEventListener('click', () => { $('reset-confirm').hidden = true; });
+$('btn-reset-yes').addEventListener('click', () => {
+  state = emptyState(); saveState();
+  try { indexedDB.deleteDatabase('dailypick'); } catch (e) { /* ไม่มีฐานข้อมูลภาพ */ }
+  $('reset-confirm').hidden = true; currentPick = null;
+  location.hash = 'home'; route();
+});
+
+window.addEventListener('hashchange', route);
+// เรียกหลังโหลดทุกไฟล์ (ดู index.html)
+function startApp() { route(); }
+
+/* ============================================================
+   ตัวจับเวลาออกกำลังกาย + สลับโหมดหน้า Training
+   เก็บเวลาเริ่มไว้ใน state.timer จึงเดินต่อได้แม้สลับหน้าหรือปิดแอป
+   ============================================================ */
+
+let tickTimer = null;
+let wakeLock = null;
+
+// เวลาที่ผ่านไปทั้งหมด (มิลลิวินาที)
+function timerElapsed() {
+  const t = state.timer;
+  if (!t) return 0;
+  return t.acc + (t.running ? Date.now() - t.start : 0);
+}
+
+function mmss(ms) {
+  const sec = Math.floor(ms / 1000);
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+}
+
+// ขอให้หน้าจอไม่ดับระหว่างจับเวลา (ถ้าเครื่องรองรับ)
+async function keepAwake(on) {
+  try {
+    if (on && 'wakeLock' in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request('screen');
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch (e) { wakeLock = null; }
+}
+
+function drawTimer() {
+  const t = state.timer;
+  const exId = t ? t.exId : $('tm-ex').value;
+  const ex = EXERCISES.find(e => e.id === exId) || EXERCISES[0];
+  const ms = timerElapsed();
+  $('tm-clock').textContent = mmss(ms);
+  const kcal = state.profile ? ex.met * state.profile.weight * (ms / 3600000) : 0;
+  $('tm-kcal').textContent = `${kcal.toFixed(1)} กิโลแคลอรีโดยประมาณ`;
+}
+
+function renderTimer() {
+  const sel = $('tm-ex');
+  if (!sel.options.length) sel.innerHTML = EXERCISES.map(e => `<option value="${e.id}">${e.name} (${e.met} MET)</option>`).join('');
+  const t = state.timer;
+  if (t) sel.value = t.exId;
+  sel.disabled = !!t;
+  $('tm-start').hidden = !!(t && t.running);
+  $('tm-start').textContent = t ? 'เดินต่อ' : 'เริ่ม';
+  $('tm-pause').hidden = !(t && t.running);
+  $('tm-finish').hidden = !t;
+  $('tm-cancel').hidden = !t;
+  $('view-workout').querySelector('.clock').classList.toggle('live', !!(t && t.running));
+  drawTimer();
+  clearInterval(tickTimer);
+  if (t && t.running) tickTimer = setInterval(drawTimer, 500);
+}
+
+$('tm-ex').addEventListener('change', drawTimer);
+$('tm-start').addEventListener('click', () => {
+  if (!state.timer) state.timer = { exId: $('tm-ex').value, start: Date.now(), acc: 0, running: true };
+  else { state.timer.start = Date.now(); state.timer.running = true; }
+  keepAwake(true); saveState(); renderTimer();
+});
+$('tm-pause').addEventListener('click', () => {
+  const t = state.timer;
+  t.acc += Date.now() - t.start; t.running = false;
+  keepAwake(false); saveState(); renderTimer();
+});
+$('tm-finish').addEventListener('click', () => {
+  const ms = timerElapsed();
+  const min = Math.round(ms / 60000);
+  if (min < 1) { toast('ต้องจับเวลาอย่างน้อย 1 นาทีจึงบันทึกได้'); return; }
+  const exId = state.timer.exId;
+  state.timer = null;
+  keepAwake(false);
+  addWorkout(exId, min, 0, 'timer');
+  renderTimer();
+});
+$('tm-cancel').addEventListener('click', () => {
+  state.timer = null; keepAwake(false); saveState(); renderTimer(); toast('ยกเลิกรอบนี้แล้ว');
+});
+
+/* ---------- สลับโหมดหน้า Training ---------- */
+function renderTrainingMode() {
+  document.querySelectorAll('.seg-btn[data-mode]').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === trainingMode));
+  ['timer', 'camera', 'manual'].forEach(m => { $('mode-' + m).hidden = m !== trainingMode; });
+}
+document.querySelectorAll('.seg-btn[data-mode]').forEach(b => b.addEventListener('click', () => {
+  if (trainingMode === 'camera' && b.dataset.mode !== 'camera') { stopPose(); stopTap(); }
+  trainingMode = b.dataset.mode; renderTrainingMode();
+}));
+
+HOOKS.push(() => { renderTrainingMode(); renderTimer(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && state.timer && state.timer.running) { keepAwake(true); drawTimer(); }
+});
+
+/* ============================================================
+   Training ผ่านกล้อง: ตรวจจับท่าทางด้วย MediaPipe Pose Landmarker
+   แล้ววัดมุมข้อต่อเพื่อนับจำนวนครั้งและความลึกของแต่ละครั้ง รองรับ 8 ท่า
+   ============================================================ */
+
+// หมายเลขจุดสำคัญของร่างกายใน MediaPipe (ซ้าย/ขวา)
+const LM = {
+  shoulder: [11, 12], elbow: [13, 14], wrist: [15, 16],
+  hip: [23, 24], knee: [25, 26], ankle: [27, 28],
+};
+// เส้นเชื่อมสำหรับวาดโครงร่าง
+const BONES = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28]];
+
+/* ---------- ฟังก์ชันคำนวณ (ทดสอบแยกได้) ---------- */
+
+// มุมที่จุด b ระหว่างเส้น b→a และ b→c (องศา 0–180)
+function angleDeg(a, b, c) {
+  const v1x = a.x - b.x, v1y = a.y - b.y, v2x = c.x - b.x, v2y = c.y - b.y;
+  const dot = v1x * v2x + v1y * v2y;
+  const len = Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y);
+  if (!len) return 180;
+  return Math.acos(Math.max(-1, Math.min(1, dot / len))) * 180 / Math.PI;
+}
+const visOf = p => (p && p.visibility != null ? p.visibility : 1);
+// ความชัดเฉลี่ยของจุดชุดหนึ่งในข้างที่กำหนด (0 = ซ้าย, 1 = ขวา)
+function sideVis(lms, names, side) { return names.reduce((s, n) => s + visOf(lms[LM[n][side]]), 0) / names.length; }
+function bestSide(lms, names) { return sideVis(lms, names, 0) >= sideVis(lms, names, 1) ? 0 : 1; }
+function jointAngle(lms, names, side) { const [a, b, c] = names.map(n => lms[LM[n][side]]); return angleDeg(a, b, c); }
+
+// เกณฑ์ของแต่ละท่า: rest = มุมตอนพัก, target = มุมที่ต้องทำให้ถึง (นับเป็นความลึก 100%)
+// pts = ข้อต่อที่ใช้ (เลือกข้างที่กล้องเห็นชัด), both = วัดทั้งสองข้างแล้วใช้ข้างที่ทำมากกว่า
+const MOVES = {
+  pushup: { name: 'วิดพื้น', exId: 'pushup', rest: 155, target: 90, pts: ['shoulder', 'elbow', 'wrist'], more: 'ลงอีกนิด',
+    howto: 'วางมือถือด้านข้าง ห่าง 2–3 เมตร ให้เห็นตั้งแต่ศีรษะถึงเท้า วัดจากมุมข้อศอก',
+    check(lms, side) { return angleDeg(lms[LM.shoulder[side]], lms[LM.hip[side]], lms[LM.ankle[side]]) < 150 ? 'ลำตัวยังไม่ตรง ระวังสะโพกยกหรือตก' : ''; } },
+  squat: { name: 'Squat', exId: 'squat', rest: 160, target: 100, pts: ['hip', 'knee', 'ankle'], more: 'ย่อลงอีกนิด',
+    howto: 'ยืนด้านข้างกล้อง ให้เห็นสะโพก เข่า และข้อเท้า วัดจากมุมเข่า' },
+  lunge: { name: 'Lunge', exId: 'lunge', rest: 160, target: 100, both: ['hip', 'knee', 'ankle'], more: 'ย่อเข่าลงอีกนิด',
+    howto: 'ยืนด้านข้างกล้อง ก้าวขาไปข้างหน้าแล้วย่อลง สลับขาได้ วัดจากมุมเข่าข้างที่งอมากกว่า' },
+  situp: { name: 'ซิทอัพ', exId: 'situp', rest: 115, target: 70, pts: ['shoulder', 'hip', 'knee'], more: 'ยกตัวขึ้นอีกนิด',
+    howto: 'นอนด้านข้างกล้อง ชันเข่า แล้วยกตัวขึ้น วัดจากมุมสะโพก' },
+  curl: { name: 'ยกดัมเบล', exId: 'curl', rest: 150, target: 55, pts: ['shoulder', 'elbow', 'wrist'], more: 'ยกขึ้นให้สุด',
+    howto: 'ยืนด้านข้างกล้อง ใช้ดัมเบลหรือขวดน้ำ วัดจากมุมข้อศอก' },
+  jack: { name: 'Jumping Jack', exId: 'jack', rest: 40, target: 140, arms: true, more: 'ยกแขนให้สูงกว่านี้',
+    howto: 'หันหน้าเข้ากล้อง ให้เห็นทั้งตัว ยกแขนขึ้นเหนือศีรษะทุกครั้ง วัดจากมุมแขนกับลำตัว' },
+  highknee: { name: 'ยกเข่าสูง', exId: 'highknee', rest: 160, target: 100, both: ['shoulder', 'hip', 'knee'], more: 'ยกเข่าให้สูงขึ้น',
+    howto: 'หันข้างหรือหันหน้าเข้ากล้อง ยกเข่าสลับขา นับทุกครั้งที่ยกเข่า วัดจากมุมสะโพก' },
+  plank: { name: 'Plank', exId: 'plank', hold: true, rest: 100, target: 160,
+    howto: 'วางมือถือด้านข้าง ให้เห็นไหล่ สะโพก และข้อเท้า นับเฉพาะวินาทีที่ลำตัวตรง' },
+};
+
+// วัดมุมของท่าจากจุดร่างกาย คืน { angle, msg } (angle = null ถ้ามองไม่เห็น)
+function measure(m, lms) {
+  const hidden = { angle: null, msg: 'มองไม่เห็นข้อต่อ ขยับให้กล้องเห็นทั้งตัว' };
+  if (m.arms) {
+    const names = ['hip', 'shoulder', 'wrist'];
+    if (sideVis(lms, names, 0) < 0.5 || sideVis(lms, names, 1) < 0.5) return { angle: null, msg: 'หันหน้าเข้ากล้อง ให้เห็นแขนทั้งสองข้าง' };
+    return { angle: (jointAngle(lms, names, 0) + jointAngle(lms, names, 1)) / 2, msg: '' };
+  }
+  if (m.both) {
+    const angles = [0, 1].filter(s => sideVis(lms, m.both, s) >= 0.5).map(s => jointAngle(lms, m.both, s));
+    if (!angles.length) return hidden;
+    return { angle: m.target < m.rest ? Math.min(...angles) : Math.max(...angles), msg: '' };
+  }
+  const side = bestSide(lms, m.pts);
+  if (sideVis(lms, m.pts, side) < 0.5) return hidden;
+  return { angle: jointAngle(lms, m.pts, side), msg: m.check ? m.check(lms, side) : '' };
+}
+
+// ตัวนับครั้ง: ความลึก (prog) 0 = ท่าพัก, 1 = ถึงเป้าหมาย
+// เริ่มนับรอบเมื่อ prog ≥ 0.2 จบรอบเมื่อกลับมา ≤ 0.1
+// ถึง 95% ขึ้นไป = นับ 1 ครั้ง (เผื่อค่าเฉลี่ยที่ทำให้ยอดต่ำลงเล็กน้อย), 50–94% = ครั้งที่ยังไม่สุด (ไม่นับ), ต่ำกว่า 50% = ถือว่าเป็นการขยับเล็กน้อย
+function createCounter(m) {
+  const dir = m.target < m.rest ? -1 : 1, span = Math.abs(m.target - m.rest);
+  let recent = [], inRep = false, peak = 0, good = 0, partial = 0, depths = [], last = null;
+  return {
+    get good() { return good; },
+    get partial() { return partial; },
+    get last() { return last; },
+    get avgDepth() { return depths.length ? Math.round(depths.reduce((s, x) => s + x, 0) / depths.length) : 0; },
+    update(angle) {
+      recent.push(angle);
+      if (recent.length > 3) recent.shift();
+      const a = recent.reduce((s, x) => s + x, 0) / recent.length;   // ค่าเฉลี่ย 3 เฟรม ลดการสั่น
+      const prog = (a - m.rest) * dir / span;
+      let event = null;
+      if (!inRep && prog >= 0.2) { inRep = true; peak = prog; }
+      if (inRep) {
+        peak = Math.max(peak, prog);
+        if (prog <= 0.1) {
+          inRep = false;
+          const d = Math.round(Math.min(peak, 1.5) * 100);
+          if (peak >= 0.95) { good++; depths.push(d); last = d; event = 'good'; }
+          else if (peak >= 0.5) { partial++; last = d; event = 'partial'; }
+        }
+      }
+      return { prog, angle: a, event };
+    },
+  };
+}
+
+// ตัวจับเวลาค้างท่า (Plank): นับเฉพาะเวลาที่ลำตัวตรงและขนานพื้น
+function createHold() {
+  let ms = 0, total = 0, lastT = null;
+  return {
+    get ms() { return ms; },
+    get total() { return total; },
+    update(lms, now) {
+      const pts = ['shoulder', 'hip', 'ankle'];
+      const side = bestSide(lms, pts);
+      const dt = lastT == null ? 0 : Math.min(250, now - lastT);
+      lastT = now;
+      total += dt;
+      if (sideVis(lms, pts, side) < 0.5) return { prog: 0, msg: 'มองไม่เห็นไหล่ สะโพก หรือข้อเท้า' };
+      const sh = lms[LM.shoulder[side]], hip = lms[LM.hip[side]], an = lms[LM.ankle[side]];
+      const body = angleDeg(sh, hip, an);
+      const flat = Math.abs(sh.y - an.y) < Math.abs(sh.x - an.x) * 0.6;
+      const prog = (body - 100) / 60;
+      if (!flat) return { prog, msg: 'ลงท่า Plank ให้ลำตัวขนานพื้น' };
+      if (body < 160) {
+        const lineY = sh.y + (an.y - sh.y) * ((hip.x - sh.x) / ((an.x - sh.x) || 1e-6));
+        return { prog, msg: hip.y > lineY ? 'สะโพกตก ยกขึ้นเล็กน้อย' : 'สะโพกสูงไป ลดลงเล็กน้อย' };
+      }
+      ms += dt;
+      return { prog, msg: 'ดีมาก ค้างไว้', ok: true };
+    },
+  };
+}
+
+/* ---------- ส่วนกล้องและการวาด ---------- */
+
+const MP_VERSION = '0.10.14';
+const MP_BUNDLE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/vision_bundle.mjs`;
+const MP_WASM = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/wasm`;
+const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+
+let pose = { landmarker: null, stream: null, raf: 0, counter: null, move: 'pushup', facing: 'user', start: 0, loading: false, active: false, source: 'camera', url: null, lastTs: 0 };
+
+async function loadLandmarker() {
+  if (pose.landmarker) return pose.landmarker;
+  const { FilesetResolver, PoseLandmarker } = await import(MP_BUNDLE);
+  const fileset = await FilesetResolver.forVisionTasks(MP_WASM);
+  const make = delegate => PoseLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath: MP_MODEL, delegate }, runningMode: 'VIDEO', numPoses: 1,
+  });
+  try { pose.landmarker = await make('GPU'); } catch (e) { pose.landmarker = await make('CPU'); }
+  return pose.landmarker;
+}
+
+// เปิดกล้อง (ใช้ร่วมกับ Body Scan และ Food Scanner)
+async function openCamera(video, facing) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('nocam');
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  video.srcObject = stream;
+  await video.play();
+  return stream;
+}
+function closeCamera(stream, video) {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (video) video.srcObject = null;
+}
+function cameraErrorText(e) {
+  if (e && e.name === 'NotAllowedError') return 'ไม่ได้รับอนุญาตให้ใช้กล้อง เปิดสิทธิ์กล้องในการตั้งค่าเบราว์เซอร์ แล้วลองใหม่';
+  if (e && e.message === 'nocam') return 'เบราว์เซอร์นี้ใช้กล้องไม่ได้ ต้องเปิดผ่านลิงก์ https';
+  return 'เปิดกล้องไม่ได้ ลองปิดแอปอื่นที่ใช้กล้องอยู่ แล้วลองใหม่';
+}
+
+function drawSkeleton(lms, canvas, video, good) {
+  const ctx = canvas.getContext('2d');
+  if (canvas.width !== video.videoWidth) { canvas.width = video.videoWidth; canvas.height = video.videoHeight; }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!lms) return;
+  const W = canvas.width, H = canvas.height;
+  ctx.lineWidth = Math.max(3, W / 200); ctx.strokeStyle = good ? '#35D46A' : '#4CC9FF';
+  BONES.forEach(([i, j]) => {
+    if (visOf(lms[i]) < 0.4 || visOf(lms[j]) < 0.4) return;
+    ctx.beginPath(); ctx.moveTo(lms[i].x * W, lms[i].y * H); ctx.lineTo(lms[j].x * W, lms[j].y * H); ctx.stroke();
+  });
+  ctx.fillStyle = '#FFC83D';
+  [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28].forEach(i => {
+    if (visOf(lms[i]) < 0.4) return;
+    ctx.beginPath(); ctx.arc(lms[i].x * W, lms[i].y * H, Math.max(4, W / 140), 0, Math.PI * 2); ctx.fill();
+  });
+}
+
+// แสดงความลึกของท่า: แถบด้านขวาของภาพ (เส้นประ = 100%)
+function showDepth(prog) {
+  const p = Math.max(0, Math.min(1.2, prog || 0));
+  const bar = $('cam-depth');
+  bar.style.height = (p / 1.2 * 100) + '%';
+  bar.classList.toggle('full', p >= 1);
+  $('cam-angle').textContent = Math.round(p * 100) + '%';
+}
+
+function renderRepStats() {
+  const m = MOVES[pose.move], c = pose.counter;
+  if (!c) { $('cam-repstats').innerHTML = ''; return; }
+  const box = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
+  $('cam-repstats').innerHTML = m.hold
+    ? box(Math.round(c.ms / 1000) + ' วิ', 'ท่าถูกต้อง') + box(Math.round(c.total / 1000) + ' วิ', 'เวลาทั้งหมด') + box((c.total ? Math.round(c.ms / c.total * 100) : 0) + '%', 'ท่าตรง')
+    : box(c.good, 'ครั้งที่ทำถึง') + box(c.partial, 'ยังไม่สุด') + box((c.avgDepth || 0) + '%', 'ความลึกเฉลี่ย');
+}
+
+function handleLandmarks(lms) {
+  const m = MOVES[pose.move], c = pose.counter;
+  if (m.hold) {
+    const r = c.update(lms, performance.now());
+    showDepth(r.prog);
+    $('cam-count').textContent = Math.round(c.ms / 1000);
+    $('cam-feedback').textContent = r.msg;
+    renderRepStats();
+    return !!r.ok;
+  }
+  const r = measure(m, lms);
+  if (r.angle == null) { $('cam-feedback').textContent = r.msg; return false; }
+  const u = c.update(r.angle);
+  showDepth(u.prog);
+  $('cam-count').textContent = c.good;
+  if (u.event === 'good') $('cam-feedback').textContent = `ครั้งที่ ${c.good} ✓ ทำถึง ${c.last}%`;
+  else if (u.event === 'partial') $('cam-feedback').textContent = `ยังไม่สุด (${c.last}%) ไม่นับ ${m.more}`;
+  else if (r.msg) $('cam-feedback').textContent = r.msg;
+  if (u.event) renderRepStats();
+  return u.prog >= 1;
+}
+
+function poseLoop() {
+  if (!pose.active) return;
+  const video = $('cam-video');
+  if (video.readyState >= 2 && !video.paused) {
+    let ts = performance.now();
+    if (ts <= pose.lastTs) ts = pose.lastTs + 1;     // MediaPipe ต้องการเวลาที่เพิ่มขึ้นเสมอ
+    pose.lastTs = ts;
+    const res = pose.landmarker.detectForVideo(video, ts);
+    const lms = (res.landmarks || [])[0];
+    if (lms) {
+      const good = handleLandmarks(lms);
+      drawSkeleton(lms, $('cam-canvas'), video, good);
+      $('cam-msg').hidden = true;
+    } else {
+      drawSkeleton(null, $('cam-canvas'), video);
+      $('cam-msg').hidden = false; $('cam-msg').textContent = 'ยังไม่เห็นตัวคน ถอยออกให้เห็นทั้งตัว';
+    }
+  }
+  $('cam-time').textContent = pose.source === 'video' ? mmss(video.currentTime * 1000) : mmss(Date.now() - pose.start);
+  if (pose.source === 'video' && video.ended) {
+    pose.active = false;
+    $('cam-msg').hidden = false;
+    $('cam-msg').textContent = 'วิดีโอจบแล้ว กด "จบและบันทึก" เพื่อเก็บผล';
+    return;
+  }
+  pose.raf = requestAnimationFrame(poseLoop);
+}
+
+function resetSession() {
+  const m = MOVES[pose.move];
+  pose.counter = m.hold ? createHold() : createCounter(m);
+  pose.start = Date.now();
+  $('cam-count').textContent = '0'; $('cam-feedback').textContent = '';
+  showDepth(0); renderRepStats();
+}
+
+function showRunning(on) {
+  $('cam-stage').classList.toggle('idle', !on);
+  $('cam-start').hidden = on; $('cam-tapmode').hidden = on; $('cam-videobtn').hidden = on;
+  $('cam-flip').hidden = !on || pose.source !== 'camera';
+  $('cam-finish').hidden = !on;
+}
+
+async function startPose() {
+  if (pose.loading) return;
+  pose.loading = true;
+  stopTap();
+  $('cam-start').disabled = true;
+  $('cam-msg').hidden = false;
+  try {
+    $('cam-msg').textContent = 'กำลังเปิดกล้อง...';
+    try { pose.stream = await openCamera($('cam-video'), pose.facing); }
+    catch (e) { e.isCam = true; throw e; }
+    $('cam-msg').textContent = 'กำลังโหลดโมเดลตรวจจับท่าทาง...';
+    await loadLandmarker();
+    pose.source = 'camera';
+    $('view-workout').querySelector('.stage').classList.toggle('mirror', pose.facing === 'user');
+    resetSession();
+    $('cam-msg').textContent = 'จัดตำแหน่งให้กล้องเห็นทั้งตัว';
+    showRunning(true);
+    keepAwake(true);
+    pose.active = true;
+    poseLoop();
+  } catch (e) {
+    stopPose();
+    startTap(e && e.isCam
+      ? cameraErrorText(e) + ' ระหว่างนี้นับด้วยการแตะแทนได้'
+      : 'โหลดโมเดลตรวจจับท่าทางไม่ได้ (ต้องเปิดแอปผ่านลิงก์ https และต่ออินเทอร์เน็ต) ระหว่างนี้นับด้วยการแตะแทนได้');
+  } finally {
+    pose.loading = false; $('cam-start').disabled = false;
+  }
+}
+
+// นับจากไฟล์วิดีโอที่ถ่ายไว้ (ใช้เมื่อเปิดกล้องสดไม่ได้)
+async function startVideo(file) {
+  if (pose.loading) return;
+  pose.loading = true;
+  stopPose(); stopTap();
+  $('cam-msg').hidden = false;
+  $('cam-msg').textContent = 'กำลังโหลดโมเดลตรวจจับท่าทาง...';
+  try {
+    await loadLandmarker();
+  } catch (e) {
+    $('cam-msg').textContent = 'โหลดโมเดลไม่ได้ ต้องเปิดแอปผ่านลิงก์ https และต่ออินเทอร์เน็ต';
+    pose.loading = false;
+    return;
+  }
+  const video = $('cam-video');
+  pose.url = URL.createObjectURL(file);
+  video.srcObject = null; video.src = pose.url; video.muted = true;
+  try { await video.play(); } catch (e) { $('cam-msg').textContent = 'เปิดวิดีโอนี้ไม่ได้ ลองไฟล์อื่น'; pose.loading = false; return; }
+  pose.source = 'video';
+  $('view-workout').querySelector('.stage').classList.remove('mirror');
+  resetSession();
+  showRunning(true);
+  pose.active = true; pose.loading = false;
+  poseLoop();
+}
+
+function stopPose() {
+  pose.active = false;
+  cancelAnimationFrame(pose.raf);
+  const video = $('cam-video');
+  closeCamera(pose.stream, video);
+  pose.stream = null;
+  if (pose.url) { video.pause(); video.removeAttribute('src'); video.load(); URL.revokeObjectURL(pose.url); pose.url = null; }
+  showRunning(false);
+  if (!state.timer || !state.timer.running) keepAwake(false);
+}
+
+function finishPose() {
+  const m = MOVES[pose.move], c = pose.counter;
+  if (!c) return;
+  const video = $('cam-video');
+  const sec = pose.source === 'video' ? Math.round(video.currentTime || 0) : Math.round((Date.now() - pose.start) / 1000);
+  stopPose();
+  pose.counter = null;
+  // เก็บผลล่าสุดไว้เติมในหน้า Test Log
+  state.lastCam = { move: pose.move, counted: m.hold ? Math.round(c.ms / 1000) : c.good, partial: m.hold ? 0 : c.partial,
+    depth: m.hold ? 0 : c.avgDepth, src: pose.source === 'video' ? 'วิดีโอ' : 'กล้องสด', date: dayKey() };
+  saveState();
+  if (m.hold) {
+    const hs = Math.round(c.ms / 1000);
+    if (hs < 5) { toast('ค้างท่าได้ไม่ถึง 5 วินาที จึงไม่ได้บันทึก'); renderRepStats(); return; }
+    addWorkout(m.exId, Math.max(1, Math.round(hs / 60)), 0, 'camera', { sec: hs });
+    toast(`บันทึก ${m.name} ${hs} วินาที แล้ว`);
+  } else {
+    if (c.good < 1) { toast('ยังไม่มีครั้งที่ทำถึง 100% จึงไม่ได้บันทึก'); renderRepStats(); return; }
+    addWorkout(m.exId, Math.max(1, Math.round(sec / 60)), c.good, 'camera', { partial: c.partial, depth: c.avgDepth });
+    toast(`บันทึก ${m.name} ${c.good} ครั้ง (ลึกเฉลี่ย ${c.avgDepth}%)`);
+  }
+  renderRepStats();
+}
+
+/* ---------- นับด้วยการแตะ (ใช้เมื่อเปิดกล้องไม่ได้) ---------- */
+let tap = { on: false, count: 0, start: 0, iv: 0 };
+function startTap(why) {
+  stopPose();
+  const m = MOVES[pose.move];
+  tap.on = true; tap.count = 0; tap.start = Date.now();
+  $('cam-tapbox').hidden = false; $('cam-tap-why').textContent = why || '';
+  $('cam-tap').hidden = !!m.hold; $('cam-undo').hidden = !!m.hold;
+  $('cam-start').hidden = true; $('cam-tapmode').hidden = true; $('cam-videobtn').hidden = true;
+  $('cam-stage').classList.remove('idle');
+  $('cam-count').textContent = '0'; showDepth(0); $('cam-repstats').innerHTML = '';
+  $('cam-msg').hidden = false;
+  $('cam-msg').textContent = m.hold ? `เวลาเดินแล้ว ค้างท่า ${m.name} แล้วกดจบเมื่อพัก` : `แตะปุ่มด้านล่างทุกครั้งที่ทำ${m.name}ครบ 1 ครั้ง`;
+  clearInterval(tap.iv);
+  tap.iv = setInterval(() => {
+    const ms = Date.now() - tap.start;
+    $('cam-time').textContent = mmss(ms);
+    if (MOVES[pose.move].hold) $('cam-count').textContent = Math.floor(ms / 1000);
+  }, 500);
+  keepAwake(true);
+}
+function stopTap() {
+  if (!tap.on) return;
+  tap.on = false; clearInterval(tap.iv);
+  $('cam-tapbox').hidden = true;
+  showRunning(false);
+  $('cam-msg').hidden = true;
+  if (!state.timer || !state.timer.running) keepAwake(false);
+}
+$('cam-tapmode').addEventListener('click', () => startTap(''));
+$('cam-tap').addEventListener('click', () => { tap.count++; $('cam-count').textContent = tap.count; $('cam-feedback').textContent = 'ครั้งที่ ' + tap.count; });
+$('cam-undo').addEventListener('click', () => { tap.count = Math.max(0, tap.count - 1); $('cam-count').textContent = tap.count; });
+$('cam-tap-finish').addEventListener('click', () => {
+  const m = MOVES[pose.move];
+  const sec = Math.round((Date.now() - tap.start) / 1000), reps = tap.count;
+  stopTap();
+  if (m.hold) {
+    if (sec < 5) { toast('ค้างท่าได้ไม่ถึง 5 วินาที จึงไม่ได้บันทึก'); return; }
+    addWorkout(m.exId, Math.max(1, Math.round(sec / 60)), 0, 'tap', { sec });
+    toast(`บันทึก ${m.name} ${sec} วินาที แล้ว`);
+    return;
+  }
+  if (reps < 1) { toast('ยังไม่ได้นับครั้ง จึงไม่ได้บันทึก'); return; }
+  addWorkout(m.exId, Math.max(1, Math.round(sec / 60)), reps, 'tap');
+  toast(`บันทึก ${m.name} ${reps} ครั้ง แล้ว`);
+});
+LEAVE_HOOKS.push(from => { if (from === 'workout') stopTap(); });
+
+/* ---------- เลือกท่า ---------- */
+function renderMoves() {
+  $('cam-moves').innerHTML = Object.entries(MOVES).map(([id, m]) =>
+    `<button type="button" class="chip" data-move="${id}" aria-pressed="${id === pose.move}">${m.name}</button>`).join('');
+}
+function setMove(move) {
+  if (!MOVES[move]) return;
+  pose.move = move;
+  const m = MOVES[move];
+  document.querySelectorAll('#cam-moves .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.move === move));
+  $('cam-howto').textContent = m.howto;
+  $('cam-count-lbl').textContent = m.hold ? 'วินาที' : 'ครั้ง';
+  $('cam-angle-lbl').textContent = m.hold ? 'ลำตัวตรง' : 'ความลึก';
+  if (pose.active) resetSession();
+  if (tap.on) startTap($('cam-tap-why').textContent);
+}
+renderMoves(); setMove(pose.move);
+
+$('cam-moves').addEventListener('click', ev => { const c = ev.target.closest('[data-move]'); if (c) setMove(c.dataset.move); });
+$('cam-start').addEventListener('click', startPose);
+$('cam-file').addEventListener('change', ev => { const f = ev.target.files[0]; ev.target.value = ''; if (f) startVideo(f); });
+$('cam-flip').addEventListener('click', async () => {
+  pose.facing = pose.facing === 'user' ? 'environment' : 'user';
+  closeCamera(pose.stream, $('cam-video'));
+  try {
+    pose.stream = await openCamera($('cam-video'), pose.facing);
+    $('view-workout').querySelector('.stage').classList.toggle('mirror', pose.facing === 'user');
+  } catch (e) { $('cam-msg').hidden = false; $('cam-msg').textContent = cameraErrorText(e); stopPose(); }
+});
+$('cam-finish').addEventListener('click', finishPose);
+
+// ออกจากหน้า Training ให้ปิดกล้อง
+LEAVE_HOOKS.push(from => { if (from === 'workout') stopPose(); });
+
+/* ============================================================
+   Body Scan: ถ่ายภาพร่างกาย เก็บใน IndexedDB (ในเครื่องเท่านั้น)
+   และเปรียบเทียบภาพ 2 วันเคียงกัน
+   ============================================================ */
+
+/* ---------- IndexedDB: ฐานข้อมูลเก็บภาพในเบราว์เซอร์ ---------- */
+const DB_NAME = 'dailypick', DB_STORE = 'bodyscans';
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 2);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE, { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('foodmodel')) db.createObjectStore('foodmodel', { keyPath: 'name' });   // ไฟล์โมเดลอาหาร
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function dbAll() {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(DB_STORE).objectStore(DB_STORE).getAll();
+    req.onsuccess = () => resolve(req.result.sort((a, b) => a.id - b.id));
+    req.onerror = () => reject(req.error);
+  });
+}
+async function dbPut(item) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, 'readwrite');
+    tx.objectStore(DB_STORE).put(item);
+    tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+  });
+}
+async function dbDelete(id) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, 'readwrite');
+    tx.objectStore(DB_STORE).delete(id);
+    tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
+  });
+}
+
+/* ---------- ย่อภาพก่อนเก็บ (ด้านยาวสุด 900 px) ---------- */
+function toJpegBlob(source, sw, sh, mirror) {
+  const scale = Math.min(1, 900 / Math.max(sw, sh));
+  const c = document.createElement('canvas');
+  c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
+  const ctx = c.getContext('2d');
+  if (mirror) { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(source, 0, 0, c.width, c.height);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.85));
+}
+function fileToImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+let bs = { stream: null, items: [], urls: {} };
+
+function urlOf(item) {
+  if (!bs.urls[item.id]) bs.urls[item.id] = URL.createObjectURL(item.blob);
+  return bs.urls[item.id];
+}
+
+async function saveScan(blob) {
+  const id = Date.now();
+  await dbPut({ id, date: dayKey(), blob });
+  // ได้ XP ครั้งแรกของวันเท่านั้น
+  const key = 'body:' + dayKey();
+  if (!state.claimed[key]) { state.claimed[key] = true; addXp(15, 'จาก Body Scan'); saveState(); }
+  else toast('บันทึกภาพแล้ว');
+  await loadScans();
+}
+
+async function loadScans() {
+  try { bs.items = await dbAll(); } catch (e) { bs.items = []; $('bs-msg').textContent = 'เบราว์เซอร์นี้เก็บภาพไม่ได้ (อาจเป็นโหมดไม่ระบุตัวตน)'; }
+  drawScans();
+}
+
+function drawScans() {
+  const items = bs.items;
+  const opts = items.map((it, i) => `<option value="${it.id}">ภาพที่ ${i + 1} · ${thaiDate(it.date)}</option>`).join('');
+  const a = $('bs-a'), b = $('bs-b');
+  const keepA = a.value, keepB = b.value;
+  a.innerHTML = opts; b.innerHTML = opts;
+  if (items.length) {
+    // มีภาพเพิ่มหรือลด: ตั้งเป็นภาพแรกกับภาพล่าสุด ไม่งั้นคงค่าที่ผู้ใช้เลือกไว้
+    const changed = bs.lastCount !== items.length;
+    a.value = !changed && items.some(i => String(i.id) === keepA) ? keepA : items[0].id;
+    b.value = !changed && items.some(i => String(i.id) === keepB) ? keepB : items[items.length - 1].id;
+  }
+  bs.lastCount = items.length;
+  drawCompare();
+  $('bs-gallery').innerHTML = items.length
+    ? items.slice().reverse().map(it => `<figure><img src="${urlOf(it)}" alt="ภาพวันที่ ${thaiDate(it.date)}"><figcaption>${thaiDate(it.date)}<button type="button" class="del" data-bsdel="${it.id}">ลบ</button></figcaption></figure>`).join('')
+    : '<p class="note">ยังไม่มีภาพ ถ่ายภาพแรกเพื่อเริ่มเปรียบเทียบ</p>';
+  // ภาพล่าสุดจาง ๆ ช่วยจัดท่าให้ตรงกับครั้งก่อน
+  const last = items[items.length - 1];
+  const ghost = $('bs-ghost');
+  if (last && $('bs-ghost-on').checked && bs.stream) { ghost.src = urlOf(last); ghost.hidden = false; } else ghost.hidden = true;
+}
+
+function drawCompare() {
+  const A = bs.items.find(i => String(i.id) === $('bs-a').value);
+  const B = bs.items.find(i => String(i.id) === $('bs-b').value);
+  if (!A || !B || bs.items.length < 2) {
+    $('bs-compare').innerHTML = '<p class="note">ต้องมีภาพอย่างน้อย 2 ภาพจึงเปรียบเทียบได้</p>';
+    return;
+  }
+  const days = Math.round((fromKey(B.date) - fromKey(A.date)) / 86400000);
+  $('bs-compare').innerHTML =
+    `<figure><img src="${urlOf(A)}" alt="ภาพก่อน"><figcaption>ก่อน · ${thaiDate(A.date)}</figcaption></figure>` +
+    `<figure><img src="${urlOf(B)}" alt="ภาพหลัง"><figcaption>หลัง · ${thaiDate(B.date)}</figcaption></figure>` +
+    `<p class="note span2">ห่างกัน ${Math.abs(days)} วัน</p>`;
+}
+
+function renderBody() {
+  $('bs-consent').hidden = !!state.bodyConsent;
+  $('bs-main').hidden = !state.bodyConsent;
+}
+
+async function startBodyCam() {
+  try {
+    bs.stream = await openCamera($('bs-video'), 'user');
+    $('view-body').querySelector('.stage').classList.add('mirror');
+    $('bs-msg').hidden = true; $('bs-shot').hidden = false; $('bs-cam').hidden = true;
+    drawScans();
+  } catch (e) { $('bs-msg').hidden = false; $('bs-msg').textContent = 'เปิดกล้องสดไม่ได้ กดปุ่ม ถ่ายรูป หรือ เลือกรูป แทนได้เลย'; $('bs-cam').hidden = true; }
+}
+function stopBodyCam() {
+  closeCamera(bs.stream, $('bs-video')); bs.stream = null;
+  $('bs-shot').hidden = true; $('bs-cam').hidden = false; $('bs-ghost').hidden = true;
+  $('view-body').querySelector('.stage').classList.remove('mirror');
+}
+
+$('bs-agree').addEventListener('click', () => { state.bodyConsent = true; saveState(); renderBody(); loadScans(); });
+$('bs-cam').addEventListener('click', startBodyCam);
+$('bs-shot').addEventListener('click', async () => {
+  const v = $('bs-video');
+  const blob = await toJpegBlob(v, v.videoWidth, v.videoHeight, true);
+  stopBodyCam();
+  $('bs-msg').hidden = false; $('bs-msg').textContent = 'บันทึกภาพแล้ว';
+  await saveScan(blob);
+});
+async function onBodyFile(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  try {
+    const img = await fileToImage(f);
+    await saveScan(await toJpegBlob(img, img.naturalWidth, img.naturalHeight, false));
+  } catch (e) { toast('เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น'); }
+  ev.target.value = '';
+}
+$('bs-file').addEventListener('change', onBodyFile);
+$('bs-capture').addEventListener('change', onBodyFile);
+$('bs-ghost-on').addEventListener('change', drawScans);
+$('bs-a').addEventListener('change', drawCompare);
+$('bs-b').addEventListener('change', drawCompare);
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-bsdel]');
+  if (!b) return;
+  await dbDelete(Number(b.dataset.bsdel));
+  toast('ลบภาพแล้ว');
+  await loadScans();
+});
+
+let bodyLoaded = false;
+HOOKS.push(() => {
+  renderBody();
+  if (currentView === 'body' && state.bodyConsent && !bodyLoaded) { bodyLoaded = true; loadScans(); }
+});
+LEAVE_HOOKS.push(from => { if (from === 'body') stopBodyCam(); });
+
+/* ============================================================
+   โภชนาการ: คำนวณโปรตีนต่อวันจากน้ำหนักและอายุ
+   อายุต่ำกว่า 18 ปี: 1.2–1.5 ก./กก./วัน (แนวทางสำหรับนักกีฬาวัยรุ่น)
+   อายุ 18 ปีขึ้นไปที่ออกกำลังกาย: 1.4–2.0 ก./กก./วัน (ISSN, 2017)
+   ต่อมื้อ: แบ่ง 3–4 มื้อ ห่างกันประมาณ 3–4 ชั่วโมง
+   ============================================================ */
+function proteinRange(weight, age) {
+  const [lo, hi] = age < 18 ? [1.2, 1.5] : [1.4, 2.0];
+  return { lo, hi, gLo: Math.round(weight * lo), gHi: Math.round(weight * hi) };
+}
+function renderNutrition() {
+  const p = state.profile;
+  if (!p) return;
+  const r = proteinRange(p.weight, p.age);
+  $('nu-w').textContent = p.weight;
+  $('nu-range').textContent = `${r.gLo}–${r.gHi} กรัม`;
+  $('nu-meal').textContent = `แบ่งกิน 3–4 มื้อ มื้อละประมาณ ${Math.round(r.gLo / 4)}–${Math.round(r.gHi / 3)} กรัม`;
+  $('nu-basis').textContent = p.age < 18
+    ? `คิดจาก ${r.lo}–${r.hi} กรัมต่อน้ำหนักตัว 1 กก. ซึ่งเป็นช่วงที่แนะนำสำหรับวัยรุ่นที่ออกกำลังกาย (อายุ ${p.age} ปี)`
+    : `คิดจาก ${r.lo}–${r.hi} กรัมต่อน้ำหนักตัว 1 กก. ซึ่งเป็นช่วงที่แนะนำสำหรับผู้ที่ออกกำลังกายสม่ำเสมอ`;
+}
+// ปุ่มท่าฝึกในหน้าโภชนาการ: ไปหน้าฝึก โหมดกล้อง พร้อมเลือกท่าให้
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-train]');
+  if (!b) return;
+  trainingMode = 'camera';
+  setMove(b.dataset.train);
+  location.hash = 'workout';
+});
+
+/* ---------- คู่มือ: ตารางที่ดึงจากค่าในแอปจริง จะได้ไม่ต้องแก้สองที่ ---------- */
+function renderGuide() {
+  if ($('gd-moves').rows.length) return;
+  $('gd-moves').innerHTML = '<tr><th>ท่า</th><th>วิธีวางกล้องและสิ่งที่วัด</th></tr>' +
+    Object.values(MOVES).map(m => `<tr><td>${m.name}</td><td class="wrap">${m.howto}</td></tr>`).join('');
+  $('gd-stats').innerHTML = '<tr><th>ค่า</th><th>คำนวณจาก</th></tr>' +
+    STATS.map(s => `<tr><td>${s.id} ${s.name}</td><td class="wrap">${s.rule}</td></tr>`).join('');
+  $('gd-ranks').innerHTML = '<tr><th>แรงก์</th><th>เลเวล</th></tr>' +
+    [['E', '1–4'], ['D', '5–9'], ['C', '10–14'], ['B', '15–19'], ['A', '20–29'], ['S', '30 ขึ้นไป']].map(([r, l]) => `<tr><td>${r}</td><td>${l}</td></tr>`).join('');
+}
+HOOKS.push(() => { if (currentView === 'nutrition') renderNutrition(); if (currentView === 'guide') renderGuide(); });
+
+/* ---------- นับถอยหลังถึงเวลารีเซ็ตภารกิจประจำวัน (เที่ยงคืน) ---------- */
+let resetDay = dayKey();
+function drawReset() {
+  const n = new Date();
+  const end = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+  const sec = Math.max(0, Math.floor((end - n) / 1000));
+  const pad = x => String(x).padStart(2, '0');
+  const txt = `${pad(Math.floor(sec / 3600))}:${pad(Math.floor(sec % 3600 / 60))}:${pad(sec % 60)}`;
+  const hr = document.getElementById('home-reset'); if (hr) hr.textContent = txt;
+  const r = document.getElementById('sh-reset'); if (r) r.textContent = txt;
+}
+setInterval(() => {
+  if (dayKey() !== resetDay) { resetDay = dayKey(); render(); }   // ข้ามวัน: รีเซ็ตภารกิจบนหน้าจอ
+  else drawReset();
+}, 1000);
+
+/* ============================================================
+   ร้านค้า (ของตกแต่งเท่านั้น): ใช้ Gold (ได้ครึ่งหนึ่งของ XP)
+   แถว: Daily Shop (สุ่มใหม่ทุกวัน ลด 30%) / มาแรง / ขายดี / อีเวนต์ตามเทศกาล / ฉายา / ธีมสี
+   ============================================================ */
+
+// อีเวนต์ตามเทศกาล: แก้ชื่อ วันเริ่ม และวันจบได้ที่นี่
+const EVENT = {
+  id: 'xmas', name: 'เทศกาลคริสต์มาส', title: 'WINTER FEST',
+  sub: 'หิมะแรกมาถึงแล้ว ของตกแต่งรุ่นพิเศษมีขายช่วงเทศกาลเท่านั้น',
+  start: '2026-11-15', end: '2026-12-31',
+};
+function eventActive() { const t = dayKey(); return t >= EVENT.start && t <= EVENT.end; }
+function eventDaysLeft() { return Math.max(0, Math.round((fromKey(EVENT.end) - fromKey(dayKey())) / 86400000)); }
+
+/* ---------- ตัวช่วยวาด SVG (พิกัด 0–120 จุดศูนย์กลาง 60,60 รูปโปรไฟล์รัศมีประมาณ 43) ---------- */
+const DC = 60;
+let decoUid = 0;
+const f1 = v => v.toFixed(1);
+const tr = (x, y, deg = 0, sc = 1) => `transform="translate(${f1(x)},${f1(y)}) rotate(${Math.round(deg)}) scale(${sc})"`;
+const polar = (r, deg) => [DC + r * Math.cos(deg * Math.PI / 180), DC + r * Math.sin(deg * Math.PI / 180)];
+function around(n, r, f, off = -90) { let s = ''; for (let i = 0; i < n; i++) { const d = off + i * 360 / n; const [x, y] = polar(r, d); s += f(x, y, d, i); } return s; }
+function along(n, r, a0, a1, f) { let s = ''; for (let i = 0; i < n; i++) { const d = a0 + (a1 - a0) * i / (n - 1); const [x, y] = polar(r, d); s += f(x, y, d, i); } return s; }
+function arc(r, a0, a1) { const p = a => polar(r, a).map(f1).join(','); return `M${p(a0)} A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${p(a1)}`; }
+function wavy(r, amp, k, ph = 0) { let d = ''; for (let i = 0; i <= 180; i++) { const a = i / 180 * 2 * Math.PI, rr = r + amp * Math.sin(k * a + ph); d += (i ? 'L' : 'M') + f1(DC + rr * Math.cos(a)) + ',' + f1(DC + rr * Math.sin(a)); } return d + 'Z'; }
+const ring = (r, color, w = 2, extra = '') => `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${color}" stroke-width="${w}" ${extra}/>`;
+const grad = (id, stops, x2 = 1, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map((c, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const FLAME = 'M0,-11 C5,-4 6,3 0,6 C-6,3 -5,-4 0,-11Z';
+const star4 = s => `M0,${-s} L${f1(s * .28)},${f1(-s * .28)} L${s},0 L${f1(s * .28)},${f1(s * .28)} L0,${s} L${f1(-s * .28)},${f1(s * .28)} L${-s},0 L${f1(-s * .28)},${f1(-s * .28)}Z`;
+const HEART = 'M0,4 C-8,-2 -6,-9 0,-5 C6,-9 8,-2 0,4Z';
+const flower = (x, y, s, c) => `<g ${tr(x, y, 0, s)}>${[0, 72, 144, 216, 288].map(r => `<ellipse cx="0" cy="-4.4" rx="3" ry="4.6" fill="${c}" transform="rotate(${r})"/>`).join('')}<circle r="1.8" fill="#FFD54F"/></g>`;
+const flake = (x, y, s) => `<g ${tr(x, y, 0, s)} stroke="#E3F2FD" stroke-width="1.3" stroke-linecap="round">${[0, 60, 120].map(r => `<g transform="rotate(${r})"><line x1="0" y1="-6" x2="0" y2="6"/><line x1="0" y1="-4" x2="-2" y2="-6"/><line x1="0" y1="-4" x2="2" y2="-6"/><line x1="0" y1="4" x2="-2" y2="6"/><line x1="0" y1="4" x2="2" y2="6"/></g>`).join('')}</g>`;
+const giftBox = (x, y, w, c, rc) => `<g ${tr(x, y)}><rect x="${-w / 2}" y="${-w / 2}" width="${w}" height="${w}" rx="2" fill="${c}"/><rect x="-1.5" y="${-w / 2}" width="3" height="${w}" fill="${rc}"/><rect x="${-w / 2}" y="-1.5" width="${w}" height="3" fill="${rc}"/><path d="M0,${-w / 2} C-6,${-w / 2 - 7} -8,${-w / 2 - 1} 0,${-w / 2} C8,${-w / 2 - 1} 6,${-w / 2 - 7} 0,${-w / 2}Z" fill="${rc}"/></g>`;
+
+/* ---------- ของตกแต่งรูปโปรไฟล์ (ออกแบบเอง) ---------- */
+const DECOS = [
+  { id: 'flame', name: 'วงไฟผู้กล้า', desc: 'เผาผลาญทุกแคลอรีที่ขวางหน้า', price: 200,
+    svg: u => `<defs>${grad(u, ['#FFE082', '#FF8F00', '#D84315'])}</defs><path d="${arc(48, -70, 230)}" stroke="url(#${u})" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+      along(8, 51, -60, 220, (x, y, d, i) => `<path d="${FLAME}" fill="url(#${u})" ${tr(x, y, d + 90, 0.7 + (i % 3) * 0.2)}/>`) },
+  { id: 'shadow', name: 'เงามืด', desc: 'พลังจากเงาที่ซ่อนอยู่ในตัวคุณ', price: 400,
+    svg: () => `<g class="dspin">${ring(49, '#B388FF', 2.5, 'stroke-dasharray="10 6"')}</g>${ring(54, '#7C4DFF', 1, 'opacity=".6"')}` +
+      around(5, 54, (x, y) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="#7C4DFF" opacity=".35"/><circle cx="${f1(x)}" cy="${f1(y)}" r="2.6" fill="#E1D0FF"/>`) },
+  { id: 'crown', name: 'มงกุฎราชันย์', desc: 'สำหรับผู้ที่ขึ้นถึงแรงก์ D แล้ว', price: 800,
+    need: () => levelInfo(state.xp).level >= 5, needText: 'ต้องถึง Lv.5 (แรงก์ D)',
+    svg: u => `<defs>${grad(u, ['#FFF59D', '#FFC107', '#FF8F00'])}</defs>${ring(48, `url(#${u})`, 4)}` +
+      `<g transform="translate(60,13)"><path d="M-16,7 L-16,-5 L-8,1 L0,-11 L8,1 L16,-5 L16,7Z" fill="url(#${u})" stroke="#8D6E00" stroke-width="1"/>` +
+      `<circle cx="0" cy="-11" r="2.4" fill="#E53935"/><circle cx="-16" cy="-5" r="1.9" fill="#42A5F5"/><circle cx="16" cy="-5" r="1.9" fill="#42A5F5"/><circle cx="0" cy="2" r="2.2" fill="#E53935"/></g>` },
+  { id: 'lightning', name: 'สายฟ้าฟาด', desc: 'เร็วจนกล้องจับภาพแทบไม่ทัน', price: 350,
+    svg: () => ring(48, '#4FC3F7', 2, 'opacity=".7"') +
+      around(4, 51, (x, y, d) => `<path d="M-3,-14 L4,-3 L-1,-2 L3,12 L-5,0 L0,-1Z" fill="#E1F5FE" stroke="#29B6F6" stroke-width="1.2" ${tr(x, y, d + 110)}/>`, -45) +
+      around(12, 55, (x, y) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="1.2" fill="#B3E5FC"/>`) },
+  { id: 'sakura', name: 'ซากุระบาน', desc: 'ผลิบานทุกครั้งที่ไม่ยอมแพ้', price: 300,
+    svg: () => `<path d="${arc(49, 120, 330)}" stroke="#6D4C41" stroke-width="2.5" fill="none" stroke-linecap="round"/>` +
+      along(6, 49, 130, 320, (x, y, d, i) => flower(x, y, i % 2 ? 0.9 : 1.2, i % 2 ? '#F8BBD0' : '#F48FB1')) },
+  { id: 'ocean', name: 'คลื่นทะเล', desc: 'สดชื่นเหมือนว่ายน้ำตอนเช้า', price: 250,
+    svg: () => `<path d="${wavy(49, 2.5, 10)}" stroke="#29B6F6" stroke-width="3" fill="none"/><path d="${wavy(54, 2, 10, Math.PI)}" stroke="#81D4FA" stroke-width="2" fill="none" opacity=".7"/>` +
+      around(6, 57, (x, y, d, i) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${1.4 + (i % 3) * .6}" fill="none" stroke="#B3E5FC" stroke-width="1"/>`, -60) },
+  { id: 'stars', name: 'ดาวโคจร', desc: 'หมุนรอบตัวคุณเหมือนดาวเคราะห์', price: 300,
+    svg: () => ring(50, '#FFF59D', 1, 'opacity=".5" stroke-dasharray="2 4"') +
+      `<g class="dspin slow">${around(8, 50, (x, y, d, i) => `<path d="${star4(i % 2 ? 3 : 5.5)}" fill="${i % 3 ? '#FFF59D' : '#FFFFFF'}" ${tr(x, y)}/>`)}</g>` },
+  { id: 'vine', name: 'เถาวัลย์พงไพร', desc: 'เติบโตอย่างช้า ๆ แต่ไม่เคยหยุด', price: 250,
+    svg: () => `<path d="${wavy(48, 2, 6)}" stroke="#558B2F" stroke-width="2.5" fill="none"/>` +
+      around(12, 49, (x, y, d, i) => `<ellipse rx="2.6" ry="6" fill="${i % 2 ? '#7CB342' : '#9CCC65'}" ${tr(x, y, d + (i % 2 ? 40 : -40))}/>`) },
+  { id: 'crystal', name: 'คริสตัลน้ำแข็ง', desc: 'เย็นเฉียบ แต่ใจยังร้อนแรง', price: 450,
+    svg: () => ring(46, '#26C6DA', 1, 'opacity=".5"') +
+      around(12, 51, (x, y, d, i) => `<path d="M0,-${i % 2 ? 6 : 9} L3.5,0 L0,${i % 2 ? 6 : 9} L-3.5,0Z" fill="${i % 2 ? '#4DD0E1' : '#80DEEA'}" stroke="#E0F7FA" stroke-width=".8" ${tr(x, y, d + 90)}/>`) },
+  { id: 'halo', name: 'วงแหวนแสง', desc: 'ส่องสว่างทุกวันที่ออกกำลังกาย', price: 350,
+    svg: () => `<ellipse cx="60" cy="12" rx="24" ry="6.5" fill="none" stroke="#FFD54F" stroke-width="7" opacity=".3"/><ellipse cx="60" cy="12" rx="24" ry="6.5" fill="none" stroke="#FFF8E1" stroke-width="3"/>` +
+      ring(49, '#FFE082', 1.2, 'opacity=".6"') + [[22, 40, 4], [100, 46, 3], [96, 92, 4.5], [24, 90, 3]].map(([x, y, s]) => `<path d="${star4(s)}" fill="#FFF8E1" ${tr(x, y)}/>`).join('') },
+  { id: 'dumbbell', name: 'ดัมเบลทองคำ', desc: 'ของรางวัลสำหรับสายยกเหล็ก', price: 400,
+    svg: u => `<defs>${grad(u, ['#FFF59D', '#FFB300'])}</defs>${ring(48, `url(#${u})`, 2.5)}<g transform="translate(93,93) rotate(-45)"><rect x="-14" y="-1.8" width="28" height="3.6" rx="1.8" fill="#CFD8DC"/>` +
+      `<rect x="-15" y="-8" width="5" height="16" rx="1.5" fill="url(#${u})"/><rect x="-20" y="-6" width="4" height="12" rx="1.5" fill="url(#${u})"/><rect x="10" y="-8" width="5" height="16" rx="1.5" fill="url(#${u})"/><rect x="16" y="-6" width="4" height="12" rx="1.5" fill="url(#${u})"/></g>` },
+  { id: 'medal', name: 'เหรียญแชมป์', desc: 'ได้มาด้วยหยาดเหงื่อล้วน ๆ', price: 300,
+    svg: u => `<defs>${grad(u, ['#FFF59D', '#FFB300'])}</defs><path d="${arc(48, 190, 350)}" stroke="#E53935" stroke-width="4" fill="none"/><path d="${arc(48, 190, 350)}" stroke="#1E88E5" stroke-width="1.5" fill="none"/>` +
+      `<g transform="translate(26,94)"><path d="M-6,-16 L0,-6 L6,-16" stroke="#E53935" stroke-width="4" fill="none"/><circle r="10" fill="url(#${u})" stroke="#8D6E00"/><circle r="6.5" fill="#FFB300"/><path d="${star4(4.5)}" fill="#FFF8E1"/></g>` },
+  { id: 'heartbeat', name: 'ชีพจรนักสู้', desc: 'หัวใจเต้นแรงทุกครั้งที่ออกกำลัง', price: 350,
+    svg: () => { let d = ''; const sp = [0, 0, -3, -3, 9, 9, -6, -6, 2, 0];
+      for (let deg = 0; deg <= 360; deg++) { const l = deg % 90; const r = 49 + (l < 10 ? sp[l] : 0); const [x, y] = polar(r, deg - 90); d += (deg ? 'L' : 'M') + f1(x) + ',' + f1(y); }
+      return `<path d="${d}" stroke="#FF4D6D" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="${HEART}" fill="#FF4D6D" ${tr(60, 9, 0, 1.4)}/>`; } },
+  { id: 'neon', name: 'นีออนไซเบอร์', desc: 'ระบบอัปเกรดเป็นเวอร์ชันล่าสุด', price: 450,
+    svg: () => `<g class="dspin">${[0, 1, 2, 3, 4, 5].map(i => `<path d="${arc(49, i * 60 + 6, i * 60 + 50)}" stroke="${i % 2 ? '#FF4FD8' : '#4CC9FF'}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`).join('')}</g>` +
+      ring(55, '#4CC9FF', .8, 'opacity=".5" stroke-dasharray="1 5"') },
+  { id: 'moon', name: 'จันทร์เสี้ยว', desc: 'สำหรับนักล่ายามค่ำคืน', price: 250,
+    svg: () => ring(48, '#9FA8DA', 1.5, 'opacity=".7"') + `<path d="M0,-12 A12,12 0 1,0 0,12 A9,12 0 1,1 0,-12Z" fill="#FFF59D" ${tr(24, 22, 30)}/>` +
+      along(5, 53, 10, 160, (x, y, d, i) => `<path d="${star4(i % 2 ? 2.2 : 3.4)}" fill="#E8EAF6" ${tr(x, y)}/>`) },
+  { id: 'sun', name: 'ตะวันรุ่ง', desc: 'พลังงานเต็มเปี่ยมตั้งแต่เช้า', price: 300,
+    svg: () => ring(48, '#FFCA28', 3) + around(16, 53, (x, y, d, i) => `<path d="M0,-6 L2.6,1 L-2.6,1Z" fill="${i % 2 ? '#FFB300' : '#FFD54F'}" ${tr(x, y, d + 90)}/>`) },
+  // ----- อีเวนต์คริสต์มาส -----
+  { id: 'wreath', name: 'พวงหรีดคริสต์มาส', desc: 'ประดับหัวใจให้อบอุ่นในฤดูหนาว', price: 400, event: true,
+    svg: () => around(36, 49, (x, y, d, i) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${i % 3 ? 4.2 : 5}" fill="${['#2E7D32', '#388E3C', '#1B5E20'][i % 3]}"/>`) +
+      around(9, 51, (x, y) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="2" fill="#E53935"/>`, -70) +
+      `<g transform="translate(60,107)"><path d="M0,0 L-12,-7 L-12,7Z" fill="#D32F2F"/><path d="M0,0 L12,-7 L12,7Z" fill="#D32F2F"/><path d="M-2,1 L-7,11 M2,1 L7,11" stroke="#C62828" stroke-width="3"/><circle r="3" fill="#B71C1C"/></g>` },
+  { id: 'snow', name: 'เกล็ดหิมะ', desc: 'หิมะแรกของฤดูหนาวมาเยือน', price: 300, event: true,
+    svg: () => ring(49, '#E3F2FD', 1.2, 'opacity=".6" stroke-dasharray="1 4"') + `<g class="dspin slow">${around(8, 51, (x, y, d, i) => flake(x, y, i % 2 ? .65 : 1))}</g>` },
+  { id: 'lights', name: 'ไฟประดับ', desc: 'ส่องประกายไปกับเพลงคริสต์มาส', price: 350, event: true,
+    svg: () => `<path d="${wavy(50, 2, 8)}" stroke="#1B5E20" stroke-width="1.5" fill="none"/>` +
+      around(16, 50, (x, y, d, i) => `<ellipse rx="2.6" ry="4" fill="${['#FF5252', '#FFD740', '#69F0AE', '#40C4FF'][i % 4]}" class="tw tw${i % 3}" ${tr(x, y, d + 90)}/>`) },
+  { id: 'santa', name: 'หมวกซานต้า', desc: 'โฮ่ โฮ่ โฮ่! ถึงเวลาแจกของขวัญ', price: 450, event: true,
+    svg: () => ring(48, '#EF9A9A', 1.5, 'opacity=".5"') + `<g transform="translate(76,22) rotate(22)"><path d="M-18,6 Q-12,-18 8,-20 Q22,-18 24,-6 L14,6Z" fill="#D32F2F"/>` +
+      `<rect x="-22" y="3" width="40" height="9" rx="4.5" fill="#FAFAFA"/><circle cx="24" cy="-6" r="5" fill="#FAFAFA"/></g>` },
+  { id: 'candy', name: 'ลูกกวาดลายทาง', desc: 'หวานนะ แต่ไม่นับแคลอรี', price: 300, event: true,
+    svg: () => ring(49, '#FAFAFA', 5) + `<g class="dspin slow">${ring(49, '#E53935', 5, 'stroke-dasharray="6 6"')}</g>` +
+      `<g transform="translate(95,88) rotate(20)"><path d="M0,14 L0,-6 A6,6 0 0,1 12,-6" stroke="#FAFAFA" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M0,14 L0,-6 A6,6 0 0,1 12,-6" stroke="#E53935" stroke-width="4.5" fill="none" stroke-dasharray="3 3"/></g>` },
+  { id: 'gift', name: 'กองของขวัญ', desc: 'ลองเดาดูว่าข้างในคืออะไร', price: 500, event: true,
+    svg: () => ring(48, '#FFD54F', 1.2, 'stroke-dasharray="3 3"') + giftBox(22, 98, 16, '#D32F2F', '#FFD54F') + giftBox(38, 106, 11, '#2E7D32', '#FAFAFA') + giftBox(98, 98, 14, '#1E88E5', '#FAFAFA') },
+];
+const decoOf = id => DECOS.find(d => d.id === id);
+function decoSvg(id) {
+  const d = decoOf(id);
+  if (!d) return '';
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${d.svg('dg' + (++decoUid))}</svg>`;
+}
+
+const SHOP_TITLES = [
+  { id: 't1', name: 'ผู้ตื่นรู้', price: 100, desc: 'ฉายาแรกของผู้เริ่มต้น' },
+  { id: 't2', name: 'นักล่าแห่งรุ่งอรุณ', price: 300, desc: 'สำหรับคนที่ออกกำลังกายสม่ำเสมอ' },
+  { id: 't3', name: 'ผู้ไม่ยอมแพ้', price: 500, desc: 'ปลดล็อกเมื่อมีสตรีค 7 วัน', need: () => streak() >= 7, needText: 'ต้องมีสตรีค 7 วัน' },
+  { id: 't4', name: 'ราชันย์แห่งสนาม', price: 1000, desc: 'ปลดล็อกเมื่อถึงแรงก์ C', need: () => levelInfo(state.xp).level >= 10, needText: 'ต้องถึง Lv.10 (แรงก์ C)' },
+  { id: 'tx', name: 'ผู้มาเยือนจากขั้วโลกเหนือ', price: 350, desc: 'ฉายาพิเศษช่วงเทศกาลคริสต์มาส', event: true },
+];
+const SHOP_THEMES = [
+  { id: 'blue', name: 'ฟ้าระบบ', price: 0, color: '#4CC9FF', desc: 'ธีมเริ่มต้นของระบบ' },
+  { id: 'purple', name: 'ม่วงเงา', price: 300, color: '#B388FF', desc: 'ลึกลับและสงบนิ่ง' },
+  { id: 'red', name: 'แดงประตูมิติ', price: 300, color: '#FF5C7A', desc: 'ร้อนแรงพร้อมลุย' },
+  { id: 'gold', name: 'ทองราชันย์', price: 600, color: '#FFC83D', desc: 'หรูหราสมฐานะ' },
+];
+// แถวคัดสรร (แอปไม่มีเซิร์ฟเวอร์นับยอดขายจริง จึงกำหนดรายการไว้เอง)
+const TRENDING = ['neon', 'lightning', 'heartbeat', 'sakura', 'halo'];
+const BESTSELLER = ['flame', 'stars', 'dumbbell', 'crown', 'vine'];
+const DAILY_COUNT = 5, DAILY_OFF = 0.3;
+
+// สุ่มรายการ Daily Shop แบบเดิมทั้งวัน (ใช้วันที่เป็นค่าเริ่มสุ่ม)
+function dailyIds(key = dayKey()) {
+  let h = 2166136261;
+  for (const c of 'dp' + key) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
+  const pool = DECOS.filter(d => !d.event && !d.need).map(d => d.id);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return pool.slice(0, DAILY_COUNT);
+}
+
+/* ---------- ข้อมูลสินค้าแบบรวม (deco / title / theme) ---------- */
+function shopItem(key) {
+  const [kind, id] = key.split(':');
+  const src = kind === 'deco' ? decoOf(id) : kind === 'title' ? SHOP_TITLES.find(t => t.id === id) : SHOP_THEMES.find(t => t.id === id);
+  if (!src) return null;
+  const ownKey = kind === 'deco' ? 'frame_' + id : kind === 'title' ? id : 'theme_' + id;
+  const owned = (kind === 'theme' && src.price === 0) || state.owned.includes(ownKey);
+  const using = kind === 'deco' ? state.frame === id : kind === 'title' ? state.title === id : (state.accent || 'blue') === id;
+  const daily = kind === 'deco' && dailyIds().includes(id);
+  const price = daily ? Math.round(src.price * (1 - DAILY_OFF) / 10) * 10 : src.price;
+  const locked = !!(src.need && !src.need());
+  const expired = !!(src.event && !eventActive());
+  return Object.assign({}, src, { key, kind, id, ownKey, owned, using, daily, price, locked, expired });
+}
+
+function avatarHtml(it, big) {
+  const initial = state.profile ? escapeHtml(state.profile.name.trim().charAt(0).toUpperCase()) : 'P';
+  const deco = it.kind === 'deco' ? it.id : state.frame;
+  const color = it.kind === 'theme' ? it.color : null;
+  return `<div class="av-wrap ${big ? 'big' : ''}"><span class="av" ${color ? `style="background:${color};color:#03101F"` : ''}>${initial}</span>${deco ? `<div class="deco">${decoSvg(deco)}</div>` : ''}</div>` +
+    (it.kind === 'title' ? `<div class="sc-title">「${escapeHtml(it.name)}」</div>` : '') +
+    (it.kind === 'theme' ? `<div class="sc-swatch"><i style="background:${it.color}"></i><i style="background:${it.color};opacity:.55"></i><i style="background:${it.color};opacity:.25"></i></div>` : '');
+}
+
+function priceHtml(it) {
+  if (it.using) return '<span class="sc-own">ใช้อยู่</span>';
+  if (it.owned) return '<span class="sc-own">มีแล้ว</span>';
+  if (it.locked) return `<span class="sc-lock">🔒 ${it.needText}</span>`;
+  return `${it.daily ? `<s>◆ ${fmt(it.src_price || decoOf(it.id).price)}</s>` : ''}<b>◆ ${fmt(it.price)} G</b>`;
+}
+
+function cardHtml(key, badge) {
+  const it = shopItem(key);
+  if (!it) return '';
+  return `<button type="button" class="scard ${it.using ? 'using' : ''}" data-open="${key}">` +
+    `<div class="sc-prev ${it.event ? 'ev' : ''}">${avatarHtml(it)}${badge ? `<span class="sc-badge ${badge.cls}">${badge.text}</span>` : ''}</div>` +
+    `<div class="sc-body"><b class="sc-name">${escapeHtml(it.kind === 'title' ? '「' + it.name + '」' : it.name)}</b><span class="sc-desc">${escapeHtml(it.desc || '')}</span><span class="sc-price">${priceHtml(it)}</span></div></button>`;
+}
+
+function sectionHtml(title, right, keys, badge) {
+  if (!keys.length) return '';
+  return `<div class="ssec"><div class="shead"><h2>${title}</h2>${right || ''}</div><div class="srow">${keys.map(k => cardHtml(k, badge && badge(k))).join('')}</div></div>`;
+}
+
+function renderShop() {
+  $('sh-gold').textContent = fmt(state.gold || 0);
+  const ev = eventActive();
+  $('sh-banner').hidden = !ev;
+  if (ev) $('sh-banner').innerHTML = `<div class="eb-snow" aria-hidden="true"></div><span class="eb-tag">EVENT · ${EVENT.name}</span>` +
+    `<h2 class="eb-title">${EVENT.title}</h2><p class="eb-sub">${EVENT.sub}</p><span class="eb-left">เหลืออีก ${eventDaysLeft()} วัน</span>`;
+
+  const html = [
+    sectionHtml('ร้านประจำวัน', `<span class="shead-r">รีเซ็ตใน <b id="sh-reset">--:--:--</b></span>`, dailyIds().map(id => 'deco:' + id), () => ({ cls: 'off', text: `-${DAILY_OFF * 100}%` })),
+    sectionHtml('มาแรง', '<span class="shead-r">ของใหม่ล่าสุด</span>', TRENDING.map(id => 'deco:' + id), () => ({ cls: 'new', text: 'NEW' })),
+    sectionHtml('ขายดี', '<span class="shead-r">ยอดนิยมตลอดกาล</span>', BESTSELLER.map(id => 'deco:' + id), () => ({ cls: 'hot', text: 'HOT' })),
+    ev ? sectionHtml(EVENT.name, `<span class="shead-r">ถึง ${thaiDate(EVENT.end)}</span>`,
+      DECOS.filter(d => d.event).map(d => 'deco:' + d.id).concat(SHOP_TITLES.filter(t => t.event).map(t => 'title:' + t.id)), () => ({ cls: 'ev', text: 'LIMITED' })) : '',
+    sectionHtml('ฉายา', '', SHOP_TITLES.filter(t => !t.event).map(t => 'title:' + t.id)),
+    sectionHtml('ธีมสี', '', SHOP_THEMES.map(t => 'theme:' + t.id)),
+    sectionHtml('ของสะสมของฉัน', '<span class="shead-r">แตะเพื่อใช้หรือถอด</span>',
+      DECOS.filter(d => state.owned.includes('frame_' + d.id)).map(d => 'deco:' + d.id).concat(SHOP_TITLES.filter(t => state.owned.includes(t.id)).map(t => 'title:' + t.id))),
+  ].join('');
+  $('sh-sections').innerHTML = html;
+  drawReset();
+
+  $('sh-history').innerHTML = state.purchases.length
+    ? state.purchases.slice(0, 10).map(p => `<li><span>${escapeHtml(p.name)}</span><span class="meta">${thaiDate(p.date)} · −${fmt(p.price)} G</span></li>`).join('')
+    : '<li class="empty">ยังไม่เคยแลก</li>';
+  if (sheetKey) drawSheet();
+}
+
+/* ---------- หน้าต่างดูตัวอย่าง (แตะการ์ดเพื่อเปิด) ---------- */
+let sheetKey = null;
+function drawSheet() {
+  const it = shopItem(sheetKey);
+  if (!it) return closeSheet();
+  $('sheet-prev').className = 'sheet-prev' + (it.event ? ' ev' : '');
+  $('sheet-prev').innerHTML = avatarHtml(it, true);
+  $('sheet-name').textContent = it.kind === 'title' ? `「${it.name}」` : it.name;
+  $('sheet-desc').textContent = it.desc || '';
+  const meta = [];
+  meta.push({ deco: 'ของตกแต่งรูปโปรไฟล์', title: 'ฉายา', theme: 'ธีมสี' }[it.kind]);
+  if (it.daily) meta.push(`ลดราคา ${DAILY_OFF * 100}% ใน Daily Shop วันนี้`);
+  if (it.event) meta.push(it.expired ? 'หมดช่วงอีเวนต์แล้ว' : `อีเวนต์${EVENT.name} ถึง ${thaiDate(EVENT.end)}`);
+  $('sheet-meta').textContent = meta.join(' · ');
+  const kind = it.kind;
+  let btn;
+  if (it.using) btn = kind === 'theme' ? '<button type="button" class="btn" disabled>ใช้อยู่</button>' : `<button type="button" class="btn" data-equip="${kind}:">ถอดออก</button>`;
+  else if (it.owned) btn = `<button type="button" class="btn primary" data-equip="${kind}:${it.id}">ใช้เลย</button>`;
+  else if (it.locked) btn = `<button type="button" class="btn" disabled>🔒 ${it.needText}</button>`;
+  else if (it.expired) btn = '<button type="button" class="btn" disabled>หมดช่วงอีเวนต์</button>';
+  else {
+    const enough = (state.gold || 0) >= it.price;
+    btn = `<button type="button" class="btn primary" data-buy="${it.key}" ${enough ? '' : 'disabled'}>${enough ? `ซื้อ ◆ ${fmt(it.price)} G` : `Gold ไม่พอ (ขาด ${fmt(it.price - (state.gold || 0))} G)`}</button>`;
+  }
+  $('sheet-btns').innerHTML = btn + '<button type="button" class="btn" data-close>ปิด</button>';
+}
+function openSheet(key) { sheetKey = key; drawSheet(); $('sheet').hidden = false; }
+function closeSheet() { sheetKey = null; $('sheet').hidden = true; }
+
+function spend(price, name) {
+  if ((state.gold || 0) < price) { toast(`Gold ไม่พอ ขาดอีก ${fmt(price - (state.gold || 0))} G`); return false; }
+  state.gold -= price;
+  state.purchases.unshift({ date: dayKey(), name, price });
+  if (state.purchases.length > 50) state.purchases.length = 50;
+  return true;
+}
+
+document.addEventListener('click', ev => {
+  if (ev.target.id === 'sheet' || ev.target.closest('[data-close]')) { closeSheet(); return; }
+  const o = ev.target.closest('[data-open]');
+  if (o) { openSheet(o.dataset.open); return; }
+  const b = ev.target.closest('[data-buy],[data-equip]');
+  if (!b) return;
+  if (b.dataset.buy) {
+    const it = shopItem(b.dataset.buy);
+    if (!it || it.owned || it.locked || it.expired) return;
+    const label = { deco: '', title: 'ฉายา ', theme: 'ธีม' }[it.kind] + it.name;
+    if (!spend(it.price, label)) return;
+    state.owned.push(it.ownKey);
+    if (it.kind === 'deco') state.frame = it.id; else if (it.kind === 'title') state.title = it.id; else state.accent = it.id;
+    toast(`ได้รับ ${label} และใช้งานแล้ว`);
+  } else {
+    const [kind, id] = b.dataset.equip.split(':');
+    if (kind === 'title') state.title = id || null;
+    else if (kind === 'deco') state.frame = id || null;
+    else state.accent = id || 'blue';
+  }
+  saveState(); render();
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && sheetKey) closeSheet(); });
+LEAVE_HOOKS.push(from => { if (from === 'shop') closeSheet(); });
+
+HOOKS.push(renderShop);
+
+// หน้าสถานะ: แตะช่องค่าสถานะเพื่อเปิด/ปิดวิธีคิด (จำสถานะไว้ระหว่างวาดหน้าใหม่)
+const openStats = new Set();
+document.addEventListener('click', ev => {
+  const c = ev.target.closest('.stat-cell[data-stat]');
+  if (!c) return;
+  const id = c.dataset.stat;
+  if (openStats.has(id)) openStats.delete(id); else openStats.add(id);
+  c.setAttribute('aria-expanded', openStats.has(id));
+});
+HOOKS.push(() => document.querySelectorAll('.stat-cell[data-stat]').forEach(c => c.setAttribute('aria-expanded', openStats.has(c.dataset.stat))));
+
+
+
+/* ============================================================
+   Test Log: บันทึกผลทดสอบความแม่นยำ สำหรับบทที่ 4
+   กล้อง: ความแม่นยำ = (1 − |ระบบนับได้ − ทำจริง| ÷ ทำจริง) × 100 (ต่ำสุด 0)
+   อาหาร: ความแม่นยำ = จำนวนครั้งที่ทายถูก ÷ จำนวนครั้งที่ทดสอบ × 100
+   ============================================================ */
+const camAcc = t => Math.max(0, (1 - Math.abs(t.counted - t.actual) / t.actual) * 100);
+const accClass = a => a >= 90 ? 'acc-good' : a >= 70 ? 'acc-mid' : 'acc-low';
+const pct1 = x => (Math.round(x * 10) / 10).toFixed(1);
+
+function camSummary() {
+  const trials = state.trials || [];
+  const rows = Object.keys(MOVES).map(id => {
+    const ts = trials.filter(t => t.move === id);
+    if (!ts.length) return null;
+    const actual = ts.reduce((s, t) => s + t.actual, 0), counted = ts.reduce((s, t) => s + t.counted, 0);
+    return { name: MOVES[id].name, unit: MOVES[id].hold ? 'วินาที' : 'ครั้ง', n: ts.length, actual, counted,
+      mae: ts.reduce((s, t) => s + Math.abs(t.counted - t.actual), 0) / ts.length,
+      acc: ts.reduce((s, t) => s + camAcc(t), 0) / ts.length };
+  }).filter(Boolean);
+  const all = trials.length ? { n: trials.length, acc: trials.reduce((s, t) => s + camAcc(t), 0) / trials.length } : null;
+  return { rows, all };
+}
+
+function renderLab() {
+  $('lab-formula').textContent = 'สูตร: ความแม่นยำ (%) = (1 − |ระบบนับได้ − ทำจริง| ÷ ทำจริง) × 100 ถ้าต่ำกว่า 0 ให้เป็น 0 ค่าเฉลี่ยคิดจากทุกครั้งที่ทดสอบ ส่วน Plank ใช้หน่วยวินาที (จับเวลาจริงด้วยนาฬิกา)';
+
+  // ---- กล้อง ----
+  const sel = $('tr-move');
+  if (!sel.options.length) sel.innerHTML = Object.entries(MOVES).map(([id, m]) => `<option value="${id}">${m.name}</option>`).join('');
+  const hold = MOVES[sel.value] && MOVES[sel.value].hold;
+  $('tr-actual-lbl').textContent = hold ? 'จับเวลาจริง (วินาที)' : 'ทำจริง (ครั้ง)';
+  $('tr-counted-lbl').textContent = hold ? 'ระบบนับได้ (วินาที)' : 'ระบบนับได้ (ครั้ง)';
+  const lc = state.lastCam;
+  $('lab-last').innerHTML = lc
+    ? `<p>ผลจากกล้องล่าสุด: <b>${MOVES[lc.move].name}</b> ระบบนับได้ <b>${lc.counted}</b> ${MOVES[lc.move].hold ? 'วินาที' : 'ครั้ง'}${lc.partial ? ` (ยังไม่สุด ${lc.partial} ครั้ง)` : ''} · ${lc.src} · ${thaiDate(lc.date)}</p><button type="button" class="btn" id="lab-fill">ใช้ผลนี้กรอกฟอร์ม</button>`
+    : '<p class="note">วิธีทดสอบ: ไปที่ Training → กล้องนับท่า ให้ผู้ทดสอบทำท่าตามจำนวนที่กำหนด แล้วกดจบและบันทึก จากนั้นกลับมาหน้านี้ ผลที่ระบบนับได้จะขึ้นให้กดกรอกอัตโนมัติ</p>';
+
+  const cs = camSummary();
+  $('lab-cam-table').innerHTML = `<tr><th>ท่า</th><th>แม่นยำ (%)</th><th>ทดสอบ</th><th>ทำจริงรวม</th><th>ระบบนับรวม</th><th>คลาดเฉลี่ย</th></tr>` +
+    (cs.rows.length ? cs.rows.map(r => `<tr><td>${r.name}</td><td class="${accClass(r.acc)}">${pct1(r.acc)}</td><td>${r.n}</td><td>${r.actual} ${r.unit}</td><td>${r.counted} ${r.unit}</td><td>${pct1(r.mae)}</td></tr>`).join('') +
+      `<tr class="total"><td>รวมทุกท่า</td><td>${pct1(cs.all.acc)}</td><td>${cs.all.n}</td><td></td><td></td><td></td></tr>`
+    : '<tr><td colspan="6" class="empty">ยังไม่มีผลทดสอบ</td></tr>');
+  const trials = state.trials || [];
+  $('lab-cam-list').innerHTML = trials.length
+    ? trials.map((t, i) => ({ t, i })).reverse().map(({ t, i }) => `<li><span>${MOVES[t.move].name} · ${escapeHtml(t.tester)} <span class="meta">${t.view} · แสง${t.light} · ${t.src}</span></span><span class="meta">จริง ${t.actual} / นับ ${t.counted} · <b class="${accClass(camAcc(t))}">${pct1(camAcc(t))}%</b> <button type="button" class="del" data-trdel="${i}">ลบ</button></span></li>`).join('')
+    : '<li class="empty">ยังไม่มีผลทดสอบ</li>';
+
+}
+
+// ตารางแบบคั่นด้วยแท็บ วางใน Word หรือ Google Docs แล้วกลายเป็นตาราง
+function tsv(rows) { return rows.map(r => r.join('\t')).join('\n'); }
+async function copyText(text) {
+  const box = $('lab-copybox');
+  box.value = text;
+  try { await navigator.clipboard.writeText(text); box.hidden = true; toast('คัดลอกแล้ว วางในเล่มรายงานได้เลย'); }
+  catch (e) { box.hidden = false; box.focus(); box.select(); toast('คัดลอกอัตโนมัติไม่ได้ กดค้างที่กล่องข้อความแล้วเลือกคัดลอก'); }
+}
+
+$('tr-move').addEventListener('change', renderLab);
+$('form-trial').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const actual = Number($('tr-actual').value), counted = Number($('tr-counted').value);
+  if (!(actual >= 1 && actual <= 999) || !Number.isInteger(actual)) return showError('tr-err', 'จำนวนที่ทำจริงต้องเป็นจำนวนเต็ม 1–999');
+  if ($('tr-counted').value === '' || !(counted >= 0 && counted <= 999) || !Number.isInteger(counted)) return showError('tr-err', 'จำนวนที่ระบบนับได้ต้องเป็นจำนวนเต็ม 0–999');
+  showError('tr-err', '');
+  state.trials = state.trials || [];
+  state.trials.push({ date: dayKey(), move: $('tr-move').value, tester: $('tr-tester').value.trim() || 'ไม่ระบุ',
+    view: $('tr-view').value, light: $('tr-light').value, src: $('tr-src').value, actual, counted });
+  $('tr-actual').value = ''; $('tr-counted').value = '';
+  saveState(); renderLab(); toast('บันทึกผลทดสอบแล้ว');
+});
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.id === 'lab-fill' && state.lastCam) {
+    const lc = state.lastCam;
+    $('tr-move').value = lc.move; $('tr-counted').value = lc.counted; $('tr-src').value = lc.src;
+    renderLab(); $('tr-actual').focus(); return;
+  }
+  if (b.dataset.trdel !== undefined) { state.trials.splice(Number(b.dataset.trdel), 1); saveState(); renderLab(); return; }
+  if (b.id === 'lab-copy-cam') {
+    const cs = camSummary();
+    if (!cs.rows.length) return toast('ยังไม่มีผลทดสอบ');
+    copyText(tsv([['ท่า', 'จำนวนครั้งที่ทดสอบ', 'ทำจริงรวม', 'ระบบนับได้รวม', 'ค่าคลาดเคลื่อนเฉลี่ย', 'ความแม่นยำเฉลี่ย (%)']]
+      .concat(cs.rows.map(r => [r.name, r.n, `${r.actual} ${r.unit}`, `${r.counted} ${r.unit}`, pct1(r.mae), pct1(r.acc)]))
+      .concat([['รวมทุกท่า', cs.all.n, '', '', '', pct1(cs.all.acc)]])));
+  }
+  if (b.id === 'lab-copy-cam-all') {
+    const ts = state.trials || [];
+    if (!ts.length) return toast('ยังไม่มีผลทดสอบ');
+    copyText(tsv([['ครั้งที่', 'วันที่', 'ผู้ทดสอบ', 'ท่า', 'มุมกล้อง', 'แสง', 'แหล่งภาพ', 'ทำจริง', 'ระบบนับได้', 'ความแม่นยำ (%)']]
+      .concat(ts.map((t, i) => [i + 1, thaiDate(t.date), t.tester, MOVES[t.move].name, t.view, t.light, t.src, t.actual, t.counted, pct1(camAcc(t))]))));
+  }
+});
+HOOKS.push(() => { if (currentView === 'lab') renderLab(); });
+
+startApp();
+</script>
+
+</body></html>
