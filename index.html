@@ -4146,7 +4146,8 @@ HOOKS.push(() => {
    เก็บแคชในเครื่อง 7 วัน
    ============================================================ */
 const FEDB_JSON = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json';
-const LIB_KEY = 'dailypick_fedb', LIB_TTL = 7 * 86400000;
+try { localStorage.removeItem('dailypick_fedb'); } catch (e) { /* แคชรุ่นเก่าที่ลิงก์รูปผิด */ }
+const LIB_KEY = 'dailypick_fedb2', LIB_TTL = 7 * 86400000;
 const FEDB_TO_MOVE = Object.fromEntries(Object.entries(EX_INFO).filter(([k, e]) => e.src && MOVES[k]).map(([k, e]) => [e.src, k]));
 const LIB_CATS = { all: 'ทั้งหมด', strength: 'เวทเทรนนิ่ง', cardio: 'คาร์ดิโอ', plyometrics: 'กระโดด', stretching: 'ยืดเหยียด', powerlifting: 'พาวเวอร์ลิฟติ้ง', 'olympic weightlifting': 'ยกน้ำหนักโอลิมปิก', strongman: 'สตรองแมน' };
 let lib = { items: null, loading: false, err: false, cat: 'all', q: '', shown: 40 };
@@ -4161,7 +4162,7 @@ async function loadLibrary(force) {
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const raw = await r.json();
   const items = raw.map(x => ({ id: x.id, name: x.name, category: x.category, level: x.level, equipment: x.equipment || '',
-    muscles: x.primaryMuscles || [], images: (x.images || []).map(p => FEDB + p), desc: x.instructions || [], camMove: FEDB_TO_MOVE[x.id] || null }));
+    muscles: x.primaryMuscles || [], images: x.images || [], /* ที่อยู่ย่อ เติม FEDB ตอนแสดง */ desc: x.instructions || [], camMove: FEDB_TO_MOVE[x.id] || null }));
   try { localStorage.setItem(LIB_KEY, JSON.stringify({ at: Date.now(), items })); } catch (e) { /* พื้นที่ไม่พอ ใช้ต่อแบบไม่แคช */ }
   return items;
 }
@@ -4174,7 +4175,7 @@ function libFiltered() {
 const LIB_CREDIT = 'Public Domain (Unlicense) · free-exercise-db';
 function libCard(x) {
   return `<button type="button" class="lib-card" data-lib="${escapeHtml(x.id)}">` +
-    `<div class="lib-img">${x.images[0] ? `<img src="${x.images[0]}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>` +
+    `<div class="lib-img">${x.images[0] ? `<img src="${FEDB + x.images[0]}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>` +
     `<div class="lib-info"><b>${escapeHtml(x.name)}</b><span>${escapeHtml(x.muscles.join(', '))}</span>` +
     (x.camMove ? `<em class="lib-cam">นับด้วยกล้องได้ · ${EX_INFO[x.camMove].th}</em>` : '') +
     `<small>${LIB_CREDIT}</small></div></button>`;
@@ -4203,7 +4204,7 @@ function openLib(id) {
   const x = (lib.items || []).find(i => i.id === id);
   if (!x) return;
   $('lib-detail').innerHTML = `<div class="lib-dbox" role="dialog" aria-modal="true" aria-label="${escapeHtml(x.name)}">` +
-    `<div class="lib-dimgs">${x.images.map(u => `<img src="${u}" alt="" loading="lazy" onerror="this.remove()">`).join('')}</div>` +
+    `<div class="lib-dimgs">${x.images.map(u => `<img src="${FEDB + u}" alt="" loading="lazy" onerror="this.remove()">`).join('')}</div>` +
     `<h2>${escapeHtml(x.name)}</h2><p class="pl-meta">${escapeHtml([LIB_CATS[x.category] || x.category, x.level, x.equipment].filter(Boolean).join(' · '))}</p>` +
     `<p class="note">กล้ามเนื้อหลัก: ${escapeHtml(x.muscles.join(', ') || '-')}</p>` +
     `<ol class="exp-steps">${x.desc.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ol>` +
