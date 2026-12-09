@@ -2458,9 +2458,35 @@ const MOVES = {
    ข้อมูลท่า: วิธีทำ ข้อผิดพลาด รูปตัวอย่าง (free-exercise-db, Public Domain)
    ถ้ารูปโหลดไม่ได้ ใช้รูปเงาที่วาดเอง (moveSilhouette) แทน
    ============================================================ */
-const FEDB = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+// รูปอยู่หลายที่ ถ้าที่แรกโหลดไม่ได้ (บางเครือข่ายบล็อก raw.githubusercontent.com) ลองที่ถัดไป
+const IMG_HOSTS = [
+  'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/',
+  'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/',
+  'https://yuhonas.github.io/free-exercise-db/exercises/',
+];
+let imgHost = 0;
+try { imgHost = Math.min(IMG_HOSTS.length - 1, Number(localStorage.getItem('dailypick_imghost')) || 0); } catch (e) { /* ใช้ที่แรก */ }
+// <img> ที่ลองหลายที่อัตโนมัติ: fail = ฟังก์ชันที่เรียกเมื่อลองครบทุกที่แล้ว
+function fedbImg(rel, alt, cls, fail) {
+  return `<img${cls ? ` class="${cls}"` : ''} src="${IMG_HOSTS[imgHost] + rel}" data-rel="${rel}" data-h="${imgHost}" data-tries="0" data-fail="${fail || ''}" alt="${alt || ''}" loading="lazy" onload="fedbOk(this)" onerror="fedbNext(this)">`;
+}
+function fedbOk(img) {
+  const h = Number(img.dataset.h);
+  if (h !== imgHost) { imgHost = h; try { localStorage.setItem('dailypick_imghost', h); } catch (e) { /* ไม่เป็นไร */ } }
+}
+function fedbNext(img) {
+  const tries = Number(img.dataset.tries) + 1;
+  if (tries < IMG_HOSTS.length) {
+    const h = (Number(img.dataset.h) + 1) % IMG_HOSTS.length;
+    img.dataset.tries = tries; img.dataset.h = h; img.src = IMG_HOSTS[h] + img.dataset.rel;
+    return;
+  }
+  img.onerror = null;
+  if (img.dataset.fail === 'sil') exImgFail(img); else img.remove();
+}
+const FEDB = IMG_HOSTS[0];
 const FEDB_CREDIT = 'ภาพ: free-exercise-db (Public Domain / Unlicense)';
-const exImgs = id => id ? [FEDB + id + '/0.jpg', FEDB + id + '/1.jpg'] : [];
+const exImgs = id => id ? [id + '/0.jpg', id + '/1.jpg'] : [];
 const EX_INFO = {
   pushup: { th: 'วิดพื้น', src: 'Pushups',
     steps: ['วางมือกว้างกว่าไหล่เล็กน้อย เหยียดขาตรง ลำตัวเป็นเส้นตรงจากศีรษะถึงส้นเท้า', 'งอข้อศอกลดตัวลงจนข้อศอกงอประมาณ 90 องศา', 'ดันตัวขึ้นจนแขนเหยียดตรง', 'หายใจเข้าตอนลง หายใจออกตอนดันขึ้น'],
@@ -2544,8 +2570,7 @@ function moveSilhouette(id) {
 function exMediaHtml(id) {
   const e = EX_INFO[id];
   if (!e || !e.img.length) return `<div class="exp-media">${moveSilhouette(id)}</div>`;
-  return `<div class="exp-media photo" data-sil="${id}"><img src="${e.img[0]}" alt="${e.th} ท่าเริ่ม" loading="lazy" onerror="exImgFail(this)">` +
-    `<img class="b" src="${e.img[1]}" alt="${e.th} ท่าจบ" loading="lazy" onerror="exImgFail(this)"></div>`;
+  return `<div class="exp-media photo" data-sil="${id}">${fedbImg(e.img[0], e.th + ' ท่าเริ่ม', '', 'sil')}${fedbImg(e.img[1], e.th + ' ท่าจบ', 'b', 'sil')}</div>`;
 }
 function exImgFail(img) {
   const box = img.closest('.exp-media');
@@ -4145,7 +4170,7 @@ HOOKS.push(() => {
    ใช้ดูเป็นความรู้ ไม่ให้ XP ยกเว้นท่าที่กล้องนับได้ (กดไปฝึกอิสระ)
    เก็บแคชในเครื่อง 7 วัน
    ============================================================ */
-const FEDB_JSON = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json';
+const FEDB_JSONS = ['https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json', 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/dist/exercises.json'];
 try { localStorage.removeItem('dailypick_fedb'); } catch (e) { /* แคชรุ่นเก่าที่ลิงก์รูปผิด */ }
 const LIB_KEY = 'dailypick_fedb2', LIB_TTL = 7 * 86400000;
 const FEDB_TO_MOVE = Object.fromEntries(Object.entries(EX_INFO).filter(([k, e]) => e.src && MOVES[k]).map(([k, e]) => [e.src, k]));
@@ -4158,9 +4183,11 @@ async function loadLibrary(force) {
       if (c && Date.now() - c.at < LIB_TTL && c.items && c.items.length) return c.items;
     } catch (e) { /* แคชเสีย โหลดใหม่ */ }
   }
-  const r = await fetch(FEDB_JSON);
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  const raw = await r.json();
+  let raw = null;
+  for (const url of FEDB_JSONS) {
+    try { const r = await fetch(url); if (r.ok) { raw = await r.json(); break; } } catch (e) { /* ลองที่ถัดไป */ }
+  }
+  if (!raw) throw new Error('โหลดคลังท่าไม่ได้');
   const items = raw.map(x => ({ id: x.id, name: x.name, category: x.category, level: x.level, equipment: x.equipment || '',
     muscles: x.primaryMuscles || [], images: x.images || [], /* ที่อยู่ย่อ เติม FEDB ตอนแสดง */ desc: x.instructions || [], camMove: FEDB_TO_MOVE[x.id] || null }));
   try { localStorage.setItem(LIB_KEY, JSON.stringify({ at: Date.now(), items })); } catch (e) { /* พื้นที่ไม่พอ ใช้ต่อแบบไม่แคช */ }
@@ -4175,7 +4202,7 @@ function libFiltered() {
 const LIB_CREDIT = 'Public Domain (Unlicense) · free-exercise-db';
 function libCard(x) {
   return `<button type="button" class="lib-card" data-lib="${escapeHtml(x.id)}">` +
-    `<div class="lib-img">${x.images[0] ? `<img src="${FEDB + x.images[0]}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>` +
+    `<div class="lib-img">${x.images[0] ? fedbImg(x.images[0]) : ''}</div>` +
     `<div class="lib-info"><b>${escapeHtml(x.name)}</b><span>${escapeHtml(x.muscles.join(', '))}</span>` +
     (x.camMove ? `<em class="lib-cam">นับด้วยกล้องได้ · ${EX_INFO[x.camMove].th}</em>` : '') +
     `<small>${LIB_CREDIT}</small></div></button>`;
@@ -4204,7 +4231,7 @@ function openLib(id) {
   const x = (lib.items || []).find(i => i.id === id);
   if (!x) return;
   $('lib-detail').innerHTML = `<div class="lib-dbox" role="dialog" aria-modal="true" aria-label="${escapeHtml(x.name)}">` +
-    `<div class="lib-dimgs">${x.images.map(u => `<img src="${FEDB + u}" alt="" loading="lazy" onerror="this.remove()">`).join('')}</div>` +
+    `<div class="lib-dimgs">${x.images.map(u => fedbImg(u)).join('')}</div>` +
     `<h2>${escapeHtml(x.name)}</h2><p class="pl-meta">${escapeHtml([LIB_CATS[x.category] || x.category, x.level, x.equipment].filter(Boolean).join(' · '))}</p>` +
     `<p class="note">กล้ามเนื้อหลัก: ${escapeHtml(x.muscles.join(', ') || '-')}</p>` +
     `<ol class="exp-steps">${x.desc.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ol>` +
@@ -4235,7 +4262,7 @@ HOOKS.push(() => { if (currentView === 'library') renderLibrary(); });
    เริ่มกดครั้งแรกครั้งเดียว หลังจากนั้นเดินต่อเอง เพราะผู้ใช้ยืนห่างกล้อง 2–3 เมตร
    ============================================================ */
 const REST_SEC = 30;
-const coverHtml = pl => `<div class="exp-media photo plc-img" data-sil="${pl.days[0][0].move}"><img src="${FEDB + pl.cover}" alt="" loading="lazy" onerror="exImgFail(this)"></div>`;
+const coverHtml = pl => `<div class="exp-media photo plc-img" data-sil="${pl.days[0][0].move}">${fedbImg(pl.cover, '', '', 'sil')}</div>`;
 function planCardHtml(pl) {
   const st = planStatus(pl.id), cur = state.plan === pl.id;
   return `<button type="button" class="plan-card ${cur ? 'cur' : ''}" data-plan="${pl.id}">${coverHtml(pl)}` +
