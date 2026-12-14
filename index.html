@@ -1,6 +1,7 @@
 <!doctype html><html lang="th"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Daily Pick</title></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<meta name="theme-color" content="#4F2BDB">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: แอปมือถือคอลัมน์เดียว แถบเมนูล่าง การ์ดเลเวลเป็นจุดเด่นของหน้า */
 :root {
@@ -971,7 +972,12 @@ html.no-motion .sil .fb { display: none; }
 .wk-goal b { color: var(--field); }
 #pick-prev { margin-top: 16px; }
 /* คลังท่า */
-#lib-q { margin-bottom: 10px; }
+#lib-q { margin: 0; flex: 1; min-width: 0; }
+.lib-top { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+.lib-lang { display: flex; flex: none; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; }
+.lib-lang button { border: 0; background: transparent; color: var(--muted); font: 600 14px var(--font-body); padding: 10px 12px; cursor: pointer; min-height: 44px; }
+.lib-lang button[aria-pressed="true"] { background: var(--field); color: var(--field-ink); }
+.lib-en { font-style: normal; font-size: 11px; color: var(--muted); margin: 0; }
 #lib-cats { margin-bottom: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 #lib-cats .chip { flex: none; }
 .lib-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -1000,6 +1006,352 @@ html.no-motion .sil .fb { display: none; }
 html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation: none !important; transition: none !important; }
 
 
+
+/* ===== System Window pass: ภาษากรอบเดียวทั้งแอป (มุมคม + เส้นมุมทแยง) ===== */
+:root {
+  --font-display: "Chakra Petch", "Mitr", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+  --font-data: "Chakra Petch", ui-monospace, monospace;
+  --sw-r: 3px;
+  --sw-line: color-mix(in srgb, var(--field) 22%, #0B1424);
+  --sw-tick: var(--field);
+  --sw-fill: linear-gradient(180deg, rgba(13,30,60,.62), rgba(6,13,28,.82));
+}
+html body :is(.hero, #view-home .levelcard, .levelcard, .hq, .weekcard, .plan-today, .plan-card, .tiles, .morelinks, .pcard, .who-panel, .scard, .lib-card, .set-group, .consent, .result, .calc, .chartwrap, .lib-dbox, .run-sum, .run-msg, .sp-box, .goldbar, #form-onboard) {
+  border-radius: var(--sw-r);
+  border: 1px solid var(--sw-line);
+  box-shadow: none;
+  background:
+    linear-gradient(var(--sw-tick), var(--sw-tick)) left top / 14px 2px no-repeat,
+    linear-gradient(var(--sw-tick), var(--sw-tick)) left top / 2px 14px no-repeat,
+    linear-gradient(var(--sw-tick), var(--sw-tick)) right bottom / 14px 2px no-repeat,
+    linear-gradient(var(--sw-tick), var(--sw-tick)) right bottom / 2px 14px no-repeat,
+    var(--sw-fill);
+}
+/* แผงหลักของแต่ละหน้า: เส้นเข้มกว่าและเรืองเบา ๆ ที่เดียว */
+html body :is(.hero, #view-home .levelcard, .pcard, .run-sum) {
+  border-color: color-mix(in srgb, var(--field) 55%, #0B1424);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 0 24px -6px color-mix(in srgb, var(--field) 45%, transparent);
+}
+html body :is(.plan-card, .scard, .lib-card):is(:hover, :focus-visible) { border-color: var(--field); }
+html body .plan-card.cur { border-color: var(--field); }
+html body .scard.using { border-color: var(--field); }
+
+/* ปุ่ม ชิป ช่องกรอก: มุมคมเท่ากันทั้งแอป */
+html body .btn { border-radius: var(--sw-r); font-family: var(--font-display); font-weight: 600; letter-spacing: .3px; }
+html body .btn:not(.primary):not(.danger) { background: rgba(8,18,38,.6); border-color: color-mix(in srgb, var(--field) 35%, #0B1424); }
+html body .btn.primary { box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.35); }
+html body :is(.chip, .lib-lang, .lib-lang button, .seg, .seg-btn, .gold-chip, .who, .rank-chip, .gear, .q-tag, .pb, .plc-tag, .pc-edit, .streak) { border-radius: 2px; }
+html body :is(input, select, textarea) { border-radius: var(--sw-r); background: rgba(4,10,22,.8); }
+html body :is(.xpbar, .xpfill, .q-bar, .q-bar i, .plc-bar, .plc-bar i, .nx-bar, .nx-bar i, .hq-bar, .hq-bar i, .track, .track i, .wr-bar, .wr-bar i) { border-radius: 1px; }
+
+/* โลโก้: สีเดียว ตัวพิมพ์ใหญ่ มีเพชรเล็กนำหน้า */
+html body .brand { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; display: inline-flex; align-items: center; gap: .45em; }
+html body .brand span { color: inherit; }
+html body .brand::before { content: ""; width: .42em; height: .42em; border: 2px solid var(--field); transform: rotate(45deg); flex: none; }
+
+/* หัวข้อ: ฟอนต์ระบบ */
+html body :is(.sec, .qtitle, .shead h2, .title, .pl-name, .lvup-title) { font-family: var(--font-display); font-weight: 600; }
+
+/* ลิงก์เครื่องมือ: เป็นรายการในแผงเดียว แทนกริดการ์ดสองคอลัมน์ */
+html body :is(.tiles, .morelinks) { display: flex; flex-direction: column; gap: 0; padding: 2px 0; }
+html body :is(.tiles .tile, .morelinks a) {
+  display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center;
+  padding: 12px 16px; border: 0; border-radius: 0; background: none;
+  border-top: 1px solid color-mix(in srgb, var(--field) 12%, transparent);
+}
+html body :is(.tiles .tile, .morelinks a):first-child { border-top: 0; }
+html body :is(.tiles .tile, .morelinks a)::after { content: "›"; grid-column: 2; grid-row: 1 / span 2; color: var(--field); font: 600 20px var(--font-display); }
+html body :is(.tiles .tile, .morelinks a) > b { grid-column: 1; }
+html body :is(.tiles .tile, .morelinks a) > span { grid-column: 1; }
+html body :is(.tiles .tile, .morelinks a):is(:hover, :focus-visible) { background: color-mix(in srgb, var(--field) 7%, transparent); }
+
+/* แถบเมนูล่าง: สีหลักเดียวกับแอป มีขีดบอกหน้าปัจจุบัน */
+html body .tabbar a[aria-current="page"] { color: var(--field); text-shadow: none; box-shadow: inset 0 2px 0 var(--field); }
+
+
+/* การ์ด "ทำต่อเลย": ใช้กรอบเดียวกัน ตัดมุมเก่าที่ซ้อนกันออก */
+html body .nextcard {
+  clip-path: none; border-radius: var(--sw-r); border: 1px solid color-mix(in srgb, var(--field) 55%, #0B1424);
+  background:
+    linear-gradient(var(--sw-tick), var(--sw-tick)) left top / 14px 2px no-repeat,
+    linear-gradient(var(--sw-tick), var(--sw-tick)) left top / 2px 14px no-repeat,
+    linear-gradient(var(--sw-tick), var(--sw-tick)) right bottom / 14px 2px no-repeat,
+    linear-gradient(var(--sw-tick), var(--sw-tick)) right bottom / 2px 14px no-repeat,
+    var(--sw-fill);
+}
+html body .nextcard::before { display: none; }
+html body .nextcard.all-done { --sw-tick: #35D46A; border-color: color-mix(in srgb, #35D46A 55%, #0B1424); }
+html body .topbar .brand { font-size: 17px; letter-spacing: 1.5px; }
+/* หน้าเริ่มต้น: หน้าต่างลงทะเบียนผู้เล่น */
+.ob-tag { margin: 0; font: 600 14px var(--font-display); color: var(--field); }
+html body #form-onboard { padding: 18px 16px; gap: 10px; }
+
+/* ===================================================================
+   ธีม "ม่วงพาสเทล" (data-skin="aurora") ค่าเริ่มต้น
+   พื้นขาวม่วงอ่อน การ์ดขาวมุมมนเงานุ่ม ปุ่มไล่สีม่วง-ชมพู แถบบนม่วงมีขอบคลื่น
+   ธีม "หน้าต่างระบบ" (data-skin="system") ใช้สไตล์ด้านบนทั้งหมดตามเดิม
+   =================================================================== */
+.illo-wrap, .a-head .illo-wrap { display: none; }
+:root[data-skin="aurora"] {
+  --bg: #F5F2FF; --surface: #FFFFFF; --ink: #231B4D; --muted: #6E6893; --line: #E7E1FB; --soon: #F0EBFF;
+  --field: #6C3BF0; --field-ink: #FFFFFF; --gold: #D63CC8; --danger: #E5395C; --qline: #6C3BF0;
+  --a-grad: linear-gradient(120deg, #4F2BDB 0%, #7B2FF0 52%, #A824C4 100%);
+  --a-card-shadow: 0 1px 2px rgba(35,27,77,.04), 0 8px 24px -14px rgba(79,43,219,.22);
+  --font-display: "Prompt", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+  --font-data: "Prompt", "Noto Sans Thai", sans-serif;
+  --sw-r: 18px;
+  color-scheme: light;
+}
+:root[data-skin="aurora"][data-accent="purple"] { --field: #7C3AED; }
+:root[data-skin="aurora"][data-accent="red"] { --field: #DB2F5A; --gold: #F08A1C; }
+:root[data-skin="aurora"][data-accent="gold"] { --field: #A16207; --gold: #E0559A; }
+:root[data-skin="aurora"] html, :root[data-skin="aurora"] { background: #F5F2FF; }
+:root[data-skin="aurora"] body { background: #F5F2FF; color: var(--ink); }
+:root[data-skin="aurora"] body::before { background: #4F2BDB; }
+
+/* แถบบน: ม่วงไล่สี มีขอบล่างเป็นคลื่น */
+:root[data-skin="aurora"] body .topbar { background: var(--a-grad); border-bottom: 0; color: #fff; }
+:root[data-skin="aurora"] body .topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%234F2BDB'/%3E%3Cstop offset='.52' stop-color='%237B2FF0'/%3E%3Cstop offset='1' stop-color='%23A824C4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H400V6C330 26 260 2 190 10S70 24 0 8Z' fill='url(%23g)'/%3E%3Cpath d='M0 8C70 24 130 14 190 10S330 26 400 6V12C330 30 250 6 190 15S70 28 0 14Z' fill='%23FF8BC7' opacity='.35'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+:root[data-skin="aurora"] body main { padding-top: 34px; }
+:root[data-skin="aurora"] body .brand { color: #fff; text-transform: none; letter-spacing: .2px; font-family: "Prompt", var(--font-display); font-weight: 700; }
+:root[data-skin="aurora"] body .brand::before { border: 0; width: .55em; height: .55em; border-radius: 50%; background: #fff; transform: none; box-shadow: .38em .1em 0 -.08em #FF8BC7; }
+:root[data-skin="aurora"] body .brand span { color: #FFD6F3; }
+:root[data-skin="aurora"] body .onboard .brand { color: var(--ink); }
+:root[data-skin="aurora"] body .onboard .brand span { color: var(--field); }
+:root[data-skin="aurora"] body .onboard .brand::before { background: var(--a-grad); }
+:root[data-skin="aurora"] body :is(.topbar .gold-chip, .topbar .who, .topbar .gear) {
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 999px; box-shadow: none;
+}
+:root[data-skin="aurora"] body .topbar .gold-chip :is(b, span, *) { color: #fff; }
+:root[data-skin="aurora"] body .topbar .gear svg { stroke: #fff; color: #fff; }
+:root[data-skin="aurora"] body .topbar .rank-chip { border-radius: 50%; }
+
+/* การ์ด: ขาว มุมมน เงานุ่ม (แทนกรอบมุมหน้าต่างระบบ) */
+:root[data-skin="aurora"] body :is(.hero, #view-home .levelcard, .levelcard, .hq, .weekcard, .plan-today, .plan-card, .tiles, .morelinks, .pcard, .who-panel, .scard, .lib-card, .set-group, .consent, .result, .calc, .chartwrap, .lib-dbox, .run-sum, .run-msg, .sp-box, .goldbar, #form-onboard, .nextcard, .stat, .stat-cell, .quest, .item, .fcard, .mgroup, .callout, .manual details, .pc-box, .picked, .menuitem, .guess, .pickcard, .confirm, .copybox, .modelbox, .tablewrap) {
+  background: #fff; border: 1px solid #EEE8FF; border-radius: var(--sw-r); box-shadow: var(--a-card-shadow); clip-path: none; color: var(--ink);
+}
+:root[data-skin="aurora"] body :is(.pc-box, .menuitem, .guess, .stat-cell) { box-shadow: none; background: #F8F5FF; border-color: #EEE8FF; border-radius: 14px; }
+:root[data-skin="aurora"] body :is(.nextcard, .quest)::before { display: none; }
+:root[data-skin="aurora"] body :is(.plan-card, .scard, .lib-card, .menuitem):is(:hover, :focus-visible) { border-color: var(--field); }
+:root[data-skin="aurora"] body :is(.plan-card.cur, .scard.using, .quest.done, .pickcard.has) { border: 2px solid var(--field); }
+:root[data-skin="aurora"] body .nextcard.all-done { border: 2px solid #21B35F; }
+
+/* การ์ดเด่นของหน้า: พื้นม่วงไล่สี ตัวหนังสือขาว เหมือนส่วน hero ของภาพตัวอย่าง */
+:root[data-skin="aurora"] body :is(.hero, .run-sum, .nut-hero, #a-boost .a-boost) {
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255,255,255,.18) 0 34px, transparent 35px),
+    radial-gradient(circle at 8% 100%, rgba(255,139,199,.35) 0 70px, transparent 71px),
+    var(--a-grad);
+  border: 0; color: #fff; box-shadow: 0 18px 40px -18px rgba(108, 59, 240, .7);
+}
+:root[data-skin="aurora"] body :is(.hero, .run-sum, .nut-hero, #a-boost .a-boost) :is(h1, h2, b, strong, .hero-main h1, .hero-lv, .hero-lv span, .hero-sub, .lc-sub, .rs-tag, .nh-lbl, .nh-num, .nh-sub, p, span) { color: #fff; }
+:root[data-skin="aurora"] body .hero .hero-sub { color: rgba(255,255,255,.82); }
+:root[data-skin="aurora"] body .hero .xpbar { background: rgba(255,255,255,.22); border-radius: 99px; }
+:root[data-skin="aurora"] body .hero .xpfill { background: #fff; border-radius: 99px; }
+:root[data-skin="aurora"] body .hero .xpbar::after { display: none; }
+:root[data-skin="aurora"] body .hero .avatar { background: rgba(255,255,255,.18); }
+:root[data-skin="aurora"] body .hero .avatar::after { border-color: rgba(255,255,255,.55); }
+:root[data-skin="aurora"] body .hero .streak { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.5); color: #fff; box-shadow: none; border-radius: 999px; }
+:root[data-skin="aurora"] body .hero .hex { background: #fff; color: var(--field); }
+
+/* ตัวหนังสือ */
+:root[data-skin="aurora"] body :is(h1, h2, .title, .sec, .qtitle, .shead h2, .pl-name, .tile b, .morelinks b, .q-name, .hq-name, .nx-title, .plc-info b, .lib-info b, .sc-name, .pc-name, .exp-name) { color: var(--ink); text-shadow: none; letter-spacing: 0; }
+:root[data-skin="aurora"] body :is(.lead, .note, .eyebrow, .unit, .tile span, .morelinks span, .q-foot, .hq-meta, .plc-info span, .lib-info span, .sc-desc, .pc-sub, .lbl, .form label, .nx-hint, .pt-info) { color: var(--muted); }
+:root[data-skin="aurora"] body :is(.q-num b, .stat-cell strong, .num, .clock, .reset-time, .nx-reset b, .sp-num b) { color: var(--ink); text-shadow: none; }
+:root[data-skin="aurora"] body :is(.stat-cell b, .q-xp, .qall, .nx-label, .pt-label, .datebox b) { color: var(--field); }
+:root[data-skin="aurora"] body .status-title { text-shadow: none; letter-spacing: 1px; }
+:root[data-skin="aurora"] body :is(.title) { font-weight: 700; }
+
+/* ปุ่ม: แคปซูล ไล่สีม่วง-ชมพู */
+:root[data-skin="aurora"] body .btn { border-radius: 999px; font-family: var(--font-display); font-weight: 600; }
+:root[data-skin="aurora"] body .btn:not(.primary):not(.danger) { background: #fff; border: 1.5px solid #D9CCFF; color: var(--field); }
+:root[data-skin="aurora"] body .btn.primary { background: var(--a-grad); border: 0; color: #fff; box-shadow: 0 10px 22px -10px rgba(108,59,240,.8); }
+:root[data-skin="aurora"] body .btn.primary:disabled { background: #CFC6EE; box-shadow: none; }
+:root[data-skin="aurora"] body .hero .btn:not(.primary) { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.5); color: #fff; }
+:root[data-skin="aurora"] body :is(.chip, .theme-pick, .lib-lang, .pb, .plc-tag, .q-tag, .sc-badge, .pc-edit) { border-radius: 999px; }
+:root[data-skin="aurora"] body :is(.chip, .theme-pick) { background: #fff; border-color: #E0D6FF; color: var(--ink); }
+:root[data-skin="aurora"] body .chip[aria-pressed="true"] { background: var(--field); border-color: var(--field); color: #fff; }
+:root[data-skin="aurora"] body .lib-lang { border-color: #E0D6FF; background: #fff; }
+:root[data-skin="aurora"] body .lib-lang button { color: var(--muted); border-radius: 999px; }
+:root[data-skin="aurora"] body .lib-lang button[aria-pressed="true"] { background: var(--field); color: #fff; }
+:root[data-skin="aurora"] body :is(input, select, textarea) { background: #fff; border: 1.5px solid #E0D6FF; color: var(--ink); border-radius: 14px; }
+:root[data-skin="aurora"] body :is(input, select, textarea):focus-visible { outline: 3px solid color-mix(in srgb, var(--field) 30%, transparent); outline-offset: 1px; border-color: var(--field); }
+:root[data-skin="aurora"] body .seg { background: #EDE6FF; border-radius: 999px; }
+:root[data-skin="aurora"] body .seg-btn { border-radius: 999px; }
+:root[data-skin="aurora"] body .seg-btn[aria-selected="true"] { background: #fff; color: var(--field); }
+
+/* แถบความคืบหน้า: มน ไล่สี */
+:root[data-skin="aurora"] body :is(.xpbar, .q-bar, .plc-bar, .nx-bar, .hq-bar, .track, .wr-bar, .sc-bar) { background: #ECE6FF; border-radius: 99px; }
+:root[data-skin="aurora"] body :is(.xpfill, .q-bar i, .plc-bar i, .nx-bar i, .hq-bar i, .track i, .wr-bar i, .sc-bar i) { background: var(--a-grad); border-radius: 99px; }
+:root[data-skin="aurora"] body .who-row.ok .wr-bar i { background: #21B35F; }
+
+/* รายการภารกิจ ลิงก์เครื่องมือ */
+:root[data-skin="aurora"] body :is(.tiles .tile, .morelinks a) { border-top-color: #F0EBFF; }
+:root[data-skin="aurora"] body :is(.tiles .tile, .morelinks a)::after { color: var(--field); }
+:root[data-skin="aurora"] body .hq-row { border-color: #F0EBFF; }
+:root[data-skin="aurora"] body :is(.q-box, .hq-ic) { border-color: #CDBDFF; border-radius: 50%; color: var(--field); }
+:root[data-skin="aurora"] body :is(.hq-ic.ok, .hq-ic.ready, .quest.done .q-box) { background: var(--a-grad); border-color: transparent; color: #fff; box-shadow: none; }
+
+/* แถบเมนูล่าง: ขาว ตัวที่เลือกเป็นม่วงมีจุดเรืองด้านบน */
+:root[data-skin="aurora"] body .tabbar { background: rgba(255,255,255,.96); border-top: 1px solid #EEE8FF; box-shadow: 0 -10px 30px -18px rgba(79,43,219,.35); backdrop-filter: blur(8px); }
+:root[data-skin="aurora"] body .tabbar a { color: #8C86AE; }
+:root[data-skin="aurora"] body .tabbar a[aria-current="page"] { color: var(--field); text-shadow: none; box-shadow: inset 0 3px 0 var(--field); }
+
+/* หัวหน้าพร้อมภาพประกอบ */
+:root[data-skin="aurora"] .a-head { display: grid; grid-template-columns: 1fr minmax(0, 220px); align-items: end; gap: 8px; }
+:root[data-skin="aurora"] .a-head .illo-wrap, :root[data-skin="aurora"] .illo-wrap { display: block; }
+:root[data-skin="aurora"] .illo { display: block; width: 100%; height: auto; }
+:root[data-skin="aurora"] .a-head .title { align-self: center; }
+
+/* หน้าเริ่มต้น */
+:root[data-skin="aurora"] body .onboard { background: radial-gradient(120% 60% at 50% 0%, #EDE6FF 0%, #F5F2FF 60%); }
+:root[data-skin="aurora"] body .ob-illo { max-width: 340px; margin: 0 auto -6px; }
+:root[data-skin="aurora"] body .ob-tag { color: var(--field); font-family: var(--font-display); }
+:root[data-skin="aurora"] body #form-onboard { padding: 20px 18px; }
+
+
+:root[data-skin="aurora"] body .brand { gap: 0; }
+:root[data-skin="aurora"] body .brand::before { margin-right: .5em; }
+:root[data-skin="aurora"] body .brand span { margin-left: 0; }
+:root[data-skin="aurora"] body .ob-tag { display: none; }
+:root[data-skin="aurora"] body .exp-media:not(.photo) { background: radial-gradient(circle at 50% 45%, #FFFFFF, #EDE6FF 75%); }
+:root[data-skin="aurora"] body .sil .fig-floor { stroke: #D9CCFF; }
+:root[data-skin="aurora"] body :is(.sc-prev, .sheet-prev) { background: radial-gradient(circle at 50% 45%, #FFFFFF, #EDE6FF 72%); }
+:root[data-skin="aurora"] body :is(.sc-prev.ev, .sheet-prev.ev) { background: radial-gradient(circle at 50% 45%, #FFFFFF, #E3F5EC 72%); }
+:root[data-skin="aurora"] body .mpf { background: #fff; border-color: #E7E1FB; box-shadow: 0 8px 20px -12px rgba(79,43,219,.35); }
+:root[data-skin="aurora"] body .mpf.big .mp-av .av { box-shadow: 0 0 0 5px #fff; }
+:root[data-skin="aurora"] body .mp-lines i { background: #ECE6FF; }
+:root[data-skin="aurora"] body .av { background: #E4DAFF; color: var(--field); }
+:root[data-skin="aurora"] body .ebanner :is(.eb-title, .eb-sub, .eb-tag, h2, p, span) { color: #F1FFF6; }
+:root[data-skin="aurora"] body .ebanner { border-radius: var(--sw-r); }
+/* อื่น ๆ */
+:root[data-skin="aurora"] body .toast { background: var(--ink); color: #fff; border-radius: 999px; }
+:root[data-skin="aurora"] body :is(.sheet, .lvup) { background: #fff; color: var(--ink); border-radius: 22px; }
+:root[data-skin="aurora"] body .lvup { background: var(--a-grad); color: #fff; }
+:root[data-skin="aurora"] body :is(.lvup-title, .lvup-tag, .lvup-levels, .lvup-levels b, .lvup-levels span) { color: #fff; text-shadow: none; }
+:root[data-skin="aurora"] body .qall { color: var(--field); }
+:root[data-skin="aurora"] body main a:not([class]) { color: var(--field); }
+
+/* ===== รอบตรวจจากหลายสกิล (impeccable, ui-ux-pro-max, frontend-design, ...) ===== */
+/* 1) สีเหลืองของธีมมืดที่หลุดมาบนพื้นขาว → อำพันเข้มที่อ่านออก */
+:root[data-skin="aurora"] body :is(.hq-detail, .fcard li span, .sc-price b, .item .it-price, .shop-gold b, .goldbar b, .goldcard b, .set-goldline b, .pf-title) { color: #B45309; text-shadow: none; }
+:root[data-skin="aurora"] body .hq-row.claimed .hq-detail { color: var(--muted); }
+:root[data-skin="aurora"] body .hk { border-radius: 999px; }
+:root[data-skin="aurora"] body .hk-pick { background: #FEF3C7; color: #B45309; }
+:root[data-skin="aurora"] body .who-row.ok .wr-top b { color: #15803D; }
+
+/* 2) ป้ายแรงก์: ขาวบนม่วง ไม่ใช่เทาที่ดูเหมือนปุ่มปิดใช้งาน */
+:root[data-skin="aurora"] body .hero .hex { background: #fff !important; color: var(--field) !important; box-shadow: 0 8px 18px -8px rgba(35,27,77,.45); }
+:root[data-skin="aurora"] body .topbar .rank-chip { background: #fff !important; color: #4F2BDB !important; }
+:root[data-skin="aurora"] body .hero .hero-lv { letter-spacing: .5px; }
+:root[data-skin="aurora"] body :is(.hero, .run-sum, .nut-hero, #a-boost .a-boost) { background: radial-gradient(90% 70% at 100% 0%, rgba(255,255,255,.16), transparent 60%), var(--a-grad); }
+:root[data-skin="aurora"] body .hero .hero-sub { color: rgba(255,255,255,.92); }
+
+/* 3) การ์ดโปรไฟล์: เอาชิ้นสีดำของธีมมืดออก */
+:root[data-skin="aurora"] body .pc-badges { background: rgba(255,255,255,.95); box-shadow: 0 6px 16px -10px rgba(79,43,219,.5); border-radius: 999px; }
+:root[data-skin="aurora"] body .pb { color: var(--field); border-color: #E0D6FF; background: #fff; }
+:root[data-skin="aurora"] body .pb.ok { color: #15803D; border-color: #BBE5CB; }
+:root[data-skin="aurora"] body .pc-edit { background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.55); color: #fff; backdrop-filter: blur(6px); }
+:root[data-skin="aurora"] body .pc-avw .av { box-shadow: 0 0 0 6px #fff; }
+:root[data-skin="aurora"] body .pc-dot { border-color: #fff; background: #21B35F; }
+:root[data-skin="aurora"] body .bn-plain { background: radial-gradient(circle at 85% 20%, rgba(255,255,255,.2) 0 40px, transparent 41px), var(--a-grad); }
+:root[data-skin="aurora"] body #view-profile .status-title { font-size: 19px; letter-spacing: 0; margin-top: 10px; }
+
+/* 4) ปุ่มไล่สีมากเกินไป: เก็บไว้แค่ปุ่มหลักของหน้า ปุ่มในการ์ดเป็นสีทึบ ลดแสงเรือง */
+:root[data-skin="aurora"] body .btn.primary { box-shadow: 0 6px 14px -8px rgba(108,59,240,.55); }
+:root[data-skin="aurora"] body :is(.plan-today, .cam-idle, #view-settings) .btn.primary { background: var(--field); }
+:root[data-skin="aurora"] body .nextcard .btn.primary { background: #F0EBFF; color: var(--field); box-shadow: none; }
+:root[data-skin="aurora"] body .btn.primary:disabled { background: #EDE6FF; color: #6E6893; box-shadow: none; }
+
+/* 5) ตัวหนังสือจางเกิน */
+:root[data-skin="aurora"] body .tabbar a { color: #6B6593; }
+:root[data-skin="aurora"] body :is(input, textarea)::placeholder { color: #7C76A0; opacity: 1; }
+:root[data-skin="aurora"] body :is(.q-box, .hq-ic) { border-color: #8B74E6; }
+:root[data-skin="aurora"] body .sw i { background: #DCD3F7; box-shadow: inset 0 0 0 1.5px #8B74E6; }
+:root[data-skin="aurora"] body .sw i::after { background: #fff; box-shadow: 0 1px 3px rgba(35,27,77,.25); }
+:root[data-skin="aurora"] body .sw input:checked + i { background: var(--field); box-shadow: none; }
+
+/* 6) ระยะห่างไม่เท่ากัน และช่องว่างจากองค์ประกอบที่ไม่มีข้อมูล */
+:root[data-skin="aurora"] body #home-plan .plan-today { margin-bottom: 0; }
+:root[data-skin="aurora"] body #view-home .h-qhead { margin-top: 14px; }
+:root[data-skin="aurora"] body :is(.feedback, .repstats, #pick-note):empty { display: none; }
+
+/* 7) หน้าภารกิจ: แถบความคืบหน้ายาวเท่ากันทุกแถว */
+:root[data-skin="aurora"] body .hq.detailed .hq-meta { min-width: 3.8em; text-align: right; align-self: center; }
+:root[data-skin="aurora"] body .hq.detailed .hq-bar { height: 6px; margin-top: 4px; }
+
+/* 8) หน้าสถิติ: ฟอนต์กราฟ และประวัติอยู่ในการ์ด */
+:root[data-skin="aurora"] body #st-chart text, :root[data-skin="aurora"] body .chartwrap svg text { font-family: var(--font-data); }
+:root[data-skin="aurora"] body #st-history { background: #fff; border: 1px solid #EEE8FF; border-radius: var(--sw-r); box-shadow: var(--a-card-shadow); padding: 4px 16px; }
+:root[data-skin="aurora"] body #st-history li { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
+:root[data-skin="aurora"] body #st-history li:last-child { border-bottom: 0; }
+:root[data-skin="aurora"] body #st-history li .meta { white-space: normal; font-size: 12px; }
+
+/* 9) หน้าตั้งค่า: ฟอร์มข้อมูลอยู่ในการ์ดเหมือนกลุ่มอื่น */
+:root[data-skin="aurora"] body #view-settings .form { background: #fff; border: 1px solid #EEE8FF; border-radius: var(--sw-r); box-shadow: var(--a-card-shadow); padding: 16px; }
+
+/* 10) แผนฝึก: รูปเตี้ยลง การ์ดใบสุดท้ายที่อยู่โดดเดี่ยวขยายเต็มแถว */
+:root[data-skin="aurora"] body .plan-card .plc-img { aspect-ratio: 16 / 10; }
+:root[data-skin="aurora"] body .plan-grid > .plan-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 45% 1fr; align-items: center; }
+:root[data-skin="aurora"] body .plan-grid > .plan-card:last-child:nth-child(odd) .plc-img { height: 100%; aspect-ratio: auto; min-height: 120px; }
+
+/* 11) ร้านค้า: เว้นหัวข้อหมวด ป้ายอีเวนต์ไม่ดำ */
+:root[data-skin="aurora"] body #sh-sections .ssec + .ssec { margin-top: 18px; }
+:root[data-skin="aurora"] body .ebanner { background: radial-gradient(circle at 90% 10%, rgba(255,255,255,.18) 0 40px, transparent 41px), linear-gradient(130deg, #1F6E5A, #2B4FB8 60%, #6C3BF0); border: 0; }
+
+/* 12) กล้อง: พื้นหมึกม่วงแทนดำอมเขียว */
+:root[data-skin="aurora"] body .stage { background: #1B1540; border-radius: var(--sw-r); }
+
+/* 13) จอใหญ่ */
+@media (min-width: 900px) {
+  :root[data-skin="aurora"] body #view-home .h-right { position: sticky; top: 90px; align-self: start; }
+  :root[data-skin="aurora"] body #view-profile { max-width: 820px; width: 100%; margin-inline: auto; }
+  :root[data-skin="aurora"] body #view-profile .pcard { max-width: none; }
+  :root[data-skin="aurora"] body .tabbar a[aria-current="page"] { box-shadow: none; background: #EFE9FF; }
+  :root[data-skin="aurora"] body .tabbar { border-right: 1px solid #EEE8FF; }
+  :root[data-skin="aurora"] body .plan-grid > .plan-card:last-child:nth-child(odd) { grid-column: auto; display: flex; }
+  :root[data-skin="aurora"] body .plan-grid > .plan-card:last-child:nth-child(odd) .plc-img { height: auto; aspect-ratio: 16 / 10; min-height: 0; }
+}
+
+/* 14) จากรอบตรวจ design-system: สีและมุมที่ยังหลุดจากชุดสีม่วง */
+:root[data-skin="aurora"] body :is(.guess .kc, .acc-mid, .sc-title) { color: #9A6400; text-shadow: none; }
+:root[data-skin="aurora"] body .acc-good { color: #12804F; }
+:root[data-skin="aurora"] body .pl-days .pd-n { background: #F0EBFF; color: var(--muted); }
+:root[data-skin="aurora"] body .pl-days li.done .pd-n { background: #21B35F; color: #fff; }
+:root[data-skin="aurora"] body .pl-days li.now .pd-n { background: var(--field); color: #fff; }
+:root[data-skin="aurora"] body .sc-badge.new { background: #E4DAFF; color: #4F2BDB; }
+:root[data-skin="aurora"] body .sc-badge.ev { background: #DDF3E6; color: #12804F; }
+:root[data-skin="aurora"] body .sc-badge.off { background: #FFE9B8; color: #6B4500; }
+:root[data-skin="aurora"] body .sc-badge.hot { background: #E5395C; color: #fff; }
+:root[data-skin="aurora"] body :is(.mpf, .nut-hero, .pl-days li) { border-radius: 14px; }
+:root[data-skin="aurora"] body .mp-av .av { box-shadow: 0 0 0 3px #fff; }
+:root[data-skin="aurora"] body .stage.idle { background: #231B4D; }
+:root[data-skin="aurora"] body .stage.idle .cam-idle span { color: #D9CCFF; }
+
+/* 15) จากรอบตรวจ web-design-guidelines: โฟกัส ขนาดปุ่ม จอแคบ */
+:root[data-skin="aurora"] { scroll-padding-top: calc(84px + env(safe-area-inset-top, 0px)); }
+:root[data-skin="aurora"] body :is(a, button, [tabindex]):focus-visible { outline: 3px solid var(--field); outline-offset: 2px; }
+:root[data-skin="aurora"] body .topbar :is(a, button):focus-visible,
+:root[data-skin="aurora"] body :is(.hero, .run-sum, .nut-hero, .lvup) :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+:root[data-skin="aurora"] body :is(input, select, textarea):focus-visible { outline-color: color-mix(in srgb, var(--field) 60%, transparent); }
+:root[data-skin="aurora"] body :is(.topbar .gold-chip, .topbar .gear, .topbar .who) { position: relative; }
+:root[data-skin="aurora"] body :is(.topbar .gold-chip, .topbar .gear, .topbar .who)::after { content: ""; position: absolute; inset: -8px -4px; }
+:root[data-skin="aurora"] body :is(.qall, .back) { display: inline-flex; align-items: center; min-height: 44px; }
+:root[data-skin="aurora"] body .pc-edit { min-height: 40px; display: inline-flex; align-items: center; }
+:root[data-skin="aurora"] body .btn.primary:disabled { color: #5B5480; }
+:root[data-skin="aurora"] body .hero-main h1 { overflow-wrap: break-word; word-break: normal; font-size: clamp(20px, 6.6vw, 28px); max-width: 100%; }
+@media (max-width: 359px) {
+  :root[data-skin="aurora"] body .topbar { gap: 6px; padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px)); }
+  :root[data-skin="aurora"] body .topbar .brand { font-size: 16px; flex: none; }
+  :root[data-skin="aurora"] body .topbar .gold-chip { padding-inline: 9px; }
+  :root[data-skin="aurora"] body .topbar .who { padding-right: 4px; }
+  :root[data-skin="aurora"] body .topbar #top-level { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :root[data-skin="aurora"] body .hero .streak { padding-inline: 10px; font-size: 13px; }
+  :root[data-skin="aurora"] body .hero-top { gap: 10px; }
+}
 </style>
 
 <header class="topbar">
@@ -1123,7 +1475,7 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation:
 
   <!-- ===== แผนฝึก ===== -->
   <section class="view" id="view-plans" hidden>
-    <h1 class="title">แผนฝึก</h1>
+    <div class="a-head"><h1 class="title">แผนฝึก</h1><div class="illo-wrap"><svg class="illo" viewBox="0 0 300 170" role="img" aria-label="คนกำลังวิ่งข้างวงความคืบหน้า" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ig1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6C3BF0"/><stop offset="1" stop-color="#C42BD8"/></linearGradient></defs><ellipse cx="140" cy="158" rx="120" ry="10" fill="#EDE6FF"/><g fill="#6C3BF0" opacity=".25"><circle cx="18" cy="18" r="1.8"/><circle cx="18" cy="27" r="1.8"/><circle cx="18" cy="36" r="1.8"/><circle cx="27" cy="18" r="1.8"/><circle cx="27" cy="27" r="1.8"/><circle cx="27" cy="36" r="1.8"/><circle cx="36" cy="18" r="1.8"/><circle cx="36" cy="27" r="1.8"/><circle cx="36" cy="36" r="1.8"/><circle cx="45" cy="18" r="1.8"/><circle cx="45" cy="27" r="1.8"/><circle cx="45" cy="36" r="1.8"/></g><circle cx="274" cy="26" r="9" fill="none" stroke="#FF8BC7" stroke-width="3" opacity=".7"/><path d="M240,146 l10,-17 l10,17z" fill="none" stroke="#6C3BF0" stroke-width="2.5" opacity=".45"/><circle cx="236" cy="78" r="44" fill="#fff"/><circle cx="236" cy="78" r="34" fill="none" stroke="#EDE6FF" stroke-width="10"/><circle cx="236" cy="78" r="34" fill="none" stroke="url(#ig1)" stroke-width="10" stroke-linecap="round" stroke-dasharray="150 214" transform="rotate(-90 236 78)"/><path d="M224,78 l8,8 l16,-17" fill="none" stroke="#6C3BF0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30,70 h26" stroke="#FF8BC7" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M34,88 h20" stroke="#FF8BC7" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M38,106 h14" stroke="#FF8BC7" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M104,108 L128,128 L122,152" fill="none" stroke="#2A1E5C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M104,108 L86,128 L62,124" fill="none" stroke="#2A1E5C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="125" cy="154" r="7" fill="#fff" stroke="#2A1E5C" stroke-width="2"/><circle cx="65" cy="126" r="7" fill="#fff" stroke="#2A1E5C" stroke-width="2"/><path d="M114,66 L104,108" fill="none" stroke="#6C3BF0" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M110,74 L132,92 L150,80" fill="none" stroke="#6C3BF0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="80" r="5.5" fill="#F4BFA6"/><path d="M110,74 L92,92 L76,84" fill="none" stroke="#6C3BF0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="84" r="5.5" fill="#F4BFA6"/><circle cx="118" cy="44" r="13" fill="#F4BFA6"/><path d="M105,43 a13,13 0 0 1 26,0 q-6,-6 -14,-4 q-8,1 -12,4z" fill="#2A1E5C"/></svg></div></div>
     <div id="pl-current"></div>
     <h2 class="sec">แผนสำหรับมือใหม่</h2>
     <div class="plan-grid" id="pl-grid"></div>
@@ -1148,9 +1500,12 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation:
   <!-- ===== คลังท่า (free-exercise-db) ===== -->
   <section class="view" id="view-library" hidden>
     <a class="back" href="#plans">‹ แผนฝึก</a>
-    <h1 class="title">คลังท่า</h1>
-    <p class="lead">ท่าออกกำลังกายกว่า 800 ท่า (ภาษาอังกฤษ) ใช้ดูเป็นความรู้ ท่าที่มีป้าย "นับด้วยกล้องได้" กดไปฝึกและรับ XP ได้</p>
-    <input id="lib-q" type="search" placeholder="ค้นหาชื่อท่าหรือกล้ามเนื้อ เช่น squat, chest" aria-label="ค้นหาท่า">
+    <div class="a-head"><h1 class="title">คลังท่า</h1><div class="illo-wrap"><svg class="illo" viewBox="0 0 300 170" role="img" aria-label="คนยืดแขนข้างการ์ดท่าออกกำลังกาย" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ig2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6C3BF0"/><stop offset="1" stop-color="#C42BD8"/></linearGradient></defs><ellipse cx="150" cy="160" rx="130" ry="10" fill="#EDE6FF"/><g fill="#6C3BF0" opacity=".25"><circle cx="18" cy="18" r="1.8"/><circle cx="18" cy="27" r="1.8"/><circle cx="18" cy="36" r="1.8"/><circle cx="27" cy="18" r="1.8"/><circle cx="27" cy="27" r="1.8"/><circle cx="27" cy="36" r="1.8"/><circle cx="36" cy="18" r="1.8"/><circle cx="36" cy="27" r="1.8"/><circle cx="36" cy="36" r="1.8"/><circle cx="45" cy="18" r="1.8"/><circle cx="45" cy="27" r="1.8"/><circle cx="45" cy="36" r="1.8"/></g><circle cx="274" cy="26" r="9" fill="none" stroke="#FF8BC7" stroke-width="3" opacity=".7"/><path d="M240,146 l10,-17 l10,17z" fill="none" stroke="#6C3BF0" stroke-width="2.5" opacity=".45"/><g transform="translate(168,28) rotate(-6)"><rect width="92" height="64" rx="10" fill="#fff" stroke="#EDE6FF" stroke-width="2"/><rect x="10" y="10" width="30" height="30" rx="6" fill="#EDE6FF"/><rect x="48" y="14" width="34" height="6" rx="3" fill="#6C3BF0"/><rect x="48" y="26" width="24" height="5" rx="2.5" fill="#B9A8F2"/><rect x="10" y="48" width="72" height="5" rx="2.5" fill="#EDE6FF"/></g><g transform="translate(188,42) rotate(0)"><rect width="92" height="64" rx="10" fill="#fff" stroke="#EDE6FF" stroke-width="2"/><rect x="10" y="10" width="30" height="30" rx="6" fill="#EDE6FF"/><rect x="48" y="14" width="34" height="6" rx="3" fill="#6C3BF0"/><rect x="48" y="26" width="24" height="5" rx="2.5" fill="#B9A8F2"/><rect x="10" y="48" width="72" height="5" rx="2.5" fill="#EDE6FF"/></g><g transform="translate(208,56) rotate(6)"><rect width="92" height="64" rx="10" fill="#fff" stroke="#EDE6FF" stroke-width="2"/><rect x="10" y="10" width="30" height="30" rx="6" fill="#EDE6FF"/><rect x="48" y="14" width="34" height="6" rx="3" fill="#6C3BF0"/><rect x="48" y="26" width="24" height="5" rx="2.5" fill="#B9A8F2"/><rect x="10" y="48" width="72" height="5" rx="2.5" fill="#EDE6FF"/></g><path d="M100,108 L82,132 L72,156" fill="none" stroke="#2A1E5C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M108,108 L126,132 L136,156" fill="none" stroke="#2A1E5C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="158" r="7" fill="#fff" stroke="#2A1E5C" stroke-width="2"/><circle cx="139" cy="158" r="7" fill="#fff" stroke="#2A1E5C" stroke-width="2"/><path d="M104,64 L104,108" fill="none" stroke="#C42BD8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M98,70 L80,48 L70,22" fill="none" stroke="#C42BD8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="22" r="5.5" fill="#F4BFA6"/><path d="M110,70 L128,48 L138,22" fill="none" stroke="#C42BD8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="22" r="5.5" fill="#F4BFA6"/><circle cx="104" cy="40" r="13" fill="#F4BFA6"/><path d="M90,50 q-3,-24 14,-25 q17,1 14,25 q-4,-14 -14,-15 q-10,1 -14,15z" fill="#2A1E5C"/><circle cx="116" cy="30" r="6" fill="#2A1E5C"/></svg></div></div>
+    <p class="lead">ท่าออกกำลังกายกว่า 800 ท่า สลับภาษาไทย/อังกฤษได้ ใช้ดูเป็นความรู้ ท่าที่มีป้าย "นับด้วยกล้องได้" กดไปฝึกและรับ XP ได้</p>
+    <div class="lib-top">
+      <input id="lib-q" type="search" placeholder="ค้นหาชื่อท่าหรือกล้ามเนื้อ" aria-label="ค้นหาท่า">
+      <div class="lib-lang" id="lib-lang" role="group" aria-label="ภาษา"><button type="button" data-liblang="th">ไทย</button><button type="button" data-liblang="en">English</button></div>
+    </div>
     <div class="chips" id="lib-cats" role="group" aria-label="หมวด"></div>
     <p class="note" id="lib-msg"></p>
     <div class="lib-grid" id="lib-list"></div>
@@ -1516,6 +1871,12 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation:
 
     <p class="note">แบนเนอร์ กรอบรูป ฉายา และเอฟเฟกต์ ซื้อและเปลี่ยนได้ที่ <a href="#shop">ร้านค้า</a> → ของสะสมของฉัน</p>
 
+    <h2 class="sec">หน้าตาแอป</h2>
+    <div class="set-themes" id="set-skins">
+      <button type="button" class="theme-pick" data-skin="aurora"><i style="background:linear-gradient(135deg,#6A3DF0,#C42BD8)"></i>ม่วงพาสเทล</button>
+      <button type="button" class="theme-pick" data-skin="system"><i style="background:linear-gradient(135deg,#05070F,#4CC9FF)"></i>หน้าต่างระบบ (Solo Leveling)</button>
+    </div>
+
     <h2 class="sec">ธีมสี</h2>
     <div class="set-themes" id="set-themes"></div>
 
@@ -1632,6 +1993,8 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation:
 <div class="onboard" id="onboard" hidden>
   <div class="ob-inner">
     <div class="brand big">Daily<span>Pick</span></div>
+    <div class="illo-wrap ob-illo" aria-hidden="false"><svg class="illo" viewBox="0 0 300 220" role="img" aria-label="คนถือดัมเบลข้างโทรศัพท์ที่มีรายการภารกิจ" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ig3" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6C3BF0"/><stop offset="1" stop-color="#C42BD8"/></linearGradient></defs><ellipse cx="150" cy="200" rx="130" ry="14" fill="#EDE6FF"/><circle cx="150" cy="108" r="96" fill="#EDE6FF" opacity=".7"/><g fill="#6C3BF0" opacity=".25"><circle cx="18" cy="18" r="1.8"/><circle cx="18" cy="27" r="1.8"/><circle cx="18" cy="36" r="1.8"/><circle cx="27" cy="18" r="1.8"/><circle cx="27" cy="27" r="1.8"/><circle cx="27" cy="36" r="1.8"/><circle cx="36" cy="18" r="1.8"/><circle cx="36" cy="27" r="1.8"/><circle cx="36" cy="36" r="1.8"/><circle cx="45" cy="18" r="1.8"/><circle cx="45" cy="27" r="1.8"/><circle cx="45" cy="36" r="1.8"/></g><circle cx="274" cy="26" r="9" fill="none" stroke="#FF8BC7" stroke-width="3" opacity=".7"/><path d="M240,196 l10,-17 l10,17z" fill="none" stroke="#6C3BF0" stroke-width="2.5" opacity=".45"/><g transform="rotate(8 205 110)"><rect x="160" y="22" width="96" height="176" rx="16" fill="url(#ig3)"/><rect x="168" y="36" width="80" height="150" rx="8" fill="#fff"/><rect x="176" y="46" width="44" height="6" rx="3" fill="#6C3BF0"/><rect x="176" y="62" width="64" height="22" rx="6" fill="#EDE6FF"/><circle cx="187" cy="73" r="5" fill="#C42BD8" stroke="#C42BD8" stroke-width="2"/><rect x="197" y="70" width="34" height="5" rx="2.5" fill="#B9A8F2"/><rect x="176" y="92" width="64" height="22" rx="6" fill="#EDE6FF"/><circle cx="187" cy="103" r="5" fill="#C42BD8" stroke="#C42BD8" stroke-width="2"/><rect x="197" y="100" width="28" height="5" rx="2.5" fill="#B9A8F2"/><rect x="176" y="122" width="64" height="22" rx="6" fill="#EDE6FF"/><circle cx="187" cy="133" r="5" fill="#fff" stroke="#C42BD8" stroke-width="2"/><rect x="197" y="130" width="22" height="5" rx="2.5" fill="#B9A8F2"/><rect x="176" y="152" width="64" height="22" rx="6" fill="#EDE6FF"/><circle cx="187" cy="163" r="5" fill="#fff" stroke="#C42BD8" stroke-width="2"/><rect x="197" y="160" width="16" height="5" rx="2.5" fill="#B9A8F2"/></g><path d="M92,128 L84,162 L80,194" fill="none" stroke="#2A1E5C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M100,128 L108,162 L114,194" fill="none" stroke="#2A1E5C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="83" cy="196" r="7" fill="#fff" stroke="#2A1E5C" stroke-width="2"/><circle cx="117" cy="196" r="7" fill="#fff" stroke="#2A1E5C" stroke-width="2"/><path d="M96,82 L96,128" fill="none" stroke="#C42BD8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M90,88 L70,108 L64,86" fill="none" stroke="#C42BD8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="86" r="5.5" fill="#F4BFA6"/><path d="M102,88 L122,104 L146,96" fill="none" stroke="#C42BD8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="146" cy="96" r="5.5" fill="#F4BFA6"/><circle cx="96" cy="58" r="13" fill="#F4BFA6"/><path d="M82,68 q-3,-24 14,-25 q17,1 14,25 q-4,-14 -14,-15 q-10,1 -14,15z" fill="#2A1E5C"/><circle cx="108" cy="48" r="6" fill="#2A1E5C"/><rect x="54" y="80" width="20" height="8" rx="3" fill="#2A1E5C"/><rect x="50" y="74" width="6" height="20" rx="2" fill="#2A1E5C"/><rect x="72" y="74" width="6" height="20" rx="2" fill="#2A1E5C"/><path d="M134,40 l4,-10 l4,10 l10,4 l-10,4 l-4,10 l-4,-10 l-10,-4z" fill="#FF8BC7"/></svg></div>
+    <p class="ob-tag">[ ระบบ ] ลงทะเบียนผู้เล่นใหม่</p>
     <p class="lead">ตั้งค่าโปรไฟล์ก่อนเริ่ม ระบบใช้น้ำหนักเพื่อประมาณพลังงานที่ใช้</p>
     <form class="form" id="form-onboard">
       <label for="ob-name">ชื่อเล่น</label>
@@ -1818,7 +2181,7 @@ function emptyState() {
   };
 }
 function defaultSettings() {
-  return { fxOn: true, fxInterval: 30, noMotion: false, camFacing: 'user', skeleton: true };
+  return { fxOn: true, fxInterval: 30, noMotion: false, camFacing: 'user', skeleton: true, skin: 'aurora' };
 }
 
 function loadState() {
@@ -1838,6 +2201,7 @@ function saveState() {
 }
 
 let state = loadState();
+document.documentElement.dataset.skin = state.settings.skin || 'aurora';   // หน้าตาแอป: aurora (ม่วง-ขาว) | system (หน้าต่างระบบ)
 
 /* ---------- 3) ฟังก์ชันช่วยเรื่องวันที่ ---------- */
 
@@ -2002,6 +2366,7 @@ function render() {
 
   // แถบบน
   document.documentElement.dataset.accent = state.accent || 'blue';
+  document.documentElement.dataset.skin = state.settings.skin || 'aurora';
   $('top-gold').textContent = fmt(state.gold || 0);
   paintRank($('top-rank'), rank);
   $('top-level').textContent = 'Lv.' + li.level;
@@ -4011,6 +4376,7 @@ function renderSettings() {
     `<button type="button" class="theme-pick" data-equip="theme:${t.id}" aria-pressed="${(state.accent || 'blue') === t.id}"><i style="background:${t.color}"></i>${t.name}</button>`).join('') +
     `<a class="theme-pick more" href="#shop">ธีมอื่นในร้านค้า</a>`;
   if (!$('form-edit').contains(document.activeElement)) $('ed-bio').value = state.bio || '';
+  $('set-skins').querySelectorAll('[data-skin]').forEach(b => b.setAttribute('aria-pressed', b.dataset.skin === (s.skin || 'aurora')));
   document.documentElement.classList.toggle('no-motion', !!s.noMotion);
 }
 HOOKS.push(renderSettings);
@@ -4020,6 +4386,7 @@ $('set-fxint').addEventListener('change', e => setSetting('fxInterval', Number(e
 $('set-nomotion').addEventListener('change', e => { setSetting('noMotion', e.target.checked); if (e.target.checked && globalFx) { globalFx.stop(); globalFx = null; } });
 $('set-facing').addEventListener('change', e => { pose.facing = e.target.value; setSetting('camFacing', e.target.value); });
 $('set-skel').addEventListener('change', e => setSetting('skeleton', e.target.checked));
+$('set-skins').addEventListener('click', e => { const b = e.target.closest('[data-skin]'); if (b) setSetting('skin', b.dataset.skin); });
 $('set-fxtest').addEventListener('click', () => { if (!playGlobalFx(true)) toast(motionOff() ? 'ปิดการเคลื่อนไหวอยู่ จึงไม่เล่นเอฟเฟกต์' : 'ยังไม่ได้ใส่เอฟเฟกต์'); });
 $('btn-gold').addEventListener('click', () => { state.gold = (state.gold || 0) + 5000; saveState(); render(); toast('เพิ่ม 5,000 G สำหรับทดลองแล้ว'); });
 scheduleFx();
@@ -4193,22 +4560,45 @@ async function loadLibrary(force) {
   try { localStorage.setItem(LIB_KEY, JSON.stringify({ at: Date.now(), items })); } catch (e) { /* พื้นที่ไม่พอ ใช้ต่อแบบไม่แคช */ }
   return items;
 }
+/* ---------- ภาษาไทยของคลังท่า: แปลไว้ในไฟล์ exercises-th.json (วางคู่กับ index.html) ---------- */
+const MUSCLE_TH = { abdominals: 'หน้าท้อง', hamstrings: 'ต้นขาด้านหลัง', calves: 'น่อง', shoulders: 'ไหล่', adductors: 'ต้นขาด้านใน', glutes: 'ก้น',
+  quadriceps: 'ต้นขาด้านหน้า', biceps: 'ต้นแขนด้านหน้า', forearms: 'แขนท่อนล่าง', abductors: 'สะโพกด้านข้าง', triceps: 'ต้นแขนด้านหลัง', chest: 'อก',
+  'lower back': 'หลังส่วนล่าง', traps: 'บ่า', 'middle back': 'หลังส่วนกลาง', lats: 'ปีกหลัง', neck: 'คอ' };
+const EQUIP_TH = { 'foam roll': 'โฟมโรลเลอร์', cable: 'เคเบิล', 'exercise ball': 'บอลออกกำลังกาย', kettlebells: 'เคตเทิลเบล', 'medicine ball': 'เมดิซินบอล',
+  'e-z curl bar': 'บาร์ EZ', bands: 'ยางยืด', other: 'อื่น ๆ', dumbbell: 'ดัมเบล', barbell: 'บาร์เบล', machine: 'เครื่อง', 'body only': 'ไม่ใช้อุปกรณ์' };
+const LEVEL_TH = { beginner: 'มือใหม่', intermediate: 'ปานกลาง', expert: 'ขั้นสูง' };
+const LIB_CATS_EN = { all: 'All', strength: 'Strength', cardio: 'Cardio', plyometrics: 'Plyometrics', stretching: 'Stretching', powerlifting: 'Powerlifting', 'olympic weightlifting': 'Olympic weightlifting', strongman: 'Strongman' };
+let libTH = null, libTHtried = false;
+try { lib.lang = localStorage.getItem('dailypick_liblang') || 'th'; } catch (e) { lib.lang = 'th'; }
+async function loadLibTH() {
+  if (libTHtried) return;
+  libTHtried = true;
+  try { const r = await fetch('exercises-th.json'); if (r.ok) libTH = await r.json(); } catch (e) { /* ไม่มีไฟล์แปล ใช้อังกฤษ */ }
+  if (currentView === 'library') renderLibrary();
+}
+const thOf = x => (lib.lang === 'th' && libTH && libTH[x.id]) || null;
+const libName = x => { const t = thOf(x); return t ? t.n : x.name; };
+const libMuscles = x => lib.lang === 'th' ? x.muscles.map(m => MUSCLE_TH[m] || m) : x.muscles;
 function libFiltered() {
   const q = lib.q.trim().toLowerCase();
-  return (lib.items || []).filter(x => (lib.cat === 'all' || x.category === lib.cat) &&
-    (!q || x.name.toLowerCase().includes(q) || x.muscles.some(m => m.includes(q)) || (x.camMove && EX_INFO[x.camMove].th.includes(lib.q.trim()))))
+  const hit = x => x.name.toLowerCase().includes(q) || x.muscles.some(m => m.includes(q) || (MUSCLE_TH[m] || '').includes(q)) ||
+    (libTH && libTH[x.id] && libTH[x.id].n.includes(q)) || (x.camMove && EX_INFO[x.camMove].th.includes(q));
+  return (lib.items || []).filter(x => (lib.cat === 'all' || x.category === lib.cat) && (!q || hit(x)))
     .sort((a, b) => (b.camMove ? 1 : 0) - (a.camMove ? 1 : 0));
 }
 const LIB_CREDIT = 'Public Domain (Unlicense) · free-exercise-db';
 function libCard(x) {
   return `<button type="button" class="lib-card" data-lib="${escapeHtml(x.id)}">` +
     `<div class="lib-img">${x.images[0] ? fedbImg(x.images[0]) : ''}</div>` +
-    `<div class="lib-info"><b>${escapeHtml(x.name)}</b><span>${escapeHtml(x.muscles.join(', '))}</span>` +
+    `<div class="lib-info"><b>${escapeHtml(libName(x))}</b>${thOf(x) ? `<i class="lib-en">${escapeHtml(x.name)}</i>` : ''}<span>${escapeHtml(libMuscles(x).join(', '))}</span>` +
     (x.camMove ? `<em class="lib-cam">นับด้วยกล้องได้ · ${EX_INFO[x.camMove].th}</em>` : '') +
     `<small>${LIB_CREDIT}</small></div></button>`;
 }
 function renderLibrary() {
-  $('lib-cats').innerHTML = Object.entries(LIB_CATS).map(([k, v]) => `<button type="button" class="chip" data-libcat="${k}" aria-pressed="${k === lib.cat}">${v}</button>`).join('');
+  loadLibTH();
+  $('lib-lang').querySelectorAll('[data-liblang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.liblang === lib.lang));
+  $('lib-cats').innerHTML = Object.entries(lib.lang === 'th' ? LIB_CATS : LIB_CATS_EN).map(([k, v]) => `<button type="button" class="chip" data-libcat="${k}" aria-pressed="${k === lib.cat}">${v}</button>`).join('');
+  $('lib-q').placeholder = lib.lang === 'th' ? 'ค้นหาชื่อท่าหรือกล้ามเนื้อ เช่น สควอท, อก, squat' : 'Search exercises or muscles, e.g. squat, chest';
   if (!lib.items) {
     $('lib-list').innerHTML = '';
     $('lib-msg').innerHTML = lib.err ? 'ต้องต่ออินเทอร์เน็ตเพื่อโหลดคลังท่า <button type="button" class="btn" id="lib-retry">ลองใหม่</button>' : 'กำลังโหลดคลังท่า...';
@@ -4216,7 +4606,7 @@ function renderLibrary() {
     return;
   }
   const list = libFiltered();
-  $('lib-msg').textContent = `${fmt(list.length)} ท่า`;
+  $('lib-msg').textContent = lib.lang === 'th' ? `${fmt(list.length)} ท่า` + (libTH ? '' : ' · ยังไม่มีไฟล์ภาษาไทย (exercises-th.json) จึงแสดงภาษาอังกฤษ') : `${fmt(list.length)} exercises`;
   $('lib-list').innerHTML = list.slice(0, lib.shown).map(libCard).join('');
   $('lib-more').hidden = list.length <= lib.shown;
 }
@@ -4232,9 +4622,10 @@ function openLib(id) {
   if (!x) return;
   $('lib-detail').innerHTML = `<div class="lib-dbox" role="dialog" aria-modal="true" aria-label="${escapeHtml(x.name)}">` +
     `<div class="lib-dimgs">${x.images.map(u => fedbImg(u)).join('')}</div>` +
-    `<h2>${escapeHtml(x.name)}</h2><p class="pl-meta">${escapeHtml([LIB_CATS[x.category] || x.category, x.level, x.equipment].filter(Boolean).join(' · '))}</p>` +
-    `<p class="note">กล้ามเนื้อหลัก: ${escapeHtml(x.muscles.join(', ') || '-')}</p>` +
-    `<ol class="exp-steps">${x.desc.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ol>` +
+    `<h2>${escapeHtml(libName(x))}</h2>${thOf(x) ? `<p class="lib-en">${escapeHtml(x.name)}</p>` : ''}` +
+    `<p class="pl-meta">${escapeHtml((lib.lang === 'th' ? [LIB_CATS[x.category], LEVEL_TH[x.level], EQUIP_TH[x.equipment]] : [LIB_CATS_EN[x.category], x.level, x.equipment]).filter(Boolean).join(' · '))}</p>` +
+    `<p class="note">${lib.lang === 'th' ? 'กล้ามเนื้อหลัก' : 'Primary muscles'}: ${escapeHtml(libMuscles(x).join(', ') || '-')}</p>` +
+    `<ol class="exp-steps">${(thOf(x) ? thOf(x).i : x.desc).map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ol>` +
     `<p class="exp-credit">${LIB_CREDIT}</p>` +
     (x.camMove ? `<button type="button" class="btn primary" id="lib-train" data-move="${x.camMove}">ฝึกท่านี้ (นับด้วยกล้อง) ›</button>` : '<p class="note">ท่านี้ใช้ดูเป็นความรู้ กล้องยังนับไม่ได้ จึงไม่มี XP</p>') +
     `<button type="button" class="btn" id="lib-close">ปิด</button></div>`;
@@ -4247,6 +4638,8 @@ document.addEventListener('click', ev => {
   const cat = t.closest('[data-libcat]');
   if (cat) { lib.cat = cat.dataset.libcat; lib.shown = 40; renderLibrary(); return; }
   if (t.closest('#lib-more')) { lib.shown += 40; renderLibrary(); return; }
+  const lg = t.closest('[data-liblang]');
+  if (lg) { lib.lang = lg.dataset.liblang; try { localStorage.setItem('dailypick_liblang', lib.lang); } catch (e) { /* ไม่เป็นไร */ } renderLibrary(); return; }
   const card = t.closest('.lib-card');
   if (card) { openLib(card.dataset.lib); return; }
   if (t.closest('#lib-train')) { const mv = t.closest('#lib-train').dataset.move; closeLib(); trainingMode = 'camera'; location.hash = 'workout'; setMove(mv); return; }
