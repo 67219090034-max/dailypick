@@ -997,7 +997,16 @@ html.no-motion .sil .fb { display: none; }
 .lib-dimgs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .lib-dimgs img { width: 100%; border-radius: 10px; background: #F3F5F8; }
 .lib-dbox h2 { margin: 6px 0 0; font: 600 22px var(--font-display); }
-.lib-dbox .btn { margin-top: 6px; }
+.lib-dbox .btn {
+  margin-top: 6px;
+  flex: 0 0 auto;
+  min-height: 48px;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: normal;
+}
 @media (min-width: 720px) { .lib-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); } }
 @media (min-width: 900px) { .lib-back { align-items: center; padding-left: 92px; } .lib-dbox { border-radius: 16px; } }
 @media (prefers-reduced-motion: reduce) {
@@ -1501,7 +1510,7 @@ html body #form-onboard { padding: 18px 16px; gap: 10px; }
   <section class="view" id="view-library" hidden>
     <a class="back" href="#plans">‹ แผนฝึก</a>
     <div class="a-head"><h1 class="title">คลังท่า</h1><div class="illo-wrap"><svg class="illo" viewBox="0 0 300 170" role="img" aria-label="คนยืดแขนข้างการ์ดท่าออกกำลังกาย" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ig2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6C3BF0"/><stop offset="1" stop-color="#C42BD8"/></linearGradient></defs><ellipse cx="150" cy="160" rx="130" ry="10" fill="#EDE6FF"/><g fill="#6C3BF0" opacity=".25"><circle cx="18" cy="18" r="1.8"/><circle cx="18" cy="27" r="1.8"/><circle cx="18" cy="36" r="1.8"/><circle cx="27" cy="18" r="1.8"/><circle cx="27" cy="27" r="1.8"/><circle cx="27" cy="36" r="1.8"/><circle cx="36" cy="18" r="1.8"/><circle cx="36" cy="27" r="1.8"/><circle cx="36" cy="36" r="1.8"/><circle cx="45" cy="18" r="1.8"/><circle cx="45" cy="27" r="1.8"/><circle cx="45" cy="36" r="1.8"/></g><circle cx="274" cy="26" r="9" fill="none" stroke="#FF8BC7" stroke-width="3" opacity=".7"/><path d="M240,146 l10,-17 l10,17z" fill="none" stroke="#6C3BF0" stroke-width="2.5" opacity=".45"/><g transform="translate(168,28) rotate(-6)"><rect width="92" height="64" rx="10" fill="#fff" stroke="#EDE6FF" stroke-width="2"/><rect x="10" y="10" width="30" height="30" rx="6" fill="#EDE6FF"/><rect x="48" y="14" width="34" height="6" rx="3" fill="#6C3BF0"/><rect x="48" y="26" width="24" height="5" rx="2.5" fill="#B9A8F2"/><rect x="10" y="48" width="72" height="5" rx="2.5" fill="#EDE6FF"/></g><g transform="translate(188,42) rotate(0)"><rect width="92" height="64" rx="10" fill="#fff" stroke="#EDE6FF" stroke-width="2"/><rect x="10" y="10" width="30" height="30" rx="6" fill="#EDE6FF"/><rect x="48" y="14" width="34" height="6" rx="3" fill="#6C3BF0"/><rect x="48" y="26" width="24" height="5" rx="2.5" fill="#B9A8F2"/><rect x="10" y="48" width="72" height="5" rx="2.5" fill="#EDE6FF"/></g><g transform="translate(208,56) rotate(6)"><rect width="92" height="64" rx="10" fill="#fff" stroke="#EDE6FF" stroke-width="2"/><rect x="10" y="10" width="30" height="30" rx="6" fill="#EDE6FF"/><rect x="48" y="14" width="34" height="6" rx="3" fill="#6C3BF0"/><rect x="48" y="26" width="24" height="5" rx="2.5" fill="#B9A8F2"/><rect x="10" y="48" width="72" height="5" rx="2.5" fill="#EDE6FF"/></g><path d="M100,108 L82,132 L72,156" fill="none" stroke="#2A1E5C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M108,108 L126,132 L136,156" fill="none" stroke="#2A1E5C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="158" r="7" fill="#fff" stroke="#2A1E5C" stroke-width="2"/><circle cx="139" cy="158" r="7" fill="#fff" stroke="#2A1E5C" stroke-width="2"/><path d="M104,64 L104,108" fill="none" stroke="#C42BD8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M98,70 L80,48 L70,22" fill="none" stroke="#C42BD8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="22" r="5.5" fill="#F4BFA6"/><path d="M110,70 L128,48 L138,22" fill="none" stroke="#C42BD8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="138" cy="22" r="5.5" fill="#F4BFA6"/><circle cx="104" cy="40" r="13" fill="#F4BFA6"/><path d="M90,50 q-3,-24 14,-25 q17,1 14,25 q-4,-14 -14,-15 q-10,1 -14,15z" fill="#2A1E5C"/><circle cx="116" cy="30" r="6" fill="#2A1E5C"/></svg></div></div>
-    <p class="lead">ท่าออกกำลังกายกว่า 800 ท่า สลับภาษาไทย/อังกฤษได้ ใช้ดูเป็นความรู้ ท่าที่มีป้าย "นับด้วยกล้องได้" กดไปฝึกและรับ XP ได้</p>
+    <p class="lead">รวมท่าออกกำลังกายจากฐานข้อมูลมากกว่า 800 ท่า เลือกดูชื่อท่าเป็นภาษาไทยหรืออังกฤษได้ ท่าที่รองรับการนับด้วยกล้องสามารถกดเข้าไปฝึกได้</p>
     <div class="lib-top">
       <input id="lib-q" type="search" placeholder="ค้นหาชื่อท่าหรือกล้ามเนื้อ" aria-label="ค้นหาท่า">
       <div class="lib-lang" id="lib-lang" role="group" aria-label="ภาษา"><button type="button" data-liblang="th">ไทย</button><button type="button" data-liblang="en">English</button></div>
@@ -1686,7 +1695,7 @@ html body #form-onboard { padding: 18px 16px; gap: 10px; }
         <p><b>กติกาการนับ:</b> ทำถึง 95% ขึ้นไปนับ 1 ครั้ง ทำได้ 50–94% ไม่นับแต่บันทึกเป็น "ยังไม่สุด" ส่วน Plank นับเฉพาะวินาทีที่ลำตัวตรง</p>
         <div class="tablewrap"><table class="ltable gd-table" id="gd-moves"></table></div>
         <p><b>เคล็ดลับให้นับแม่น:</b> แสงสว่างพอ พื้นหลังโล่ง ใส่เสื้อผ้าไม่หลวมมาก และอยู่ในกรอบภาพตลอด</p>
-        <p><b>ถ้าเปิดกล้องสดไม่ได้:</b> กด "นับจากวิดีโอ" แล้วเลือกคลิปที่ถ่ายไว้ (ระบบใช้ AI ตรวจท่าเหมือนกล้องสด)</p></details>
+        <p><b>ถ้าเปิดกล้องสดไม่ได้:</b> กด "นับจากวิดีโอ" แล้วเลือกคลิปที่ถ่ายไว้ (ระบบจะวิเคราะห์ท่าทางจากวิดีโอ)</p></details>
 
       <details><summary>7. นับก้าว (เดิน/วิ่ง)</summary>
         <ol>
@@ -1698,7 +1707,7 @@ html body #form-onboard { padding: 18px 16px; gap: 10px; }
         </ol></details>
 
       <details><summary>8. คลังท่า</summary>
-        <p>หน้า <a href="#library">คลังท่า</a> รวมท่าออกกำลังกายกว่า 800 ท่า พร้อมรูปท่าเริ่มและท่าจบ (ภาษาอังกฤษ) ค้นหาตามชื่อหรือกล้ามเนื้อ และกรองตามหมวดได้ ต้องต่ออินเทอร์เน็ตครั้งแรก จากนั้นเก็บไว้ในเครื่อง 7 วัน ท่าที่มีป้าย "นับด้วยกล้องได้" กดไปฝึกและรับ XP ได้ ท่าอื่นใช้ดูเป็นความรู้</p></details>
+        <p>หน้า <a href="#library">คลังท่า</a> รวบรวมท่าออกกำลังกายมากกว่า 800 ท่า มีภาพประกอบให้ดู ค้นหาจากชื่อท่าหรือกล้ามเนื้อ และเลือกกรองตามหมวดได้ ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อโหลดข้อมูลครั้งแรก จากนั้นระบบจะเก็บข้อมูลไว้ในเครื่อง 7 วัน ท่าที่มีป้าย "นับด้วยกล้องได้" สามารถกดเข้าไปฝึกได้ ส่วนท่าอื่นใช้เปิดดูรายละเอียด</p></details>
 
       <details><summary>9. ภารกิจ XP เลเวล และแรงก์</summary>
         <ul>
@@ -4560,29 +4569,59 @@ async function loadLibrary(force) {
   try { localStorage.setItem(LIB_KEY, JSON.stringify({ at: Date.now(), items })); } catch (e) { /* พื้นที่ไม่พอ ใช้ต่อแบบไม่แคช */ }
   return items;
 }
-/* ---------- ภาษาไทยของคลังท่า: แปลไว้ในไฟล์ exercises-th.json (วางคู่กับ index.html) ---------- */
-const MUSCLE_TH = { abdominals: 'หน้าท้อง', hamstrings: 'ต้นขาด้านหลัง', calves: 'น่อง', shoulders: 'ไหล่', adductors: 'ต้นขาด้านใน', glutes: 'ก้น',
+/* ---------- ภาษาไทยของคลังท่า: แปลชื่อและคำแนะนำในตัว ไม่ต้องใช้ไฟล์เสริม ---------- */
+const MUSCLE_TH = { abdominals: 'หน้าท้อง', hamstrings: 'ต้นขาด้านหลัง', calves: 'น่อง', shoulders: 'ไหล่', adductors: 'ต้นขาด้านใน', glutes: 'กล้ามเนื้อก้น',
   quadriceps: 'ต้นขาด้านหน้า', biceps: 'ต้นแขนด้านหน้า', forearms: 'แขนท่อนล่าง', abductors: 'สะโพกด้านข้าง', triceps: 'ต้นแขนด้านหลัง', chest: 'อก',
-  'lower back': 'หลังส่วนล่าง', traps: 'บ่า', 'middle back': 'หลังส่วนกลาง', lats: 'ปีกหลัง', neck: 'คอ' };
-const EQUIP_TH = { 'foam roll': 'โฟมโรลเลอร์', cable: 'เคเบิล', 'exercise ball': 'บอลออกกำลังกาย', kettlebells: 'เคตเทิลเบล', 'medicine ball': 'เมดิซินบอล',
-  'e-z curl bar': 'บาร์ EZ', bands: 'ยางยืด', other: 'อื่น ๆ', dumbbell: 'ดัมเบล', barbell: 'บาร์เบล', machine: 'เครื่อง', 'body only': 'ไม่ใช้อุปกรณ์' };
-const LEVEL_TH = { beginner: 'มือใหม่', intermediate: 'ปานกลาง', expert: 'ขั้นสูง' };
+  'lower back': 'หลังส่วนล่าง', traps: 'บ่า', 'middle back': 'หลังส่วนกลาง', lats: 'กล้ามเนื้อปีกหลัง', neck: 'คอ' };
+const EQUIP_TH = { 'foam roll': 'โฟมโรลเลอร์', cable: 'เคเบิล', 'exercise ball': 'ลูกบอลออกกำลังกาย', kettlebells: 'เคตเทิลเบล', 'medicine ball': 'เมดิซินบอล',
+  'e-z curl bar': 'บาร์ EZ', bands: 'ยางยืด', other: 'อื่น ๆ', dumbbell: 'ดัมเบล', barbell: 'บาร์เบล', machine: 'เครื่องออกกำลังกาย', 'body only': 'ไม่ใช้อุปกรณ์' };
+const LEVEL_TH = { beginner: 'มือใหม่', intermediate: 'ระดับกลาง', expert: 'ระดับสูง' };
 const LIB_CATS_EN = { all: 'All', strength: 'Strength', cardio: 'Cardio', plyometrics: 'Plyometrics', stretching: 'Stretching', powerlifting: 'Powerlifting', 'olympic weightlifting': 'Olympic weightlifting', strongman: 'Strongman' };
-let libTH = null, libTHtried = false;
 try { lib.lang = localStorage.getItem('dailypick_liblang') || 'th'; } catch (e) { lib.lang = 'th'; }
-async function loadLibTH() {
-  if (libTHtried) return;
-  libTHtried = true;
-  try { const r = await fetch('exercises-th.json'); if (r.ok) libTH = await r.json(); } catch (e) { /* ไม่มีไฟล์แปล ใช้อังกฤษ */ }
-  if (currentView === 'library') renderLibrary();
+const LIB_TR_CACHE = 'dailypick_thai_translations_v1';
+let libTrCache = {};
+try { libTrCache = JSON.parse(localStorage.getItem(LIB_TR_CACHE) || '{}') || {}; } catch (e) { libTrCache = {}; }
+function saveLibTrCache() {
+  try { localStorage.setItem(LIB_TR_CACHE, JSON.stringify(libTrCache)); } catch (e) { /* ใช้งานต่อได้แม้บันทึกแคชไม่ได้ */ }
 }
-const thOf = x => (lib.lang === 'th' && libTH && libTH[x.id]) || null;
-const libName = x => { const t = thOf(x); return t ? t.n : x.name; };
+async function translateToThai(value) {
+  const source = String(value || '').trim();
+  if (!source || /[ก-๙]/.test(source)) return source;
+  if (Object.prototype.hasOwnProperty.call(libTrCache, source)) return libTrCache[source];
+  try {
+    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=th&dt=t&q=' + encodeURIComponent(source);
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('translation unavailable');
+    const data = await response.json();
+    const translated = Array.isArray(data?.[0]) ? data[0].map(part => part?.[0] || '').join('').trim() : '';
+    if (!translated) throw new Error('empty translation');
+    libTrCache[source] = translated;
+    saveLibTrCache();
+    return translated;
+  } catch (e) {
+    return source;
+  }
+}
+function thOf(x) { return lib.lang === 'th' ? libTrCache[x.name] || null : null; }
+const libName = x => lib.lang === 'th' ? (thOf(x) || x.name) : x.name;
 const libMuscles = x => lib.lang === 'th' ? x.muscles.map(m => MUSCLE_TH[m] || m) : x.muscles;
+async function translateVisibleLibrary() {
+  if (lib.lang !== 'th' || !lib.items || currentView !== 'library') return;
+  const visible = libFiltered().slice(0, lib.shown);
+  let index = 0;
+  const workers = Array.from({ length: 4 }, async () => {
+    while (index < visible.length) {
+      const item = visible[index++];
+      if (!libTrCache[item.name]) await translateToThai(item.name);
+    }
+  });
+  await Promise.all(workers);
+  if (currentView === 'library' && lib.lang === 'th') renderLibrary(false);
+}
 function libFiltered() {
   const q = lib.q.trim().toLowerCase();
   const hit = x => x.name.toLowerCase().includes(q) || x.muscles.some(m => m.includes(q) || (MUSCLE_TH[m] || '').includes(q)) ||
-    (libTH && libTH[x.id] && libTH[x.id].n.includes(q)) || (x.camMove && EX_INFO[x.camMove].th.includes(q));
+    (libTrCache[x.name] && libTrCache[x.name].toLowerCase().includes(q)) || (x.camMove && EX_INFO[x.camMove].th.includes(q));
   return (lib.items || []).filter(x => (lib.cat === 'all' || x.category === lib.cat) && (!q || hit(x)))
     .sort((a, b) => (b.camMove ? 1 : 0) - (a.camMove ? 1 : 0));
 }
@@ -4590,12 +4629,11 @@ const LIB_CREDIT = 'Public Domain (Unlicense) · free-exercise-db';
 function libCard(x) {
   return `<button type="button" class="lib-card" data-lib="${escapeHtml(x.id)}">` +
     `<div class="lib-img">${x.images[0] ? fedbImg(x.images[0]) : ''}</div>` +
-    `<div class="lib-info"><b>${escapeHtml(libName(x))}</b>${thOf(x) ? `<i class="lib-en">${escapeHtml(x.name)}</i>` : ''}<span>${escapeHtml(libMuscles(x).join(', '))}</span>` +
+    `<div class="lib-info"><b>${escapeHtml(libName(x))}</b>${lib.lang === 'th' ? `<i class="lib-en">${escapeHtml(x.name)}</i>` : ''}<span>${escapeHtml(libMuscles(x).join(', '))}</span>` +
     (x.camMove ? `<em class="lib-cam">นับด้วยกล้องได้ · ${EX_INFO[x.camMove].th}</em>` : '') +
     `<small>${LIB_CREDIT}</small></div></button>`;
 }
-function renderLibrary() {
-  loadLibTH();
+function renderLibrary(translate = true) {
   $('lib-lang').querySelectorAll('[data-liblang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.liblang === lib.lang));
   $('lib-cats').innerHTML = Object.entries(lib.lang === 'th' ? LIB_CATS : LIB_CATS_EN).map(([k, v]) => `<button type="button" class="chip" data-libcat="${k}" aria-pressed="${k === lib.cat}">${v}</button>`).join('');
   $('lib-q').placeholder = lib.lang === 'th' ? 'ค้นหาชื่อท่าหรือกล้ามเนื้อ เช่น สควอท, อก, squat' : 'Search exercises or muscles, e.g. squat, chest';
@@ -4606,9 +4644,10 @@ function renderLibrary() {
     return;
   }
   const list = libFiltered();
-  $('lib-msg').textContent = lib.lang === 'th' ? `${fmt(list.length)} ท่า` + (libTH ? '' : ' · ยังไม่มีไฟล์ภาษาไทย (exercises-th.json) จึงแสดงภาษาอังกฤษ') : `${fmt(list.length)} exercises`;
+  $('lib-msg').textContent = lib.lang === 'th' ? `${fmt(list.length)} ท่า · กำลังแสดงภาษาไทย` : `${fmt(list.length)} exercises`;
   $('lib-list').innerHTML = list.slice(0, lib.shown).map(libCard).join('');
   $('lib-more').hidden = list.length <= lib.shown;
+  if (translate && lib.lang === 'th') translateVisibleLibrary();
 }
 async function libLoad(force) {
   lib.loading = true; lib.err = false;
@@ -4620,16 +4659,23 @@ async function libLoad(force) {
 function openLib(id) {
   const x = (lib.items || []).find(i => i.id === id);
   if (!x) return;
-  $('lib-detail').innerHTML = `<div class="lib-dbox" role="dialog" aria-modal="true" aria-label="${escapeHtml(x.name)}">` +
+  const detailName = libName(x);
+  const detailSteps = lib.lang === 'th' ? ['กำลังแปลคำแนะนำ…'] : x.desc;
+  $('lib-detail').innerHTML = `<div class="lib-dbox" role="dialog" aria-modal="true" aria-label="${escapeHtml(detailName)}">` +
     `<div class="lib-dimgs">${x.images.map(u => fedbImg(u)).join('')}</div>` +
-    `<h2>${escapeHtml(libName(x))}</h2>${thOf(x) ? `<p class="lib-en">${escapeHtml(x.name)}</p>` : ''}` +
+    `<h2>${escapeHtml(detailName)}</h2>${lib.lang === 'th' ? `<p class="lib-en">${escapeHtml(x.name)}</p>` : ''}` +
     `<p class="pl-meta">${escapeHtml((lib.lang === 'th' ? [LIB_CATS[x.category], LEVEL_TH[x.level], EQUIP_TH[x.equipment]] : [LIB_CATS_EN[x.category], x.level, x.equipment]).filter(Boolean).join(' · '))}</p>` +
     `<p class="note">${lib.lang === 'th' ? 'กล้ามเนื้อหลัก' : 'Primary muscles'}: ${escapeHtml(libMuscles(x).join(', ') || '-')}</p>` +
-    `<ol class="exp-steps">${(thOf(x) ? thOf(x).i : x.desc).map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ol>` +
+    `<ol class="exp-steps" id="lib-steps">${detailSteps.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ol>` +
     `<p class="exp-credit">${LIB_CREDIT}</p>` +
     (x.camMove ? `<button type="button" class="btn primary" id="lib-train" data-move="${x.camMove}">ฝึกท่านี้ (นับด้วยกล้อง) ›</button>` : '<p class="note">ท่านี้ใช้ดูเป็นความรู้ กล้องยังนับไม่ได้ จึงไม่มี XP</p>') +
     `<button type="button" class="btn" id="lib-close">ปิด</button></div>`;
   $('lib-detail').hidden = false;
+  if (lib.lang === 'th') {
+    Promise.all(x.desc.map(d => translateToThai(d))).then(steps => {
+      if (!$('lib-detail').hidden && $('lib-steps')) $('lib-steps').innerHTML = steps.map(d => `<li>${escapeHtml(d)}</li>`).join('');
+    });
+  }
 }
 function closeLib() { $('lib-detail').hidden = true; }
 document.addEventListener('click', ev => {
